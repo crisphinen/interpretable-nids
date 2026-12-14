@@ -1,0 +1,23 @@
+57 numeric candidate features
+  known   Benign                        23,000
+  known   C&C-HeartBeat                 23,000
+  known   DDoS                          23,000
+  known   Okiru                         23,000
+  unknown C&C                           21,995
+  unknown Attack                         9,398
+  unknown C&C-HeartBeat-Attack             834
+  unknown C&C-FileDownload                  53
+  unknown C&C-Torii                         30
+  unknown C&C-Mirai                          2
+  unknown C&C-HeartBeat-FileDownload        11
+  unknown FileDownload                      18
+  unknown Okiru-Attack                       3
+split: train 64,400  val 13,800  test_known 13,800  test_unknown 32,344
+
+re-run forest keeps 30 numeric features
+  vs documented list, extra:   ['fin_count', 'psh_flag_number', 'ack_flag_number', 'rst_flag_number', 'Header_Length']
+  vs documented list, missing: ['resp_bytes', 'direction', 'byte_ratio']
+using re-run list: 30 numeric + 3 categorical = 33
+  NeSy rule features restored: ['resp_pkts']
+saved data/ctup_sep18/ (33 features)
+saved data/ctup_o_sep18/ (31 features)

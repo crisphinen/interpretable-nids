@@ -95,7 +95,7 @@ def load_dataset(dataset: str):
         X_tr, y_tr = _load("train")
         X_val, y_val = _load("val")
         n_classes = len(np.unique(y_tr))
-        rule_templates = CIC_RULES
+        rule_templates = rules_for(dataset)
 
     else:
         raise ValueError(f"Unknown dataset: {dataset}")

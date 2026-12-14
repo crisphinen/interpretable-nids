@@ -8,6 +8,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CTU_DIRS = {"ctu": "data", "ctuk": "data/ctuk", "ctuko": "data/ctuko"}
+# resample-sensitivity splits: 06_make_kfs_splits.py --sample-seed N --tag _rN
+CTU_DIRS.update({f"{b}_r{n}": f"data/{b}_r{n}" for n in (1, 2) for b in ("ctuk", "ctuko")})
+CTU_DIRS.update({f"ctuk_r{n}": f"data/ctuk_r{n}" for n in (3, 4)})
+# ctuk rows with alternative CBM inputs: NeSy columns (_n), rebuilt forest selection (_rr)
+CTU_DIRS.update({"ctuk_n": "data/ctuk_n", "ctuk_rr": "data/ctuk_rr"})
+# from-scratch reproducibility rerun: 06_make_kfs_splits.py --tag _v
+CTU_DIRS.update({"ctuk_v": "data/ctuk_v", "ctuko_v": "data/ctuko_v"})
 # robustness splits (06_make_kfs_splits.py --split alt|temporal): own re-selection, and _o = the
 # main split's 31-feature list (ctuk) on the same rows
 CTU_DIRS.update({n: f"data/{n}" for n in ("ctualt", "ctualt_o", "ctut", "ctut_o")})
@@ -15,8 +22,16 @@ CTU_DIRS.update({n: f"data/{n}" for n in ("ctualt", "ctualt_o", "ctut", "ctut_o"
 # host is test-only; _o = the main split's 31-feature list on the same rows
 CTU_DIRS.update({n: f"data/{n}" for n in ("ctud_h198", "ctud_o_h198", "ctud_h111", "ctud_o_h111",
                                          "ctud_h108", "ctud_o_h108")})
-# restored-features control (08_make_ctuk_n.py): ctuk rows, MLP/CBM input = NeSy-NIDS's 33 columns
-CTU_DIRS.update({"ctuk_n": "data/ctuk_n"})
+# round 3 (reviewer 1 comment 7): the other infected hosts with known-class traffic
+CTU_DIRS.update({f"ctud{o}_h{h}": f"data/ctud{o}_h{h}" for h in (195, 196, 197) for o in ("", "_o")})
+# ctup_<period> - capture-period holdout, 06_make_kfs_splits.py --split period --holdout-period <period>
+CTU_DIRS.update({f"ctup{o}_{p}": f"data/ctup{o}_{p}" for p in ("jul18", "sep18", "dec18") for o in ("", "_o")})
+# ctup{o}_b_<held-out>_<training> - training breadth (round 3, reviewer 2 question 8): test on one period,
+# train on one other period or on both (equal flows per class in all three; 06_make_kfs_splits.py
+# --split period --train-periods ... --class-n N)
+_PB = {"jul18": ("sep18", "dec18"), "sep18": ("jul18", "dec18"), "dec18": ("jul18", "sep18")}
+CTU_DIRS.update({f"ctup{o}_b_{p}_{t}": f"data/ctup{o}_b_{p}_{t}" for p, qs in _PB.items()
+                 for t in (*qs, "both") for o in ("", "_o")})
 # leave-family-out folds (cbm/run_lofo.py --make-folds): vocab variants over the base split's rows
 CTU_DIRS.update({f"ctuk_lofo_{s}": f"data/ctuk_lofo_{s}" for s in ("cchb", "ddos", "okiru")})
 # cic  - an earlier CIC split used by the lambda ablation (vocab.json and results only)
@@ -28,7 +43,11 @@ TON_DIRS = {"ton": "data/ton"}
 # tond_* - TON_IoT device-disjoint splits (07_make_splits_ton.py --holdout-attacker/--holdout-normal)
 TON_DIRS.update({n: f"data/{n}" for n in ("tond_a30", "tond_a31")})
 CIC_DIRS.update(TON_DIRS)
+# cicr_rN - resamples of cicr (04_make_splits_ciciot23.py --sample-seed N --name cicr_rN)
+CIC_DIRS.update({f"cicr_r{n}": f"data/cicr_r{n}" for n in (1, 2, 3, 4)})
 CIC_DIRS.update({f"cicr_lofo_{s}": f"data/cicr_lofo_{s}" for s in ("ddossyn", "mirai", "recon", "vuln")})
+# <tag>_zv - the same flows with the shared Zeek concept vocabulary (cbm/concepts.py, TON_CONCEPTS)
+CTU_DIRS.update({"ctuk_zv": "data/ctuk"})
 DATASETS = [*CTU_DIRS, *CIC_DIRS]
 
 

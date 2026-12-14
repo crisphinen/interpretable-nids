@@ -148,3 +148,38 @@ $PY -m cbm.make_alpha_figure --input results/nesy/alpha_sweep_main.json   # pape
 $PY -m cbm.make_paper_figures --main                          # paper/figures/auroc_vs_f1
 cp results/figures/*.pdf results/figures/*.png paper/figures/ # confounding, rule selectivity, drift
 ```
+
+## Second-revision analyses (round2/)
+
+Every script prints the values it adds to the manuscript and writes a JSON file to `results/round2/`.
+Rates at the rejection threshold use the tie-aware threshold of `round2/common.py`.
+
+```bash
+# resampled training sets and their intervals (Table III intervals, Sections IV-A and IV-B)
+bash round2/run_resample_queue.sh cuda:0 ctuk_r1 ctuk_r2 ctuk_r3 ctuk_r4 cicr_r1 cicr_r2 cicr_r3 cicr_r4
+$PY -m round2.openset_all --datasets ctuk cicr ton --device cuda:0             # Table V, open-set rows
+$PY -m round2.table1_tie --datasets ctuk --device cpu                          # Table III TPR at exactly 5% FPR
+$PY -m round2.resample_summary                                                 # intervals over samples, seeds, families
+$PY -m round2.unknown_redraw --datasets ctuk cicr --device cpu                 # ten redraws of the unknown flows
+# conventional detectors (Table III and V rows 1D-CNN, LSTM)
+$PY -m round2.conventional_nids --datasets ctuk cicr ton --device cuda:0
+# held-out hosts and capture periods (Section IV-B and Table VIII; per-group values in the supplement)
+$PY -m round2.period_holdout --device cpu
+$PY -m round2.period_recalibrate --device cpu                                  # Table VIII reset recall
+$PY -m round2.period_adapt --device cuda:0                                     # Table VIII refit recall, Own column
+$PY -m round2.period_breadth --device cpu                                      # training on two periods
+$PY -m round2.group_summary                                                    # six hosts, three periods
+# capture overlap of the main CTU split (Section IV-B)
+$PY round2/capture_overlap.py && $PY round2/capture_auroc_resample.py cpu
+# why unknown attacks are missed (Section IV-C, Table VII) and the alignment test
+$PY -m round2.concept_fidelity --datasets ctuk cicr ton --device cuda:0        # also the vocabulary ceiling
+$PY -m round2.alignment_mechanism --datasets ctuk cicr --device cuda:0
+# fidelity and explanations (Section IV-E, Table IX)
+$PY -m round2.nesy_influence --datasets ctuk cicr --device cuda:0
+$PY -m round2.explain_flows --datasets ctuk cicr ton --device cpu
+$PY -m round2.label_conflicts --datasets ctuk cicr ton                        # label-conflict ceiling (Section IV-A)
+# NeSy-NIDS on TON_IoT (TON_RULES in nesy/model.py)
+bash round2/run_ton_nesy.sh && $PY -m nesy.run_shared_eval --datasets ton --device cuda
+# computational cost (Section V)
+$PY -m round2.latency
+```

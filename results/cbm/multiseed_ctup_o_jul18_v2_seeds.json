@@ -1,0 +1,947 @@
+[
+  {
+    "variant": "MLPBaseline",
+    "seed": 0,
+    "gamma": 0.0,
+    "val_f1": 0.9243760949802348,
+    "test_f1": 0.5554857419563831,
+    "test_f1_per_class": [
+      0.7024101307189542,
+      0.5202575798229139,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.5429609,
+    "tpr5": 0.2827
+  },
+  {
+    "variant": "MLPBaseline",
+    "seed": 1,
+    "gamma": 0.0,
+    "val_f1": 0.924382115237938,
+    "test_f1": 0.5747376047349514,
+    "test_f1_per_class": [
+      0.5805199189736664,
+      0.719155242682475,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.5254403,
+    "tpr5": 0.157
+  },
+  {
+    "variant": "MLPBaseline",
+    "seed": 2,
+    "gamma": 0.0,
+    "val_f1": 0.9243099185196785,
+    "test_f1": 0.5557273869656479,
+    "test_f1_per_class": [
+      0.7028186274509803,
+      0.5205258921384491,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.54414056,
+    "tpr5": 0.2774
+  },
+  {
+    "variant": "MLPBaseline",
+    "seed": 3,
+    "gamma": 0.0,
+    "val_f1": 0.9243743467519222,
+    "test_f1": 0.5745615715969923,
+    "test_f1_per_class": [
+      0.5803021352012828,
+      0.7188137164040779,
+      0.0,
+      0.9991304347826087
+    ],
+    "auroc": 0.5370006399999999,
+    "tpr5": 0.2793
+  },
+  {
+    "variant": "MLPBaseline",
+    "seed": 4,
+    "gamma": 0.0,
+    "val_f1": 0.9243743467519222,
+    "test_f1": 0.5492762144319003,
+    "test_f1_per_class": [
+      0.6960040465351542,
+      0.5019703764098383,
+      0.0,
+      0.9991304347826087
+    ],
+    "auroc": 0.5583830399999999,
+    "tpr5": 0.2264
+  },
+  {
+    "variant": "JointCBM_g0",
+    "seed": 0,
+    "gamma": 0.0,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5497163647346314,
+    "test_f1_per_class": [
+      0.7032047356603388,
+      0.49624060150375937,
+      0.0,
+      0.9994201217744274
+    ],
+    "auroc": 0.52204064,
+    "tpr5": 0.1175,
+    "concept_acc": 0.7985960144927535,
+    "concept_acc_per": {
+      "is_beaconing": 0.6545652173913044,
+      "is_high_rate": 0.75,
+      "is_syn_heavy": 0.9355072463768116,
+      "is_short_connection": 0.7447826086956522,
+      "is_persistent": 0.6934057971014492,
+      "is_asymmetric": 0.976159420289855,
+      "is_single_packet_probe": 0.7913043478260869,
+      "is_incomplete_handshake": 0.8430434782608696
+    },
+    "probe_soft": 0.6333333333333333,
+    "probe_bin": 0.6332608695652174,
+    "leakage": 7.24637681158713e-05
+  },
+  {
+    "variant": "JointCBM_g0",
+    "seed": 1,
+    "gamma": 0.0,
+    "val_f1": 0.9241602458869813,
+    "test_f1": 0.5557595405404777,
+    "test_f1_per_class": [
+      0.7028186274509803,
+      0.5206545064377682,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.56850496,
+    "tpr5": 0.0775,
+    "concept_acc": 0.7907608695652174,
+    "concept_acc_per": {
+      "is_beaconing": 0.6500724637681159,
+      "is_high_rate": 0.7502173913043478,
+      "is_syn_heavy": 0.9995652173913043,
+      "is_short_connection": 0.5131884057971015,
+      "is_persistent": 0.7857246376811594,
+      "is_asymmetric": 0.9989855072463768,
+      "is_single_packet_probe": 0.7910144927536232,
+      "is_incomplete_handshake": 0.8373188405797102
+    },
+    "probe_soft": 0.6397826086956522,
+    "probe_bin": 0.64,
+    "leakage": -0.00021739130434783593
+  },
+  {
+    "variant": "JointCBM_g0",
+    "seed": 2,
+    "gamma": 0.0,
+    "val_f1": 0.9242286969472289,
+    "test_f1": 0.5557373533120225,
+    "test_f1_per_class": [
+      0.7030723690925793,
+      0.5207466093729018,
+      0.0,
+      0.9991304347826087
+    ],
+    "auroc": 0.6080189800000001,
+    "tpr5": 0.0027,
+    "concept_acc": 0.8075271739130435,
+    "concept_acc_per": {
+      "is_beaconing": 0.8202898550724638,
+      "is_high_rate": 0.8655072463768116,
+      "is_syn_heavy": 0.9341304347826087,
+      "is_short_connection": 0.9982608695652174,
+      "is_persistent": 0.7433333333333333,
+      "is_asymmetric": 0.6363768115942029,
+      "is_single_packet_probe": 0.7336956521739131,
+      "is_incomplete_handshake": 0.7286231884057971
+    },
+    "probe_soft": 0.64,
+    "probe_bin": 0.640072463768116,
+    "leakage": -7.246376811598232e-05
+  },
+  {
+    "variant": "JointCBM_g0",
+    "seed": 3,
+    "gamma": 0.0,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5558266006263145,
+    "test_f1_per_class": [
+      0.7028186274509803,
+      0.5209227467811158,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.55764996,
+    "tpr5": 0.0781,
+    "concept_acc": 0.808641304347826,
+    "concept_acc_per": {
+      "is_beaconing": 0.7202173913043478,
+      "is_high_rate": 0.7502173913043478,
+      "is_syn_heavy": 0.7639130434782608,
+      "is_short_connection": 0.9884057971014493,
+      "is_persistent": 0.7363768115942029,
+      "is_asymmetric": 0.9757971014492753,
+      "is_single_packet_probe": 0.6964492753623188,
+      "is_incomplete_handshake": 0.8377536231884058
+    },
+    "probe_soft": 0.6397826086956522,
+    "probe_bin": 0.6339130434782608,
+    "leakage": 0.005869565217391348
+  },
+  {
+    "variant": "JointCBM_g0",
+    "seed": 4,
+    "gamma": 0.0,
+    "val_f1": 0.924150684218628,
+    "test_f1": 0.5555885634164242,
+    "test_f1_per_class": [
+      0.7025316455696202,
+      0.5202575798229139,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.63330856,
+    "tpr5": 0.0276,
+    "concept_acc": 0.7598188405797102,
+    "concept_acc_per": {
+      "is_beaconing": 0.7960869565217391,
+      "is_high_rate": 0.7102898550724638,
+      "is_syn_heavy": 0.7468840579710145,
+      "is_short_connection": 0.7448550724637681,
+      "is_persistent": 0.5841304347826087,
+      "is_asymmetric": 0.976231884057971,
+      "is_single_packet_probe": 0.6822463768115942,
+      "is_incomplete_handshake": 0.8378260869565217
+    },
+    "probe_soft": 0.6395652173913043,
+    "probe_bin": 0.6393478260869565,
+    "leakage": 0.00021739130434783593
+  },
+  {
+    "variant": "JointCBM_g0.1",
+    "seed": 0,
+    "gamma": 0.1,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5495474519621363,
+    "test_f1_per_class": [
+      0.6966723980985132,
+      0.5022421524663677,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.69924494,
+    "tpr5": 0.1448,
+    "concept_acc": 0.7902355072463768,
+    "concept_acc_per": {
+      "is_beaconing": 0.4202173913043478,
+      "is_high_rate": 0.75,
+      "is_syn_heavy": 0.9470289855072463,
+      "is_short_connection": 0.9942753623188406,
+      "is_persistent": 0.6936231884057971,
+      "is_asymmetric": 0.976304347826087,
+      "is_single_packet_probe": 0.691376811594203,
+      "is_incomplete_handshake": 0.8490579710144928
+    },
+    "probe_soft": 0.6390579710144928,
+    "probe_bin": 0.6332608695652174,
+    "leakage": 0.005797101449275366
+  },
+  {
+    "variant": "JointCBM_g0.1",
+    "seed": 1,
+    "gamma": 0.1,
+    "val_f1": 0.9243026680405665,
+    "test_f1": 0.5555882022014591,
+    "test_f1_per_class": [
+      0.702675107208495,
+      0.5202575798229139,
+      0.0,
+      0.9994201217744274
+    ],
+    "auroc": 0.73636926,
+    "tpr5": 0.007,
+    "concept_acc": 0.84125,
+    "concept_acc_per": {
+      "is_beaconing": 0.528840579710145,
+      "is_high_rate": 0.9997826086956522,
+      "is_syn_heavy": 0.7981884057971015,
+      "is_short_connection": 0.866304347826087,
+      "is_persistent": 0.8473913043478261,
+      "is_asymmetric": 0.9985507246376811,
+      "is_single_packet_probe": 0.8426086956521739,
+      "is_incomplete_handshake": 0.8483333333333334
+    },
+    "probe_soft": 0.6396376811594203,
+    "probe_bin": 0.628840579710145,
+    "leakage": 0.01079710144927537
+  },
+  {
+    "variant": "JointCBM_g0.1",
+    "seed": 2,
+    "gamma": 0.1,
+    "val_f1": 0.9243081887561947,
+    "test_f1": 0.5555031932370695,
+    "test_f1_per_class": [
+      0.7024101307189542,
+      0.5203273849456594,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.6139256200000001,
+    "tpr5": 0.0144,
+    "concept_acc": 0.8031340579710144,
+    "concept_acc_per": {
+      "is_beaconing": 0.821376811594203,
+      "is_high_rate": 0.9167391304347826,
+      "is_syn_heavy": 0.9471014492753623,
+      "is_short_connection": 0.9994202898550725,
+      "is_persistent": 0.9821739130434782,
+      "is_asymmetric": 0.6365217391304347,
+      "is_single_packet_probe": 0.633695652173913,
+      "is_incomplete_handshake": 0.4880434782608696
+    },
+    "probe_soft": 0.6396376811594203,
+    "probe_bin": 0.640072463768116,
+    "leakage": -0.00043478260869567187
+  },
+  {
+    "variant": "JointCBM_g0.1",
+    "seed": 3,
+    "gamma": 0.1,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5430954939558696,
+    "test_f1_per_class": [
+      0.8306578153289077,
+      0.5207243460764588,
+      0.0005785363031530228,
+      0.8204212781149589
+    ],
+    "auroc": 0.53816296,
+    "tpr5": 0.0023,
+    "concept_acc": 0.7946557971014492,
+    "concept_acc_per": {
+      "is_beaconing": 0.6781884057971015,
+      "is_high_rate": 0.999927536231884,
+      "is_syn_heavy": 0.7163768115942029,
+      "is_short_connection": 0.9944202898550725,
+      "is_persistent": 0.6930434782608695,
+      "is_asymmetric": 0.8259420289855073,
+      "is_single_packet_probe": 0.6115942028985507,
+      "is_incomplete_handshake": 0.8377536231884058
+    },
+    "probe_soft": 0.6397826086956522,
+    "probe_bin": 0.6396376811594203,
+    "leakage": 0.00014492753623185362
+  },
+  {
+    "variant": "JointCBM_g0.1",
+    "seed": 4,
+    "gamma": 0.1,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5555885634164242,
+    "test_f1_per_class": [
+      0.7025316455696202,
+      0.5202575798229139,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.5792191,
+    "tpr5": 0.0283,
+    "concept_acc": 0.7741123188405797,
+    "concept_acc_per": {
+      "is_beaconing": 0.7960144927536232,
+      "is_high_rate": 0.710072463768116,
+      "is_syn_heavy": 0.749927536231884,
+      "is_short_connection": 0.7448550724637681,
+      "is_persistent": 0.5871014492753623,
+      "is_asymmetric": 0.976231884057971,
+      "is_single_packet_probe": 0.7910869565217391,
+      "is_incomplete_handshake": 0.8376086956521739
+    },
+    "probe_soft": 0.6395652173913043,
+    "probe_bin": 0.6395652173913043,
+    "leakage": 0.0
+  },
+  {
+    "variant": "JointCBM_g0.5",
+    "seed": 0,
+    "gamma": 0.5,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5496841546249164,
+    "test_f1_per_class": [
+      0.696540562411491,
+      0.5029207988045102,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.76228874,
+    "tpr5": 0.4634,
+    "concept_acc": 0.7715398550724637,
+    "concept_acc_per": {
+      "is_beaconing": 0.4202173913043478,
+      "is_high_rate": 0.750072463768116,
+      "is_syn_heavy": 0.7976811594202898,
+      "is_short_connection": 0.9945652173913043,
+      "is_persistent": 0.693695652173913,
+      "is_asymmetric": 0.976231884057971,
+      "is_single_packet_probe": 0.691376811594203,
+      "is_incomplete_handshake": 0.8484782608695652
+    },
+    "probe_soft": 0.6331884057971015,
+    "probe_bin": 0.633695652173913,
+    "leakage": -0.0005072463768115432
+  },
+  {
+    "variant": "JointCBM_g0.5",
+    "seed": 1,
+    "gamma": 0.5,
+    "val_f1": 0.9243003868365958,
+    "test_f1": 0.5551485171721542,
+    "test_f1_per_class": [
+      0.7021623827009384,
+      0.5188666577145159,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.57676864,
+    "tpr5": 0.0072,
+    "concept_acc": 0.8168840579710146,
+    "concept_acc_per": {
+      "is_beaconing": 0.9147101449275362,
+      "is_high_rate": 0.750072463768116,
+      "is_syn_heavy": 0.716159420289855,
+      "is_short_connection": 0.745,
+      "is_persistent": 0.7813043478260869,
+      "is_asymmetric": 0.9989855072463768,
+      "is_single_packet_probe": 0.7913768115942029,
+      "is_incomplete_handshake": 0.837463768115942
+    },
+    "probe_soft": 0.6329710144927536,
+    "probe_bin": 0.6333333333333333,
+    "leakage": -0.00036231884057968955
+  },
+  {
+    "variant": "JointCBM_g0.5",
+    "seed": 2,
+    "gamma": 0.5,
+    "val_f1": 0.9243081887561947,
+    "test_f1": 0.5749498361275714,
+    "test_f1_per_class": [
+      0.5810206663854913,
+      0.719213649851632,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.67768264,
+    "tpr5": 0.0467,
+    "concept_acc": 0.8381068840579711,
+    "concept_acc_per": {
+      "is_beaconing": 0.7842028985507247,
+      "is_high_rate": 0.6860144927536231,
+      "is_syn_heavy": 0.9357246376811594,
+      "is_short_connection": 0.9996376811594203,
+      "is_persistent": 0.9808695652173913,
+      "is_asymmetric": 0.6408695652173914,
+      "is_single_packet_probe": 0.8395652173913043,
+      "is_incomplete_handshake": 0.8379710144927536
+    },
+    "probe_soft": 0.640072463768116,
+    "probe_bin": 0.640072463768116,
+    "leakage": 0.0
+  },
+  {
+    "variant": "JointCBM_g0.5",
+    "seed": 3,
+    "gamma": 0.5,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.555809136406562,
+    "test_f1_per_class": [
+      0.7028186274509803,
+      0.5208528899021054,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.7031335200000001,
+    "tpr5": 0.1131,
+    "concept_acc": 0.8205163043478261,
+    "concept_acc_per": {
+      "is_beaconing": 0.7655072463768116,
+      "is_high_rate": 0.999927536231884,
+      "is_syn_heavy": 0.7973188405797101,
+      "is_short_connection": 0.9944927536231885,
+      "is_persistent": 0.592391304347826,
+      "is_asymmetric": 0.976159420289855,
+      "is_single_packet_probe": 0.6004347826086956,
+      "is_incomplete_handshake": 0.8378985507246377
+    },
+    "probe_soft": 0.6396376811594203,
+    "probe_bin": 0.6331159420289855,
+    "leakage": 0.006521739130434856
+  },
+  {
+    "variant": "JointCBM_g0.5",
+    "seed": 4,
+    "gamma": 0.5,
+    "val_f1": 0.9242168531607063,
+    "test_f1": 0.5556060146971105,
+    "test_f1_per_class": [
+      0.7025316455696202,
+      0.5203273849456594,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.69755858,
+    "tpr5": 0.0683,
+    "concept_acc": 0.8090489130434784,
+    "concept_acc_per": {
+      "is_beaconing": 0.8084057971014493,
+      "is_high_rate": 0.7792028985507247,
+      "is_syn_heavy": 0.9997101449275362,
+      "is_short_connection": 0.745,
+      "is_persistent": 0.47391304347826085,
+      "is_asymmetric": 0.985072463768116,
+      "is_single_packet_probe": 0.8434782608695652,
+      "is_incomplete_handshake": 0.8376086956521739
+    },
+    "probe_soft": 0.6397101449275362,
+    "probe_bin": 0.6276086956521739,
+    "leakage": 0.012101449275362275
+  },
+  {
+    "variant": "JointCBM_g1.0",
+    "seed": 0,
+    "gamma": 1.0,
+    "val_f1": 0.9238040084480564,
+    "test_f1": 0.3550255467231754,
+    "test_f1_per_class": [
+      0.026300340495479628,
+      0.7202965708989806,
+      0.0,
+      0.6735052754982415
+    ],
+    "auroc": 0.64892476,
+    "tpr5": 0.5299,
+    "concept_acc": 0.9011141304347826,
+    "concept_acc_per": {
+      "is_beaconing": 0.6555797101449276,
+      "is_high_rate": 0.999927536231884,
+      "is_syn_heavy": 0.947391304347826,
+      "is_short_connection": 0.9888405797101449,
+      "is_persistent": 0.8969565217391304,
+      "is_asymmetric": 0.976304347826087,
+      "is_single_packet_probe": 0.8948550724637682,
+      "is_incomplete_handshake": 0.8490579710144928
+    },
+    "probe_soft": 0.6402898550724637,
+    "probe_bin": 0.3894927536231884,
+    "leakage": 0.2507971014492753
+  },
+  {
+    "variant": "JointCBM_g1.0",
+    "seed": 1,
+    "gamma": 1.0,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5498276417396912,
+    "test_f1_per_class": [
+      0.696488209695375,
+      0.503257328990228,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.51807778,
+    "tpr5": 0.0023,
+    "concept_acc": 0.8135507246376812,
+    "concept_acc_per": {
+      "is_beaconing": 0.8297101449275363,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.7160869565217391,
+      "is_short_connection": 0.7451449275362318,
+      "is_persistent": 0.8320289855072464,
+      "is_asymmetric": 0.9982608695652174,
+      "is_single_packet_probe": 0.7913768115942029,
+      "is_incomplete_handshake": 0.5957971014492753
+    },
+    "probe_soft": 0.6332608695652174,
+    "probe_bin": 0.6331159420289855,
+    "leakage": 0.00014492753623196464
+  },
+  {
+    "variant": "JointCBM_g1.0",
+    "seed": 2,
+    "gamma": 1.0,
+    "val_f1": 0.9243081887561947,
+    "test_f1": 0.5556915069050266,
+    "test_f1_per_class": [
+      0.702675107208495,
+      0.5205258921384491,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.66784906,
+    "tpr5": 0.0909,
+    "concept_acc": 0.8234963768115942,
+    "concept_acc_per": {
+      "is_beaconing": 0.7739855072463768,
+      "is_high_rate": 0.999927536231884,
+      "is_syn_heavy": 0.7981159420289855,
+      "is_short_connection": 0.9947826086956522,
+      "is_persistent": 0.8339855072463768,
+      "is_asymmetric": 0.976304347826087,
+      "is_single_packet_probe": 0.5897826086956521,
+      "is_incomplete_handshake": 0.6210869565217392
+    },
+    "probe_soft": 0.633840579710145,
+    "probe_bin": 0.6327536231884058,
+    "leakage": 0.0010869565217391797
+  },
+  {
+    "variant": "JointCBM_g1.0",
+    "seed": 3,
+    "gamma": 1.0,
+    "val_f1": 0.9241602458869813,
+    "test_f1": 0.5558266006263145,
+    "test_f1_per_class": [
+      0.7028186274509803,
+      0.5209227467811158,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.5293396,
+    "tpr5": 0.1418,
+    "concept_acc": 0.8430072463768117,
+    "concept_acc_per": {
+      "is_beaconing": 0.7656521739130435,
+      "is_high_rate": 0.7502173913043478,
+      "is_syn_heavy": 0.8491304347826087,
+      "is_short_connection": 0.9944927536231885,
+      "is_persistent": 0.842391304347826,
+      "is_asymmetric": 0.976159420289855,
+      "is_single_packet_probe": 0.7281159420289856,
+      "is_incomplete_handshake": 0.8378985507246377
+    },
+    "probe_soft": 0.6397826086956522,
+    "probe_bin": 0.633840579710145,
+    "leakage": 0.0059420289855072195
+  },
+  {
+    "variant": "JointCBM_g1.0",
+    "seed": 4,
+    "gamma": 1.0,
+    "val_f1": 0.9242246550803053,
+    "test_f1": 0.5555849736100967,
+    "test_f1_per_class": [
+      0.7024101307189542,
+      0.5206545064377682,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.50068016,
+    "tpr5": 0.0583,
+    "concept_acc": 0.8109239130434782,
+    "concept_acc_per": {
+      "is_beaconing": 0.8029710144927537,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.7502173913043478,
+      "is_short_connection": 0.744927536231884,
+      "is_persistent": 0.5841304347826087,
+      "is_asymmetric": 0.9758695652173913,
+      "is_single_packet_probe": 0.7914492753623188,
+      "is_incomplete_handshake": 0.8378260869565217
+    },
+    "probe_soft": 0.6396376811594203,
+    "probe_bin": 0.6394202898550725,
+    "leakage": 0.00021739130434783593
+  },
+  {
+    "variant": "SequentialCBM",
+    "seed": 0,
+    "gamma": 0.0,
+    "val_f1": 0.5773632004437799,
+    "test_f1": 0.5602375539747461,
+    "test_f1_per_class": [
+      0.5695013661202186,
+      0.6770114942528735,
+      0.013766519823788546,
+      0.9806708357021034
+    ],
+    "auroc": 0.8470232400000001,
+    "tpr5": 0.5982,
+    "concept_acc": 0.9751449275362318,
+    "concept_acc_per": {
+      "is_beaconing": 0.8157971014492753,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9997101449275362,
+      "is_short_connection": 0.9983333333333333,
+      "is_persistent": 0.9942753623188406,
+      "is_asymmetric": 0.9994202898550725,
+      "is_single_packet_probe": 0.9939130434782608,
+      "is_incomplete_handshake": 0.9997101449275362
+    },
+    "probe_soft": 0.7191304347826087,
+    "probe_bin": 0.47731884057971014,
+    "leakage": 0.2418115942028986
+  },
+  {
+    "variant": "SequentialCBM",
+    "seed": 1,
+    "gamma": 0.0,
+    "val_f1": 0.5786645477459904,
+    "test_f1": 0.31839585927399594,
+    "test_f1_per_class": [
+      0.0008707009142359599,
+      0.6770114942528735,
+      0.013766519823788546,
+      0.5819347221050856
+    ],
+    "auroc": 0.8131470000000001,
+    "tpr5": 0.5159,
+    "concept_acc": 0.9756884057971015,
+    "concept_acc_per": {
+      "is_beaconing": 0.822391304347826,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9997826086956522,
+      "is_short_connection": 0.9984057971014493,
+      "is_persistent": 0.9942753623188406,
+      "is_asymmetric": 0.9994927536231885,
+      "is_single_packet_probe": 0.9913768115942029,
+      "is_incomplete_handshake": 0.9997826086956522
+    },
+    "probe_soft": 0.6971014492753623,
+    "probe_bin": 0.4782608695652174,
+    "leakage": 0.21884057971014492
+  },
+  {
+    "variant": "SequentialCBM",
+    "seed": 2,
+    "gamma": 0.0,
+    "val_f1": 0.5628970555684083,
+    "test_f1": 0.2826346152952869,
+    "test_f1_per_class": [
+      0.48247006204010967,
+      0.6327459908928925,
+      0.014938236139040505,
+      0.000384172109104879
+    ],
+    "auroc": 0.87199468,
+    "tpr5": 0.6723,
+    "concept_acc": 0.9750905797101449,
+    "concept_acc_per": {
+      "is_beaconing": 0.8157971014492753,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9997101449275362,
+      "is_short_connection": 0.9998550724637681,
+      "is_persistent": 0.9939855072463768,
+      "is_asymmetric": 0.9997101449275362,
+      "is_single_packet_probe": 0.9918840579710145,
+      "is_incomplete_handshake": 0.9997826086956522
+    },
+    "probe_soft": 0.7190579710144928,
+    "probe_bin": 0.47731884057971014,
+    "leakage": 0.24173913043478262
+  },
+  {
+    "variant": "SequentialCBM",
+    "seed": 3,
+    "gamma": 0.0,
+    "val_f1": 0.5761205035529224,
+    "test_f1": 0.5305191599253836,
+    "test_f1_per_class": [
+      0.8161017986051633,
+      0.48557295960428687,
+      0.011576626240352812,
+      0.808825255251731
+    ],
+    "auroc": 0.73786486,
+    "tpr5": 0.5363,
+    "concept_acc": 0.9391576086956522,
+    "concept_acc_per": {
+      "is_beaconing": 0.7852173913043479,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9995652173913043,
+      "is_short_connection": 0.9994927536231885,
+      "is_persistent": 0.993768115942029,
+      "is_asymmetric": 0.9994202898550725,
+      "is_single_packet_probe": 0.8852173913043478,
+      "is_incomplete_handshake": 0.8505797101449275
+    },
+    "probe_soft": 0.7199275362318841,
+    "probe_bin": 0.4777536231884058,
+    "leakage": 0.2421739130434783
+  },
+  {
+    "variant": "SequentialCBM",
+    "seed": 4,
+    "gamma": 0.0,
+    "val_f1": 0.577177556798636,
+    "test_f1": 0.5165439809790385,
+    "test_f1_per_class": [
+      0.7994248741912293,
+      0.449634214969049,
+      0.007732670533001933,
+      0.8093841642228738
+    ],
+    "auroc": 0.9072686,
+    "tpr5": 0.6751,
+    "concept_acc": 0.9563496376811593,
+    "concept_acc_per": {
+      "is_beaconing": 0.8154347826086956,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.999927536231884,
+      "is_short_connection": 0.998840579710145,
+      "is_persistent": 0.9931884057971014,
+      "is_asymmetric": 0.9995652173913043,
+      "is_single_packet_probe": 0.9931159420289855,
+      "is_incomplete_handshake": 0.8507246376811595
+    },
+    "probe_soft": 0.72,
+    "probe_bin": 0.47833333333333333,
+    "leakage": 0.24166666666666664
+  },
+  {
+    "variant": "HybridCBM",
+    "seed": 0,
+    "gamma": 0.0,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5751278025806756,
+    "test_f1_per_class": [
+      0.5816739790752615,
+      0.7198515769944341,
+      0.0,
+      0.9989856542530068
+    ],
+    "auroc": 0.766613,
+    "tpr5": 0.2417,
+    "concept_acc": 0.9209692028985508,
+    "concept_acc_per": {
+      "is_beaconing": 0.813695652173913,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9994927536231885,
+      "is_short_connection": 0.9991304347826087,
+      "is_persistent": 0.8435507246376811,
+      "is_asymmetric": 0.9760869565217392,
+      "is_single_packet_probe": 0.885,
+      "is_incomplete_handshake": 0.8507971014492753
+    },
+    "probe_soft": 0.483695652173913,
+    "probe_bin": 0.49,
+    "leakage": -0.0063043478260869645
+  },
+  {
+    "variant": "HybridCBM",
+    "seed": 1,
+    "gamma": 0.0,
+    "val_f1": 0.9243743467519222,
+    "test_f1": 0.5556418801068292,
+    "test_f1_per_class": [
+      0.702675107208495,
+      0.5203273849456594,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.7066895799999999,
+    "tpr5": 0.1504,
+    "concept_acc": 0.9411956521739131,
+    "concept_acc_per": {
+      "is_beaconing": 0.933623188405797,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9995652173913043,
+      "is_short_connection": 0.9998550724637681,
+      "is_persistent": 0.9928985507246377,
+      "is_asymmetric": 0.8686231884057971,
+      "is_single_packet_probe": 0.8847826086956522,
+      "is_incomplete_handshake": 0.8502173913043478
+    },
+    "probe_soft": 0.7322463768115942,
+    "probe_bin": 0.5978985507246377,
+    "leakage": 0.1343478260869565
+  },
+  {
+    "variant": "HybridCBM",
+    "seed": 2,
+    "gamma": 0.0,
+    "val_f1": 0.9242342176628573,
+    "test_f1": 0.5557770004501503,
+    "test_f1_per_class": [
+      0.7028186274509803,
+      0.5207243460764588,
+      0.0,
+      0.9995650282731623
+    ],
+    "auroc": 0.7746209000000001,
+    "tpr5": 0.1382,
+    "concept_acc": 0.9769927536231884,
+    "concept_acc_per": {
+      "is_beaconing": 0.9633333333333334,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9994927536231885,
+      "is_short_connection": 0.9940579710144928,
+      "is_persistent": 0.9931884057971014,
+      "is_asymmetric": 0.9760144927536232,
+      "is_single_packet_probe": 0.8905072463768116,
+      "is_incomplete_handshake": 0.9993478260869565
+    },
+    "probe_soft": 0.7298550724637681,
+    "probe_bin": 0.4777536231884058,
+    "leakage": 0.2521014492753623
+  },
+  {
+    "variant": "HybridCBM",
+    "seed": 3,
+    "gamma": 0.0,
+    "val_f1": 0.924382115237938,
+    "test_f1": 0.5687275079514995,
+    "test_f1_per_class": [
+      0.576481434917442,
+      0.6991533396048918,
+      0.0,
+      0.9992752572836643
+    ],
+    "auroc": 0.7591430599999999,
+    "tpr5": 0.1995,
+    "concept_acc": 0.963677536231884,
+    "concept_acc_per": {
+      "is_beaconing": 0.9636231884057971,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9995652173913043,
+      "is_short_connection": 0.9990579710144928,
+      "is_persistent": 0.993840579710145,
+      "is_asymmetric": 0.8686956521739131,
+      "is_single_packet_probe": 0.8852898550724637,
+      "is_incomplete_handshake": 0.9993478260869565
+    },
+    "probe_soft": 0.7307246376811595,
+    "probe_bin": 0.5971739130434782,
+    "leakage": 0.13355072463768125
+  },
+  {
+    "variant": "HybridCBM",
+    "seed": 4,
+    "gamma": 0.0,
+    "val_f1": 0.9242908128460946,
+    "test_f1": 0.5664292821879628,
+    "test_f1_per_class": [
+      0.7081192189105858,
+      0.5197527546358506,
+      0.03914893617021276,
+      0.9986962190352021
+    ],
+    "auroc": 0.6574167599999999,
+    "tpr5": 0.1247,
+    "concept_acc": 0.9579981884057971,
+    "concept_acc_per": {
+      "is_beaconing": 0.9702173913043478,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9995652173913043,
+      "is_short_connection": 0.9881159420289856,
+      "is_persistent": 0.995072463768116,
+      "is_asymmetric": 0.9760144927536232,
+      "is_single_packet_probe": 0.8847101449275362,
+      "is_incomplete_handshake": 0.8502898550724638
+    },
+    "probe_soft": 0.7380434782608696,
+    "probe_bin": 0.4867391304347826,
+    "leakage": 0.25130434782608696
+  }
+]

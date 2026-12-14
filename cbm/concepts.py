@@ -171,6 +171,10 @@ def cic_concept_labels(df: pd.DataFrame) -> np.ndarray:
 # the logs carry no flag counts or inter-arrival times, so is_beaconing, is_syn_heavy and the
 # syn/fin handshake test are replaced by connection-state, responsiveness and web-service concepts.
 
+# The TON concepts read only Zeek conn-log fields (duration, packets each way, connection state, service),
+# which CTU-IoT-23 flows (Zeek conn records) also carry: they are the shared Zeek vocabulary of both
+# corpora (dataset tags ending in _zv, e.g. ctuk_zv = CTU flows with this vocabulary). Missing
+# durations (Zeek "-") count as 0 on both corpora, as in the TON_IoT release.
 TON_CONCEPTS = [
     "is_high_rate",
     "is_short_connection",
@@ -184,10 +188,8 @@ TON_CONCEPTS = [
 TON_INCOMPLETE_STATES = {"S0", "S1", "REJ", "RSTOS0", "RSTRH", "SH", "SHR"}
 
 
-def ton_concept_labels(df: pd.DataFrame) -> np.ndarray:
-    dur = df["raw_duration"].values.astype(np.float64)
-    sp = df["raw_src_pkts"].values.astype(np.float64)
-    dp = df["raw_dst_pkts"].values.astype(np.float64)
+def zeek_concepts(dur, sp, dp, conn_state, service) -> np.ndarray:
+    dur, sp, dp = (np.asarray(a, dtype=np.float64) for a in (dur, sp, dp))
     with np.errstate(divide="ignore", invalid="ignore"):
         rate = np.where(dur > 0, (sp + dp) / dur, 0.0)
     C = np.stack([
@@ -196,11 +198,45 @@ def ton_concept_labels(df: pd.DataFrame) -> np.ndarray:
         dur > 2.5,
         (dp == 0) & (sp > 1),
         sp == 1,
-        df["raw_conn_state"].isin(TON_INCOMPLETE_STATES).values,
+        pd.Series(conn_state).isin(TON_INCOMPLETE_STATES).values,
         dp > 0,
-        df["raw_service"].isin({"http", "ssl"}).values,
+        pd.Series(service).isin({"http", "ssl"}).values,
     ], axis=1)
     return C.astype(np.float32)
+
+
+def ton_concept_labels(df: pd.DataFrame) -> np.ndarray:
+    return zeek_concepts(df["raw_duration"].values, df["raw_src_pkts"].values, df["raw_dst_pkts"].values,
+                         df["raw_conn_state"].values, df["raw_service"].values)
+
+
+def ctu_zeek_concept_labels(df: pd.DataFrame, cat_vocabs: dict) -> np.ndarray:
+    """the shared Zeek vocabulary on CTU flows; categorical ids decoded with the split's vocab (0 = unseen)"""
+    dec = {c: {i: s for s, i in cat_vocabs[c].items()} for c in ("conn_state", "service")}
+    return zeek_concepts(np.maximum(df["duration"].values, 0.0), df["orig_pkts"].values, df["resp_pkts"].values,
+                         df["conn_state_id"].map(dec["conn_state"]).fillna("").values,
+                         df["service_id"].map(dec["service"]).fillna("").values)
+
+
+def shared_vocab(dataset: str) -> bool:
+    return dataset.endswith("_zv")
+
+
+def concept_names_for(dataset: str) -> list:
+    from dsets import is_ctu, is_ton
+    if shared_vocab(dataset) or is_ton(dataset):
+        return TON_CONCEPTS
+    return CTU_CONCEPTS if is_ctu(dataset) else CIC_CONCEPTS
+
+
+def concept_labels_for(dataset: str, df: pd.DataFrame) -> np.ndarray:
+    """concept labels of a dataset tag: its corpus's own vocabulary, or the shared Zeek one for *_zv"""
+    from dsets import is_ctu, is_ton, load_vocab
+    if shared_vocab(dataset):
+        return ctu_zeek_concept_labels(df, load_vocab(dataset)["cat_vocabs"]) if is_ctu(dataset) else ton_concept_labels(df)
+    if is_ctu(dataset):
+        return ctu_concept_labels(df)
+    return (ton_concept_labels if is_ton(dataset) else cic_concept_labels)(df)
 
 
 # quality analysis

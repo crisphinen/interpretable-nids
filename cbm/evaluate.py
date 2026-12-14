@@ -28,6 +28,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from cbm.concepts import (
     CTU_CONCEPTS, CIC_CONCEPTS,
     ctu_concept_labels, cic_concept_labels, ton_concept_labels, TON_CONCEPTS,
+    concept_labels_for, concept_names_for,
 )
 from cbm.model import MLPBaseline, JointCBM, SequentialCBM, HybridCBM
 from dsets import DATASETS, is_ctu, is_cic, is_ton, data_dir as dataset_dir
@@ -55,7 +56,7 @@ def load_test_data(dataset: str, unknown_file: str = "test_unknown.parquet"):
             df = df[mask].reset_index(drop=True)
             X = df[feature_cols].values.astype(np.float32)
             y = np.array([id_map[lid] for lid in df["label_id"].values], dtype=np.int64)
-            C = ctu_concept_labels(df)
+            C = concept_labels_for(dataset, df)
             return X, y, C
 
         def _load_unknown(max_rows=10000):
@@ -71,7 +72,7 @@ def load_test_data(dataset: str, unknown_file: str = "test_unknown.parquet"):
         X_train, y_train, C_train = _load_known("train")
         X_val_known, _, _ = _load_known("val")
         X_unknown = _load_unknown()
-        concept_names = CTU_CONCEPTS
+        concept_names = concept_names_for(dataset)
 
     elif is_cic(dataset):
         data_dir = dataset_dir(dataset)
@@ -88,7 +89,7 @@ def load_test_data(dataset: str, unknown_file: str = "test_unknown.parquet"):
             df = df[mask].reset_index(drop=True)
             X = df[feature_cols].values.astype(np.float32)
             y = np.array([id_map[lid] for lid in df["label_id"].values], dtype=np.int64)
-            C = (ton_concept_labels if is_ton(dataset) else cic_concept_labels)(df)
+            C = concept_labels_for(dataset, df)
             return X, y, C
 
         def _load_unknown(max_per_class=2000):
@@ -153,6 +154,12 @@ def rebuild_model(model_name: str, n_features: int, n_classes: int, n_concepts: 
         return SequentialCBM(n_features, n_concepts, n_classes, EMBED_DIM)
     elif model_name == "HybridCBM":
         return HybridCBM(n_features, n_concepts, n_classes, EMBED_DIM)
+    elif model_name == "CNN1D":
+        from cbm.model import CNN1DBaseline
+        return CNN1DBaseline(n_features, n_classes, EMBED_DIM)
+    elif model_name == "LSTM":
+        from cbm.model import LSTMBaseline
+        return LSTMBaseline(n_features, n_classes, EMBED_DIM)
     else:
         raise ValueError(f"Unknown model: {model_name}")
 

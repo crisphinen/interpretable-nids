@@ -1,0 +1,33 @@
+known 92000 unknown 32344 ts null known 0.000 unknown 0.000 blocks 16
+
+unknown share in a block that has known-sample flows: 0.746
+unknown share whose src_ip appears in known sample: 0.888
+unknown share sharing block AND src_ip: 0.634
+                            blk_known  ip_known  count
+detailed_label                                        
+Attack                          1.000     0.707   9398
+C&C                             0.626     0.999  21995
+C&C-FileDownload                1.000     0.792     53
+C&C-HeartBeat-Attack            1.000     0.000    834
+C&C-HeartBeat-FileDownload      1.000     0.000     11
+C&C-Mirai                       1.000     1.000      2
+C&C-Torii                       1.000     1.000     30
+FileDownload                    1.000     0.889     18
+Okiru-Attack                    1.000     1.000      3
+grp  known  unknown       start                    known_classes                                                                          unknown_families
+blk                                                                                                                                                       
+0      355        7  2018-05-09                           Benign                                                                                       C&C
+1        4     5970  2018-05-19                           Benign                                                                                Attack,C&C
+2     8269        0  2018-07-20  Benign,C&C-HeartBeat,DDoS,Okiru                                                                                          
+3       17        0  2018-07-25                           Benign                                                                                          
+4        0     8222  2018-07-31                                                                                                                        C&C
+5    25892        4  2018-09-06  Benign,C&C-HeartBeat,DDoS,Okiru                                                                                    Attack
+6        2        0  2018-09-21                           Benign                                                                                          
+7        8       30  2018-10-02                           Benign                                                                                 C&C-Torii
+8        2        0  2018-10-25                           Benign                                                                                          
+9    34519     6805  2018-12-20  Benign,C&C-HeartBeat,DDoS,Okiru                                                  Attack,C&C,C&C-FileDownload,Okiru-Attack
+10      11     2207  2019-01-09                           Benign                                                                                Attack,C&C
+11   18672     3545  2019-01-10                Benign,DDoS,Okiru                                                         C&C,C&C-FileDownload,FileDownload
+12       5     5534  2019-02-28                           Benign  Attack,C&C,C&C-FileDownload,C&C-HeartBeat-Attack,C&C-HeartBeat-FileDownload,FileDownload
+13       1       20  2019-03-08                           Benign                                                            C&C,C&C-FileDownload,C&C-Mirai
+15    4243        0  2019-09-20               C&C-HeartBeat,DDoS                                                                                          

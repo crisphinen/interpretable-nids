@@ -1,0 +1,47 @@
+[ctuk_zv] MLPBaseline    n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=4.9% unk recall pooled=0.641 eqfam=0.881 (1%: 0.719) unk prec=0.948 macroF1(C+1)=0.765 eqfam AUROC=0.948
+[ctuk_zv] JointCBM_g0    n=5 | wF1=0.9330 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.2% unk recall pooled=0.560 eqfam=0.737 (1%: 0.533) unk prec=0.937 macroF1(C+1)=0.735 eqfam AUROC=0.923
+[ctuk_zv] JointCBM_g0.1  n=5 | wF1=0.9330 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.0% unk recall pooled=0.514 eqfam=0.725 (1%: 0.620) unk prec=0.933 macroF1(C+1)=0.713 eqfam AUROC=0.923
+[ctuk_zv] JointCBM_g0.5  n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.3% unk recall pooled=0.558 eqfam=0.728 (1%: 0.517) unk prec=0.936 macroF1(C+1)=0.735 eqfam AUROC=0.926
+[ctuk_zv] JointCBM_g1.0  n=5 | wF1=0.9330 mP=0.941 mR=0.933 mF1=0.933 acc=0.933 | rej=4.9% unk recall pooled=0.559 eqfam=0.727 (1%: 0.597) unk prec=0.941 macroF1(C+1)=0.738 eqfam AUROC=0.923
+[ctuk_zv] SequentialCBM  n=5 | wF1=0.4757 mP=0.448 mR=0.554 mF1=0.476 acc=0.554 | rej=4.0% unk recall pooled=0.556 eqfam=0.661 (1%: 0.642) unk prec=0.951 macroF1(C+1)=0.408 eqfam AUROC=0.847
+[ctuk_zv] HybridCBM      n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=3.9% unk recall pooled=0.548 eqfam=0.661 (1%: 0.599) unk prec=0.951 macroF1(C+1)=0.738 eqfam AUROC=0.876
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_zv] PostHocCBM     n=5 | wF1=0.4914 mP=0.656 mR=0.571 mF1=0.491 acc=0.571 | rej=4.1% unk recall pooled=0.545 eqfam=0.630 (1%: 0.514) unk prec=0.949 macroF1(C+1)=0.413 eqfam AUROC=0.879
+[ctuk_zv] DT             n=1 | wF1=0.9337 mP=0.942 mR=0.934 mF1=0.934 acc=0.934 | rej=2.6% unk recall pooled=0.375 eqfam=0.602 (1%: 0.449) unk prec=0.952 macroF1(C+1)=0.663 eqfam AUROC=0.848
+[ctuk_zv] RF             n=5 | wF1=0.9338 mP=0.942 mR=0.934 mF1=0.934 acc=0.934 | rej=3.4% unk recall pooled=0.645 eqfam=0.743 (1%: 0.743) unk prec=0.965 macroF1(C+1)=0.792 eqfam AUROC=0.858
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_all_ctuk_zv.json

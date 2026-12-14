@@ -1,0 +1,2036 @@
+{
+  "sequential": {
+    "rows": [
+      {
+        "seed": 0,
+        "hard_same_class": 0.9988,
+        "top_concept_true": 0.999,
+        "all_concepts_true": 0.9886,
+        "unknown_top_concept_true": 0.7437778736872392,
+        "unknown_all_concepts_true": 0.5297079556898288,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          4996,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0008,
+        "top_concept_counts": {
+          "is_beaconing": 0,
+          "is_high_rate": 1,
+          "is_syn_heavy": 339,
+          "is_short_connection": 0,
+          "is_persistent": 11,
+          "is_asymmetric": 1170,
+          "is_single_packet_probe": 2045,
+          "is_incomplete_handshake": 1434
+        },
+        "reject_share_top_term": 0.6948601513725545,
+        "reject_terms_for_80pct": 1.9501466275659824,
+        "reject_top_term_true": 0.9137341153470185,
+        "reject_top_term_counts": {
+          "is_beaconing": 1765.0,
+          "is_high_rate": 3.0,
+          "is_syn_heavy": 42.0,
+          "is_short_connection": 138.0,
+          "is_persistent": 1769.0,
+          "is_asymmetric": 111.0,
+          "is_single_packet_probe": 113.0,
+          "is_incomplete_handshake": 151.0
+        },
+        "n_rejected": 4092.0,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 1,
+        "hard_same_class": 1.0,
+        "top_concept_true": 0.999,
+        "all_concepts_true": 0.9906,
+        "unknown_top_concept_true": 0.7962883038411739,
+        "unknown_all_concepts_true": 0.5351747949935262,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          5000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0,
+        "top_concept_counts": {
+          "is_beaconing": 1,
+          "is_high_rate": 148,
+          "is_syn_heavy": 248,
+          "is_short_connection": 1977,
+          "is_persistent": 19,
+          "is_asymmetric": 1162,
+          "is_single_packet_probe": 11,
+          "is_incomplete_handshake": 1434
+        },
+        "reject_share_top_term": 0.6601070794486175,
+        "reject_terms_for_80pct": 2.0541843971631204,
+        "reject_top_term_true": 0.908936170212766,
+        "reject_top_term_counts": {
+          "is_beaconing": 1824.0,
+          "is_high_rate": 0.0,
+          "is_syn_heavy": 70.0,
+          "is_short_connection": 101.0,
+          "is_persistent": 1201.0,
+          "is_asymmetric": 78.0,
+          "is_single_packet_probe": 100.0,
+          "is_incomplete_handshake": 151.0
+        },
+        "n_rejected": 3525.0,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 2,
+        "hard_same_class": 0.9992,
+        "top_concept_true": 0.999,
+        "all_concepts_true": 0.9876,
+        "unknown_top_concept_true": 0.8167170191339376,
+        "unknown_all_concepts_true": 0.5245288447705366,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          5000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0,
+        "top_concept_counts": {
+          "is_beaconing": 8,
+          "is_high_rate": 5,
+          "is_syn_heavy": 248,
+          "is_short_connection": 2119,
+          "is_persistent": 17,
+          "is_asymmetric": 1161,
+          "is_single_packet_probe": 8,
+          "is_incomplete_handshake": 1434
+        },
+        "reject_share_top_term": 0.7505932904080582,
+        "reject_terms_for_80pct": 1.676370206785786,
+        "reject_top_term_true": 0.8542461353141939,
+        "reject_top_term_counts": {
+          "is_beaconing": 1892.0,
+          "is_high_rate": 0.0,
+          "is_syn_heavy": 66.0,
+          "is_short_connection": 158.0,
+          "is_persistent": 2662.0,
+          "is_asymmetric": 52.0,
+          "is_single_packet_probe": 0.0,
+          "is_incomplete_handshake": 151.0
+        },
+        "n_rejected": 4981.0,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 3,
+        "hard_same_class": 0.9988,
+        "top_concept_true": 0.9988,
+        "all_concepts_true": 0.9904,
+        "unknown_top_concept_true": 0.7862178103869947,
+        "unknown_all_concepts_true": 0.5518630412890232,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          5000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0,
+        "top_concept_counts": {
+          "is_beaconing": 1,
+          "is_high_rate": 3,
+          "is_syn_heavy": 338,
+          "is_short_connection": 2040,
+          "is_persistent": 11,
+          "is_asymmetric": 1170,
+          "is_single_packet_probe": 3,
+          "is_incomplete_handshake": 1434
+        },
+        "reject_share_top_term": 0.6962385410950276,
+        "reject_terms_for_80pct": 1.9313273477311335,
+        "reject_top_term_true": 0.9160397961659792,
+        "reject_top_term_counts": {
+          "is_beaconing": 1773.0000000000002,
+          "is_high_rate": 0.0,
+          "is_syn_heavy": 40.0,
+          "is_short_connection": 94.0,
+          "is_persistent": 1967.0,
+          "is_asymmetric": 39.0,
+          "is_single_packet_probe": 52.0,
+          "is_incomplete_handshake": 156.0
+        },
+        "n_rejected": 4121.0,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 4,
+        "hard_same_class": 0.9996,
+        "top_concept_true": 0.999,
+        "all_concepts_true": 0.9924,
+        "unknown_top_concept_true": 0.8180117968637606,
+        "unknown_all_concepts_true": 0.5081283268594446,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          4999,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0002,
+        "top_concept_counts": {
+          "is_beaconing": 1,
+          "is_high_rate": 0,
+          "is_syn_heavy": 259,
+          "is_short_connection": 82,
+          "is_persistent": 11,
+          "is_asymmetric": 1170,
+          "is_single_packet_probe": 2044,
+          "is_incomplete_handshake": 1433
+        },
+        "reject_share_top_term": 0.7167544849660195,
+        "reject_terms_for_80pct": 1.7263850562513268,
+        "reject_top_term_true": 0.8815538102313734,
+        "reject_top_term_counts": {
+          "is_beaconing": 1479.0,
+          "is_high_rate": 6.0,
+          "is_syn_heavy": 36.0,
+          "is_short_connection": 162.0,
+          "is_persistent": 2631.0,
+          "is_asymmetric": 19.0,
+          "is_single_packet_probe": 228.0,
+          "is_incomplete_handshake": 150.0
+        },
+        "n_rejected": 4711.0,
+        "n_unknown": 6951
+      }
+    ],
+    "hard_same_class": [
+      0.9992800000000001,
+      0.00046647615158762213
+    ],
+    "top_concept_true": [
+      0.99896,
+      7.999999999999118e-05
+    ],
+    "all_concepts_true": [
+      0.98992,
+      0.0016714065932620643
+    ],
+    "unknown_top_concept_true": [
+      0.7922025607826212,
+      0.027072259563156256
+    ],
+    "unknown_all_concepts_true": [
+      0.5298805927204719,
+      0.01423438584927227
+    ],
+    "explained_by_bias_only": [
+      0.0,
+      0.0
+    ],
+    "min_flips_mean": [
+      1.0002,
+      0.0003098386676965592
+    ],
+    "reject_share_top_term": [
+      0.7037107094580554,
+      0.02967678791414578
+    ],
+    "reject_terms_for_80pct": [
+      1.86768272709947,
+      0.14296805081409897
+    ],
+    "reject_top_term_true": [
+      0.8949020054542661,
+      0.023788595722356032
+    ]
+  },
+  "nesy": {
+    "rows": [
+      {
+        "seed": 0,
+        "alpha": 0.3680393695831299,
+        "rules_decide": 0.0,
+        "rules_alone_same_class": 0.49639999866485596,
+        "neural_alone_same_class": 1.0,
+        "rule_share_of_margin": 0.04516945034265518,
+        "reject_share_top_term": 0.5688043489094013,
+        "reject_terms_for_80pct": 1.9119606685551847,
+        "n_rejected": 5304.4473684210525,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 1,
+        "alpha": 0.3759244978427887,
+        "rules_decide": 0.0,
+        "rules_alone_same_class": 0.24040000140666962,
+        "neural_alone_same_class": 1.0,
+        "rule_share_of_margin": 0.02601349726319313,
+        "reject_share_top_term": 0.6926515157887209,
+        "reject_terms_for_80pct": 1.9164932122114937,
+        "n_rejected": 5520.509316770187,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 2,
+        "alpha": 0.3702217936515808,
+        "rules_decide": 0.0,
+        "rules_alone_same_class": 0.4805999994277954,
+        "neural_alone_same_class": 1.0,
+        "rule_share_of_margin": 0.06995861977338791,
+        "reject_share_top_term": 0.46583877727255296,
+        "reject_terms_for_80pct": 2.3508762107384804,
+        "n_rejected": 4465.25,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 3,
+        "alpha": 0.3923812210559845,
+        "rules_decide": 0.0002,
+        "rules_alone_same_class": 0.039000000804662704,
+        "neural_alone_same_class": 1.0,
+        "rule_share_of_margin": 0.021746477112174034,
+        "reject_share_top_term": 0.6646973325744848,
+        "reject_terms_for_80pct": 1.9946764667604535,
+        "n_rejected": 5163.488,
+        "n_unknown": 6951
+      },
+      {
+        "seed": 4,
+        "alpha": 0.3782167136669159,
+        "rules_decide": 0.0002,
+        "rules_alone_same_class": 0.36719998717308044,
+        "neural_alone_same_class": 1.0,
+        "rule_share_of_margin": 0.025258028879761696,
+        "reject_share_top_term": 0.682925211797337,
+        "reject_terms_for_80pct": 1.993205770868686,
+        "n_rejected": 4523.735294117647,
+        "n_unknown": 6951
+      }
+    ],
+    "alpha": [
+      0.37695671916007994,
+      0.00854923003345277
+    ],
+    "rules_decide": [
+      8e-05,
+      9.797958971132714e-05
+    ],
+    "rules_alone_same_class": [
+      0.3247199974954128,
+      0.1698958066441678
+    ],
+    "neural_alone_same_class": [
+      1.0,
+      0.0
+    ],
+    "rule_share_of_margin": [
+      0.03762921467423439,
+      0.01812334444521933
+    ],
+    "reject_share_top_term": [
+      0.6149834372684995,
+      0.08659852693969919
+    ],
+    "reject_terms_for_80pct": [
+      2.0334424658268597,
+      0.16267816799001467
+    ]
+  },
+  "transplant": {
+    "concept_in_model_inputs": {
+      "is_beaconing": true,
+      "is_high_rate": true,
+      "is_syn_heavy": true,
+      "is_short_connection": true,
+      "is_persistent": true,
+      "is_asymmetric": false,
+      "is_single_packet_probe": true,
+      "is_incomplete_handshake": false
+    },
+    "n_flows": 3000,
+    "n_free_features": 26,
+    "models": {
+      "SequentialCBM": {
+        "rows": [
+          {
+            "seed": 0,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.12268284462419952,
+              "changes_with_definition": 0.125,
+              "changes_without_definition": 0.7516009437141894,
+              "class_changes": 0.09466666666666666,
+              "class_changes_without_definition": 0.7263333333333334,
+              "whatif_predicts_model": 0.478
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.699,
+              "class_changes_without_definition": 0.7013333333333334,
+              "whatif_predicts_model": 0.366
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7713333333333333,
+              "class_changes": 0.016,
+              "class_changes_without_definition": 0.6103333333333333,
+              "whatif_predicts_model": 0.5396666666666666
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7741827885256838,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.6596666666666666,
+              "whatif_predicts_model": 0.9976666666666667
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.02669336002669336,
+              "changes_with_definition": 0.02666666666666667,
+              "changes_without_definition": 0.7644310977644311,
+              "class_changes": 0.024333333333333332,
+              "class_changes_without_definition": 0.5953333333333334,
+              "whatif_predicts_model": 0.4786666666666667
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7741074407741074,
+              "class_changes": 0.002,
+              "class_changes_without_definition": 0.6623333333333333,
+              "whatif_predicts_model": 0.9966666666666667
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0013333333333333333,
+              "changes_with_definition": 0.0013333333333333333,
+              "changes_without_definition": 0.766,
+              "class_changes": 0.0023333333333333335,
+              "class_changes_without_definition": 0.69,
+              "whatif_predicts_model": 0.319
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7696666666666667,
+              "class_changes": 0.013666666666666667,
+              "class_changes_without_definition": 0.769,
+              "whatif_predicts_model": 0.22833333333333333
+            }
+          },
+          {
+            "seed": 1,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.1117468865701784,
+              "changes_with_definition": 0.11233333333333333,
+              "changes_without_definition": 0.7579939414338607,
+              "class_changes": 0.09433333333333334,
+              "class_changes_without_definition": 0.7253333333333334,
+              "whatif_predicts_model": 0.4796666666666667
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.7,
+              "class_changes_without_definition": 0.7023333333333334,
+              "whatif_predicts_model": 0.36566666666666664
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7713333333333333,
+              "class_changes": 0.014666666666666666,
+              "class_changes_without_definition": 0.613,
+              "whatif_predicts_model": 0.5336666666666666
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7741827885256838,
+              "class_changes": 0.013666666666666667,
+              "class_changes_without_definition": 0.6606666666666666,
+              "whatif_predicts_model": 0.9946666666666667
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.03434478159386462,
+              "changes_with_definition": 0.034333333333333334,
+              "changes_without_definition": 0.7599199733244415,
+              "class_changes": 0.032,
+              "class_changes_without_definition": 0.5966666666666667,
+              "whatif_predicts_model": 0.47933333333333333
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.001001001001001001,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.7744411077744411,
+              "class_changes": 0.015333333333333332,
+              "class_changes_without_definition": 0.661,
+              "whatif_predicts_model": 0.9806666666666667
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.001,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.766,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.6763333333333333,
+              "whatif_predicts_model": 0.20233333333333334
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.772,
+              "class_changes": 0.013666666666666667,
+              "class_changes_without_definition": 0.769,
+              "whatif_predicts_model": 0.22833333333333333
+            }
+          },
+          {
+            "seed": 2,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.10863697705802969,
+              "changes_with_definition": 0.10933333333333334,
+              "changes_without_definition": 0.7580971659919028,
+              "class_changes": 0.09333333333333334,
+              "class_changes_without_definition": 0.728,
+              "whatif_predicts_model": 0.4716666666666667
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.7163333333333334,
+              "class_changes_without_definition": 0.7186666666666667,
+              "whatif_predicts_model": 0.32366666666666666
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.772,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.6163333333333333,
+              "whatif_predicts_model": 0.5286666666666666
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7745163442294863,
+              "class_changes": 0.0003333333333333333,
+              "class_changes_without_definition": 0.674,
+              "whatif_predicts_model": 0.98
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.03101033677892631,
+              "changes_with_definition": 0.031,
+              "changes_without_definition": 0.7572524174724908,
+              "class_changes": 0.027,
+              "class_changes_without_definition": 0.5993333333333334,
+              "whatif_predicts_model": 0.475
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.002002002002002002,
+              "changes_with_definition": 0.002,
+              "changes_without_definition": 0.7727727727727728,
+              "class_changes": 0.002,
+              "class_changes_without_definition": 0.6736666666666666,
+              "whatif_predicts_model": 0.9736666666666667
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7656666666666667,
+              "class_changes": 0.0026666666666666666,
+              "class_changes_without_definition": 0.6623333333333333,
+              "whatif_predicts_model": 0.723
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0003333333333333333,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.7713333333333333,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.767,
+              "whatif_predicts_model": 0.22866666666666666
+            }
+          },
+          {
+            "seed": 3,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.11974436596030945,
+              "changes_with_definition": 0.11866666666666667,
+              "changes_without_definition": 0.7547931382441978,
+              "class_changes": 0.09266666666666666,
+              "class_changes_without_definition": 0.726,
+              "whatif_predicts_model": 0.48433333333333334
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.699,
+              "class_changes_without_definition": 0.7013333333333334,
+              "whatif_predicts_model": 0.35133333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7706666666666667,
+              "class_changes": 0.016,
+              "class_changes_without_definition": 0.6103333333333333,
+              "whatif_predicts_model": 0.5526666666666666
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7741827885256838,
+              "class_changes": 0.0003333333333333333,
+              "class_changes_without_definition": 0.659,
+              "whatif_predicts_model": 0.998
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.02666666666666667,
+              "changes_with_definition": 0.02666666666666667,
+              "changes_without_definition": 0.7563333333333333,
+              "class_changes": 0.02666666666666667,
+              "class_changes_without_definition": 0.5943333333333334,
+              "whatif_predicts_model": 0.47933333333333333
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7744411077744411,
+              "class_changes": 0.002,
+              "class_changes_without_definition": 0.6616666666666666,
+              "whatif_predicts_model": 0.596
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0013333333333333333,
+              "changes_with_definition": 0.0013333333333333333,
+              "changes_without_definition": 0.7663333333333333,
+              "class_changes": 0.0023333333333333335,
+              "class_changes_without_definition": 0.6896666666666667,
+              "whatif_predicts_model": 0.188
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0013333333333333333,
+              "changes_with_definition": 0.0013333333333333333,
+              "changes_without_definition": 0.771,
+              "class_changes": 0.004333333333333333,
+              "class_changes_without_definition": 0.7683333333333333,
+              "whatif_predicts_model": 0.0033333333333333335
+            }
+          },
+          {
+            "seed": 4,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.1239086635325722,
+              "changes_with_definition": 0.124,
+              "changes_without_definition": 0.7555406312961719,
+              "class_changes": 0.10666666666666667,
+              "class_changes_without_definition": 0.7266666666666667,
+              "whatif_predicts_model": 0.49333333333333335
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.6993333333333334,
+              "class_changes_without_definition": 0.7016666666666667,
+              "whatif_predicts_model": 0.3396666666666667
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7713333333333333,
+              "class_changes": 0.014666666666666666,
+              "class_changes_without_definition": 0.6106666666666667,
+              "whatif_predicts_model": 0.5403333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7741827885256838,
+              "class_changes": 0.013666666666666667,
+              "class_changes_without_definition": 0.66,
+              "whatif_predicts_model": 0.9833333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.027333333333333334,
+              "changes_with_definition": 0.027333333333333334,
+              "changes_without_definition": 0.7496666666666667,
+              "class_changes": 0.025666666666666667,
+              "class_changes_without_definition": 0.5956666666666667,
+              "whatif_predicts_model": 0.47833333333333333
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.001001001001001001,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.7734401067734401,
+              "class_changes": 0.015333333333333332,
+              "class_changes_without_definition": 0.6623333333333333,
+              "whatif_predicts_model": 0.983
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.001,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.7536666666666667,
+              "class_changes": 0.016,
+              "class_changes_without_definition": 0.677,
+              "whatif_predicts_model": 0.302
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7716666666666666,
+              "class_changes": 0.014,
+              "class_changes_without_definition": 0.768,
+              "whatif_predicts_model": 0.22833333333333333
+            }
+          }
+        ],
+        "concepts": {
+          "is_beaconing": {
+            "follows": [
+              0.11734394754905786,
+              0.0060745329566176684
+            ],
+            "changes_with_definition": [
+              0.11786666666666668,
+              0.006206090198793082
+            ],
+            "changes_without_definition": [
+              0.7556051641360645,
+              0.002392223315303823
+            ],
+            "class_changes": [
+              0.09633333333333334,
+              0.005215361924162122
+            ],
+            "class_changes_without_definition": [
+              0.7264666666666667,
+              0.0008844332774280879
+            ],
+            "whatif_predicts_model": [
+              0.4814,
+              0.0072154155959461026
+            ],
+            "n": 3000
+          },
+          "is_high_rate": {
+            "follows": [
+              0.7723333333333333,
+              0.0
+            ],
+            "changes_with_definition": [
+              0.7723333333333333,
+              0.0
+            ],
+            "changes_without_definition": [
+              0.7743333333333333,
+              0.0
+            ],
+            "class_changes": [
+              0.7027333333333333,
+              0.006809796864322292
+            ],
+            "class_changes_without_definition": [
+              0.7050666666666666,
+              0.006809796864322258
+            ],
+            "whatif_predicts_model": [
+              0.34926666666666667,
+              0.016129200572598475
+            ],
+            "n": 3000
+          },
+          "is_syn_heavy": {
+            "follows": [
+              0.0,
+              0.0
+            ],
+            "changes_with_definition": [
+              0.0,
+              0.0
+            ],
+            "changes_without_definition": [
+              0.7713333333333333,
+              0.0004216370213557726
+            ],
+            "class_changes": [
+              0.012533333333333332,
+              0.005631656555184767
+            ],
+            "class_changes_without_definition": [
+              0.6121333333333332,
+              0.002324746103221688
+            ],
+            "whatif_predicts_model": [
+              0.5389999999999999,
+              0.008052604823561415
+            ],
+            "n": 3000
+          },
+          "is_short_connection": {
+            "follows": [
+              0.0,
+              0.0
+            ],
+            "changes_with_definition": [
+              0.0,
+              0.0
+            ],
+            "changes_without_definition": [
+              0.7742494996664442,
+              0.00013342228152102287
+            ],
+            "class_changes": [
+              0.0056,
+              0.006587530307752334
+            ],
+            "class_changes_without_definition": [
+              0.6626666666666667,
+              0.005692099788303101
+            ],
+            "whatif_predicts_model": [
+              0.9907333333333334,
+              0.007567180599286804
+            ],
+            "n": 3000
+          },
+          "is_persistent": {
+            "follows": [
+              0.029209695679896862,
+              0.0030308775312987853
+            ],
+            "changes_with_definition": [
+              0.029200000000000004,
+              0.0030302181806302693
+            ],
+            "changes_without_definition": [
+              0.7575206977122726,
+              0.004830688656181288
+            ],
+            "class_changes": [
+              0.027133333333333332,
+              0.0026042699979499486
+            ],
+            "class_changes_without_definition": [
+              0.5962666666666668,
+              0.001704894913672592
+            ],
+            "whatif_predicts_model": [
+              0.47813333333333335,
+              0.0016138291249213703
+            ],
+            "n": 3000
+          },
+          "is_asymmetric": {
+            "follows": [
+              0.0008008008008008008,
+              0.000749080557912701
+            ],
+            "changes_with_definition": [
+              0.0008,
+              0.0007483314773547883
+            ],
+            "changes_without_definition": [
+              0.7738405071738405,
+              0.0006470043186408035
+            ],
+            "class_changes": [
+              0.007333333333333333,
+              0.0065319726474218085
+            ],
+            "class_changes_without_definition": [
+              0.6641999999999999,
+              0.0047590848793532545
+            ],
+            "whatif_predicts_model": [
+              0.906,
+              0.1551794659955584
+            ],
+            "n": 3000
+          },
+          "is_single_packet_probe": {
+            "follows": [
+              0.0009333333333333332,
+              0.0004898979485566357
+            ],
+            "changes_with_definition": [
+              0.0009333333333333332,
+              0.0004898979485566357
+            ],
+            "changes_without_definition": [
+              0.7635333333333334,
+              0.004937835783237643
+            ],
+            "class_changes": [
+              0.004933333333333333,
+              0.005551376205750947
+            ],
+            "class_changes_without_definition": [
+              0.6790666666666667,
+              0.010233713347992925
+            ],
+            "whatif_predicts_model": [
+              0.34686666666666666,
+              0.19513808216519682
+            ],
+            "n": 3000
+          },
+          "is_incomplete_handshake": {
+            "follows": [
+              0.0003333333333333333,
+              0.0005163977794943222
+            ],
+            "changes_with_definition": [
+              0.0003333333333333333,
+              0.0005163977794943222
+            ],
+            "changes_without_definition": [
+              0.7711333333333333,
+              0.0008055363982396137
+            ],
+            "class_changes": [
+              0.009266666666666666,
+              0.005646631247429254
+            ],
+            "class_changes_without_definition": [
+              0.7682666666666667,
+              0.0007423685817106696
+            ],
+            "whatif_predicts_model": [
+              0.1834,
+              0.09003342589159749
+            ],
+            "n": 3000
+          }
+        }
+      },
+      "JointCBM_g0": {
+        "rows": [
+          {
+            "seed": 0,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.11139058569888609,
+              "changes_with_definition": 0.10433333333333333,
+              "changes_without_definition": 0.6848724398131513,
+              "class_changes": 0.079,
+              "class_changes_without_definition": 0.865
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.2633333333333333,
+              "changes_without_definition": 0.99909338168631,
+              "class_changes": 0.526,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.084,
+              "changes_without_definition": 0.7331786542923434,
+              "class_changes": 0.12333333333333334,
+              "class_changes_without_definition": 0.863
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.9031950405340964,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.8926666666666667
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.013588110403397028,
+              "changes_with_definition": 0.010666666666666666,
+              "changes_without_definition": 0.481104033970276,
+              "class_changes": 0.008666666666666666,
+              "class_changes_without_definition": 0.8066666666666666
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0018175209014903672,
+              "changes_with_definition": 0.0016666666666666668,
+              "changes_without_definition": 0.9342057433660487,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.8693333333333333
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0015866719555731853,
+              "changes_with_definition": 0.0013333333333333333,
+              "changes_without_definition": 0.9159063863546212,
+              "class_changes": 0.0023333333333333335,
+              "class_changes_without_definition": 0.8963333333333333
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0006951685783802572,
+              "changes_with_definition": 0.008666666666666666,
+              "changes_without_definition": 0.7500868960722975,
+              "class_changes": 0.015333333333333332,
+              "class_changes_without_definition": 0.897
+            }
+          },
+          {
+            "seed": 1,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.12334613743064447,
+              "changes_with_definition": 0.10966666666666666,
+              "changes_without_definition": 0.6086214255228339,
+              "class_changes": 0.3263333333333333,
+              "class_changes_without_definition": 0.8736666666666667
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7688117126319374,
+              "changes_with_definition": 0.7526666666666667,
+              "changes_without_definition": 0.7691521961184883,
+              "class_changes": 0.8043333333333333,
+              "class_changes_without_definition": 0.806
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.013666666666666667,
+              "changes_without_definition": 0.7694397283531409,
+              "class_changes": 0.009,
+              "class_changes_without_definition": 0.8733333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7495508444125045,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.786
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.02996404314822213,
+              "changes_with_definition": 0.025,
+              "changes_without_definition": 0.5509388733519777,
+              "class_changes": 0.021,
+              "class_changes_without_definition": 0.814
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0013951866062085804,
+              "changes_with_definition": 0.0013333333333333333,
+              "changes_without_definition": 0.9905824904080921,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.7976666666666666
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0015866719555731853,
+              "changes_with_definition": 0.0013333333333333333,
+              "changes_without_definition": 0.6481554938516462,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.8123333333333334
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.00036114120621162876,
+              "changes_with_definition": 0.004333333333333333,
+              "changes_without_definition": 0.688696280245576,
+              "class_changes": 0.0003333333333333333,
+              "class_changes_without_definition": 0.8966666666666666
+            }
+          },
+          {
+            "seed": 2,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.11397459165154265,
+              "changes_with_definition": 0.11,
+              "changes_without_definition": 0.7005444646098004,
+              "class_changes": 0.11466666666666667,
+              "class_changes_without_definition": 0.8646666666666667
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.2809463455851289,
+              "changes_with_definition": 0.43266666666666664,
+              "changes_without_definition": 0.30122517955217576,
+              "class_changes": 0.5786666666666667,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.10233333333333333,
+              "changes_without_definition": 0.6965811965811965,
+              "class_changes": 0.19366666666666665,
+              "class_changes_without_definition": 0.862
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.8995519044062733,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.8936666666666667
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.06693711967545639,
+              "changes_with_definition": 0.055,
+              "changes_without_definition": 0.7058823529411765,
+              "class_changes": 0.021,
+              "class_changes_without_definition": 0.8066666666666666
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.018765638031693076,
+              "changes_with_definition": 0.015,
+              "changes_without_definition": 0.8703085904920768,
+              "class_changes": 0.0003333333333333333,
+              "class_changes_without_definition": 0.8706666666666667
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0034746351633078527,
+              "changes_with_definition": 0.0033333333333333335,
+              "changes_without_definition": 0.938498957609451,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.8973333333333333
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0003403675970047651,
+              "changes_with_definition": 0.014666666666666666,
+              "changes_without_definition": 0.7614023144996597,
+              "class_changes": 0.03,
+              "class_changes_without_definition": 0.898
+            }
+          },
+          {
+            "seed": 3,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.004149377593360996,
+              "changes_with_definition": 0.004666666666666667,
+              "changes_without_definition": 0.9381742738589212,
+              "class_changes": 0.079,
+              "class_changes_without_definition": 0.865
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.23033333333333333,
+              "changes_without_definition": 0.9995669120831528,
+              "class_changes": 0.526,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0003508771929824561,
+              "changes_with_definition": 0.035333333333333335,
+              "changes_without_definition": 0.7614035087719299,
+              "class_changes": 0.048,
+              "class_changes_without_definition": 0.8623333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.8991408292865147,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.893
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.013553578991952562,
+              "changes_with_definition": 0.010666666666666666,
+              "changes_without_definition": 0.4807285048708175,
+              "class_changes": 0.015666666666666666,
+              "class_changes_without_definition": 0.8066666666666666
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.04846938775510204,
+              "changes_with_definition": 0.04466666666666667,
+              "changes_without_definition": 0.6763848396501457,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.871
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.06433333333333334,
+              "changes_without_definition": 0.926344505066251,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.898
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.00034674063800277393,
+              "changes_with_definition": 0.017333333333333333,
+              "changes_without_definition": 0.7614424410540915,
+              "class_changes": 0.002,
+              "class_changes_without_definition": 0.897
+            }
+          },
+          {
+            "seed": 4,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.09361364537881793,
+              "changes_with_definition": 0.07866666666666666,
+              "changes_without_definition": 0.5926219754065847,
+              "class_changes": 0.07866666666666666,
+              "class_changes_without_definition": 0.864
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.11533333333333333,
+              "changes_without_definition": 0.9996232102486813,
+              "class_changes": 0.5263333333333333,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.398311048557354,
+              "class_changes": 0.007333333333333333,
+              "class_changes_without_definition": 0.8616666666666667
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.9007901668129938,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.8926666666666667
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.013431542461005199,
+              "changes_with_definition": 0.010333333333333333,
+              "changes_without_definition": 0.8812824956672444,
+              "class_changes": 0.021333333333333333,
+              "class_changes_without_definition": 0.8063333333333333
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0017531556802244039,
+              "changes_with_definition": 0.0016666666666666668,
+              "changes_without_definition": 0.9838709677419355,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.87
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.9920083391243919,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.897
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0010420284821118443,
+              "changes_with_definition": 0.005333333333333333,
+              "changes_without_definition": 0.7478291073289337,
+              "class_changes": 0.0003333333333333333,
+              "class_changes_without_definition": 0.897
+            }
+          }
+        ],
+        "concepts": {
+          "is_beaconing": {
+            "follows": [
+              0.08929486755065043,
+              0.043646774965897694
+            ],
+            "changes_with_definition": [
+              0.08146666666666666,
+              0.040095774230099496
+            ],
+            "changes_without_definition": [
+              0.7049669158422582,
+              0.12386513393306861
+            ],
+            "class_changes": [
+              0.13553333333333334,
+              0.09640115259799657
+            ],
+            "class_changes_without_definition": [
+              0.8664666666666667,
+              0.0036184711320298574
+            ],
+            "n": 3000
+          },
+          "is_high_rate": {
+            "follows": [
+              0.20995161164341325,
+              0.2998679384060117
+            ],
+            "changes_with_definition": [
+              0.3588666666666666,
+              0.22157653305348018
+            ],
+            "changes_without_definition": [
+              0.8137321759377617,
+              0.27132990927534256
+            ],
+            "class_changes": [
+              0.5922666666666666,
+              0.107969419538847
+            ],
+            "class_changes_without_definition": [
+              0.9014666666666666,
+              0.047733333333333315
+            ],
+            "n": 3000
+          },
+          "is_syn_heavy": {
+            "follows": [
+              7.017543859649122e-05,
+              0.00014035087719298245
+            ],
+            "changes_with_definition": [
+              0.047066666666666666,
+              0.0397164393614981
+            ],
+            "changes_without_definition": [
+              0.671782827311193,
+              0.13909705771909278
+            ],
+            "class_changes": [
+              0.07626666666666666,
+              0.07221307976321803
+            ],
+            "class_changes_without_definition": [
+              0.8644666666666666,
+              0.004455209185760954
+            ],
+            "n": 3000
+          },
+          "is_short_connection": {
+            "follows": [
+              0.0,
+              0.0
+            ],
+            "changes_with_definition": [
+              6.666666666666667e-05,
+              0.00013333333333333334
+            ],
+            "changes_without_definition": [
+              0.8704457570904764,
+              0.060463962256533846
+            ],
+            "class_changes": [
+              0.0,
+              0.0
+            ],
+            "class_changes_without_definition": [
+              0.8716000000000002,
+              0.04280155760405611
+            ],
+            "n": 3000
+          },
+          "is_persistent": {
+            "follows": [
+              0.02749487893600666,
+              0.02072352583135584
+            ],
+            "changes_with_definition": [
+              0.022333333333333337,
+              0.017265250907209224
+            ],
+            "changes_without_definition": [
+              0.6199872521602984,
+              0.15433884684357443
+            ],
+            "class_changes": [
+              0.01753333333333333,
+              0.004910759162854106
+            ],
+            "class_changes_without_definition": [
+              0.8080666666666666,
+              0.0029694743268426616
+            ],
+            "n": 3000
+          },
+          "is_asymmetric": {
+            "follows": [
+              0.014440177794943693,
+              0.018260123378967832
+            ],
+            "changes_with_definition": [
+              0.012866666666666665,
+              0.01673134118287526
+            ],
+            "changes_without_definition": [
+              0.8910705263316597,
+              0.11566866638343781
+            ],
+            "class_changes": [
+              0.0013333333333333335,
+              0.0005163977794943223
+            ],
+            "class_changes_without_definition": [
+              0.8557333333333332,
+              0.029038977637345
+            ],
+            "n": 3000
+          },
+          "is_single_packet_probe": {
+            "follows": [
+              0.0013295958148908447,
+              0.0012860031222686836
+            ],
+            "changes_with_definition": [
+              0.014066666666666668,
+              0.02515586964860841
+            ],
+            "changes_without_definition": [
+              0.8841827364012722,
+              0.12088794515404887
+            ],
+            "class_changes": [
+              0.0013333333333333335,
+              0.000632455532033676
+            ],
+            "class_changes_without_definition": [
+              0.8802,
+              0.033937589778886765
+            ],
+            "n": 3000
+          },
+          "is_incomplete_handshake": {
+            "follows": [
+              0.0005570893003422539,
+              0.0002770712576496492
+            ],
+            "changes_with_definition": [
+              0.010066666666666666,
+              0.005122499389946279
+            ],
+            "changes_without_definition": [
+              0.7418914078401116,
+              0.02718478354077559
+            ],
+            "class_changes": [
+              0.0096,
+              0.011649320437976915
+            ],
+            "class_changes_without_definition": [
+              0.8971333333333333,
+              0.00045215533220836686
+            ],
+            "n": 3000
+          }
+        }
+      },
+      "HybridCBM": {
+        "rows": [
+          {
+            "seed": 0,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.10463531015678255,
+              "changes_with_definition": 0.10233333333333333,
+              "changes_without_definition": 0.7569870483980914,
+              "class_changes": 0.304,
+              "class_changes_without_definition": 0.8723333333333333
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.998,
+              "changes_with_definition": 0.998,
+              "changes_without_definition": 0.0003333333333333333,
+              "class_changes": 0.752,
+              "class_changes_without_definition": 0.806
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7729243081027009,
+              "class_changes": 0.09966666666666667,
+              "class_changes_without_definition": 0.871
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7734401067734401,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.7843333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.00033500837520938025,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.7644891122278057,
+              "class_changes": 0.007333333333333333,
+              "class_changes_without_definition": 0.813
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.4637729549248748,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.7933333333333333
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.001003344481605351,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.771571906354515,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.809
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7727727727727728,
+              "class_changes": 0.0026666666666666666,
+              "class_changes_without_definition": 0.8976666666666666
+            }
+          },
+          {
+            "seed": 1,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.09952283571915474,
+              "changes_with_definition": 0.099,
+              "changes_without_definition": 0.7382413087934561,
+              "class_changes": 0.07833333333333334,
+              "class_changes_without_definition": 0.8653333333333333
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.5263333333333333,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7732577525841947,
+              "class_changes": 0.024666666666666667,
+              "class_changes_without_definition": 0.8636666666666667
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.1588254921588255,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.893
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.0006688963210702341,
+              "changes_with_definition": 0.0006666666666666666,
+              "changes_without_definition": 0.9939799331103679,
+              "class_changes": 0.009333333333333334,
+              "class_changes_without_definition": 0.8073333333333333
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.4634390651085142,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.87
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.00033422459893048126,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.7700534759358288,
+              "class_changes": 0.001,
+              "class_changes_without_definition": 0.8976666666666666
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7723333333333333,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.8973333333333333
+            }
+          },
+          {
+            "seed": 2,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.10361281526925699,
+              "changes_with_definition": 0.10133333333333333,
+              "changes_without_definition": 0.7569870483980914,
+              "class_changes": 0.07866666666666666,
+              "class_changes_without_definition": 0.8643333333333333
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.526,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.00066711140760507,
+              "changes_with_definition": 0.0006666666666666666,
+              "changes_without_definition": 0.7731821214142762,
+              "class_changes": 0.07166666666666667,
+              "class_changes_without_definition": 0.8613333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.998998998998999,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.893
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.0003355704697986577,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.7577181208053692,
+              "class_changes": 0.009,
+              "class_changes_without_definition": 0.8066666666666666
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.001003344481605351,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.7739130434782608,
+              "class_changes": 0.001,
+              "class_changes_without_definition": 0.87
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.001003344481605351,
+              "changes_with_definition": 0.001,
+              "changes_without_definition": 0.7712374581939799,
+              "class_changes": 0.001,
+              "class_changes_without_definition": 0.897
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.002002002002002002,
+              "changes_with_definition": 0.002,
+              "changes_without_definition": 0.7677677677677678,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.897
+            }
+          },
+          {
+            "seed": 3,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.1025727826675694,
+              "changes_with_definition": 0.101,
+              "changes_without_definition": 0.7518618821936357,
+              "class_changes": 0.07833333333333334,
+              "class_changes_without_definition": 0.8686666666666667
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.526,
+              "class_changes_without_definition": 0.925
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7726666666666666,
+              "class_changes": 0.213,
+              "class_changes_without_definition": 0.8673333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7737737737737738,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.895
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7695652173913043,
+              "class_changes": 0.007666666666666666,
+              "class_changes_without_definition": 0.8076666666666666
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7713618157543392,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.876
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7702341137123746,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.9036666666666666
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.7729243081027009,
+              "class_changes": 0.01633333333333333,
+              "class_changes_without_definition": 0.8993333333333333
+            }
+          },
+          {
+            "seed": 4,
+            "is_beaconing": {
+              "n": 3000,
+              "follows": 0.10267705862419518,
+              "changes_with_definition": 0.10133333333333333,
+              "changes_without_definition": 0.7560149101999323,
+              "class_changes": 0.079,
+              "class_changes_without_definition": 0.864
+            },
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7723333333333333,
+              "changes_with_definition": 0.7723333333333333,
+              "changes_without_definition": 0.7743333333333333,
+              "class_changes": 0.526,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_syn_heavy": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7732577525841947,
+              "class_changes": 0.04666666666666667,
+              "class_changes_without_definition": 0.8616666666666667
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7737737737737738,
+              "class_changes": 0.0,
+              "class_changes_without_definition": 0.8923333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7665551839464882,
+              "class_changes": 0.021,
+              "class_changes_without_definition": 0.806
+            },
+            "is_asymmetric": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7736227045075125,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.869
+            },
+            "is_single_packet_probe": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7713139418254764,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.897
+            },
+            "is_incomplete_handshake": {
+              "n": 3000,
+              "follows": 0.003667889296432144,
+              "changes_with_definition": 0.0036666666666666666,
+              "changes_without_definition": 0.7662554184728243,
+              "class_changes": 0.006333333333333333,
+              "class_changes_without_definition": 0.8956666666666667
+            }
+          }
+        ],
+        "concepts": {
+          "is_beaconing": {
+            "follows": [
+              0.10260416048739178,
+              0.001711362876874631
+            ],
+            "changes_with_definition": [
+              0.10099999999999998,
+              0.0010954451150103298
+            ],
+            "changes_without_definition": [
+              0.7520184395966414,
+              0.007143945233765092
+            ],
+            "class_changes": [
+              0.12366666666666666,
+              0.09016700554464971
+            ],
+            "class_changes_without_definition": [
+              0.8669333333333332,
+              0.0031650873254584627
+            ],
+            "n": 3000
+          },
+          "is_high_rate": {
+            "follows": [
+              0.8174666666666666,
+              0.09026666666666666
+            ],
+            "changes_with_definition": [
+              0.8174666666666666,
+              0.09026666666666666
+            ],
+            "changes_without_definition": [
+              0.6195333333333333,
+              0.3096
+            ],
+            "class_changes": [
+              0.5712666666666667,
+              0.09036675888351375
+            ],
+            "class_changes_without_definition": [
+              0.9014000000000001,
+              0.04770017470268496
+            ],
+            "n": 3000
+          },
+          "is_syn_heavy": {
+            "follows": [
+              0.000133422281521014,
+              0.000266844563042028
+            ],
+            "changes_with_definition": [
+              0.00013333333333333334,
+              0.0002666666666666667
+            ],
+            "changes_without_definition": [
+              0.7730577202704066,
+              0.0002307480119978938
+            ],
+            "class_changes": [
+              0.09113333333333334,
+              0.06587618014966495
+            ],
+            "class_changes_without_definition": [
+              0.865,
+              0.0036817870057290836
+            ],
+            "n": 3000
+          },
+          "is_short_connection": {
+            "follows": [
+              0.0,
+              0.0
+            ],
+            "changes_with_definition": [
+              0.0,
+              0.0
+            ],
+            "changes_without_definition": [
+              0.6957624290957625,
+              0.28229737971870755
+            ],
+            "class_changes": [
+              0.0,
+              0.0
+            ],
+            "class_changes_without_definition": [
+              0.8715333333333334,
+              0.04360917334690031
+            ],
+            "n": 3000
+          },
+          "is_persistent": {
+            "follows": [
+              0.00026789503321565444,
+              0.0002503684069105092
+            ],
+            "changes_with_definition": [
+              0.0002666666666666667,
+              0.0002494438257849294
+            ],
+            "changes_without_definition": [
+              0.8104615134962672,
+              0.09184183175245414
+            ],
+            "class_changes": [
+              0.010866666666666667,
+              0.005123366948490894
+            ],
+            "class_changes_without_definition": [
+              0.8081333333333334,
+              0.0024997777679003296
+            ],
+            "n": 3000
+          },
+          "is_asymmetric": {
+            "follows": [
+              0.00020066889632107022,
+              0.00040133779264214044
+            ],
+            "changes_with_definition": [
+              0.0002,
+              0.0004
+            ],
+            "changes_without_definition": [
+              0.6492219167547002,
+              0.15155736433067324
+            ],
+            "class_changes": [
+              0.0013333333333333335,
+              0.00042163702135578394
+            ],
+            "class_changes_without_definition": [
+              0.8556666666666667,
+              0.031265174093727845
+            ],
+            "n": 3000
+          },
+          "is_single_packet_probe": {
+            "follows": [
+              0.00046818271242823667,
+              0.0004536807509654245
+            ],
+            "changes_with_definition": [
+              0.0004666666666666666,
+              0.0004521553322083512
+            ],
+            "changes_without_definition": [
+              0.7708821792044349,
+              0.0006156465954256725
+            ],
+            "class_changes": [
+              0.0009333333333333334,
+              0.0002494438257849294
+            ],
+            "class_changes_without_definition": [
+              0.8808666666666666,
+              0.03602073476948147
+            ],
+            "n": 3000
+          },
+          "is_incomplete_handshake": {
+            "follows": [
+              0.0011339782596868292,
+              0.0014853881943579371
+            ],
+            "changes_with_definition": [
+              0.0012000000000000001,
+              0.00143913554299486
+            ],
+            "changes_without_definition": [
+              0.7704107200898799,
+              0.0028229625489731114
+            ],
+            "class_changes": [
+              0.0054666666666666665,
+              0.00577581163127746
+            ],
+            "class_changes_without_definition": [
+              0.8974,
+              0.0011813363431112652
+            ],
+            "n": 3000
+          }
+        }
+      }
+    }
+  }
+}

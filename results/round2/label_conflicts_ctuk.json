@@ -1,0 +1,73 @@
+{
+  "dataset": "ctuk",
+  "model_inputs": {
+    "features": "feature_cols",
+    "n_features": 31,
+    "n_distinct_test_vectors": 4952,
+    "optimum_accuracy": 0.9352898550724638,
+    "optimum_weighted_f1": 0.9347585309858247,
+    "share_test_conflicting": 0.4326086956521739,
+    "share_test_conflicting_by_class": {
+      "Benign": 0.043478260869565216,
+      "C&C-HeartBeat": 0.0,
+      "DDoS": 0.6907246376811594,
+      "Okiru": 0.996231884057971
+    },
+    "conflict_class_sets_test_flows": {
+      "DDoS | Okiru": 3129,
+      "Benign | DDoS | Okiru": 2833,
+      "Benign | Okiru": 8
+    },
+    "models": {
+      "MLPBaseline_s0": {
+        "accuracy": 0.9334057971014493,
+        "n_errors": 919,
+        "share_errors_on_conflicting": 0.9749727965179543,
+        "error_rate_on_conflicting": 0.15008375209380234,
+        "error_rate_elsewhere": 0.002937420178799489
+      },
+      "NeSy_s0": {
+        "accuracy": 0.9335507246376812,
+        "n_errors": 917,
+        "share_errors_on_conflicting": 0.9770992366412213,
+        "error_rate_on_conflicting": 0.15008375209380234,
+        "error_rate_elsewhere": 0.0026819923371647508
+      }
+    }
+  },
+  "nesy_inputs": {
+    "features": "nesy_feature_cols",
+    "n_features": 33,
+    "n_distinct_test_vectors": 4952,
+    "optimum_accuracy": 0.9352898550724638,
+    "optimum_weighted_f1": 0.9347585309858247,
+    "share_test_conflicting": 0.4326086956521739,
+    "share_test_conflicting_by_class": {
+      "Benign": 0.043478260869565216,
+      "C&C-HeartBeat": 0.0,
+      "DDoS": 0.6907246376811594,
+      "Okiru": 0.996231884057971
+    },
+    "conflict_class_sets_test_flows": {
+      "DDoS | Okiru": 3129,
+      "Benign | DDoS | Okiru": 2833,
+      "Benign | Okiru": 8
+    },
+    "models": {
+      "MLPBaseline_s0": {
+        "accuracy": 0.9334057971014493,
+        "n_errors": 919,
+        "share_errors_on_conflicting": 0.9749727965179543,
+        "error_rate_on_conflicting": 0.15008375209380234,
+        "error_rate_elsewhere": 0.002937420178799489
+      },
+      "NeSy_s0": {
+        "accuracy": 0.9335507246376812,
+        "n_errors": 917,
+        "share_errors_on_conflicting": 0.9770992366412213,
+        "error_rate_on_conflicting": 0.15008375209380234,
+        "error_rate_elsewhere": 0.0026819923371647508
+      }
+    }
+  }
+}

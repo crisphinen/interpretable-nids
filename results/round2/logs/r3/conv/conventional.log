@@ -1,0 +1,186 @@
+  Train: (64400, 31), Val: (13800, 31)
+  Features: 31, Classes: 4, Concepts: 8
+    [ctuk-CNN1D-s0] Epoch   1/50  loss=0.2674  val_f1=0.9324  patience=0/10
+    [ctuk-CNN1D-s0] Epoch  10/50  loss=0.1758  val_f1=0.9329  patience=1/10
+    [ctuk-CNN1D-s0] Early stop at epoch 19 (best epoch 9)
+[ctuk] trained CNN1D s0
+    [ctuk-CNN1D-s1] Epoch   1/50  loss=0.2859  val_f1=0.9287  patience=0/10
+    [ctuk-CNN1D-s1] Epoch  10/50  loss=0.1752  val_f1=0.9329  patience=1/10
+    [ctuk-CNN1D-s1] Early stop at epoch 19 (best epoch 9)
+[ctuk] trained CNN1D s1
+    [ctuk-CNN1D-s2] Epoch   1/50  loss=0.2824  val_f1=0.9316  patience=0/10
+    [ctuk-CNN1D-s2] Epoch  10/50  loss=0.1768  val_f1=0.9328  patience=4/10
+    [ctuk-CNN1D-s2] Epoch  20/50  loss=0.1754  val_f1=0.9329  patience=4/10
+    [ctuk-CNN1D-s2] Early stop at epoch 26 (best epoch 16)
+[ctuk] trained CNN1D s2
+    [ctuk-CNN1D-s3] Epoch   1/50  loss=0.2706  val_f1=0.9316  patience=0/10
+    [ctuk-CNN1D-s3] Epoch  10/50  loss=0.1761  val_f1=0.9329  patience=0/10
+    [ctuk-CNN1D-s3] Epoch  20/50  loss=0.1752  val_f1=0.9329  patience=10/10
+    [ctuk-CNN1D-s3] Early stop at epoch 20 (best epoch 10)
+[ctuk] trained CNN1D s3
+    [ctuk-CNN1D-s4] Epoch   1/50  loss=0.2785  val_f1=0.9309  patience=0/10
+    [ctuk-CNN1D-s4] Epoch  10/50  loss=0.1751  val_f1=0.9324  patience=1/10
+    [ctuk-CNN1D-s4] Epoch  20/50  loss=0.1746  val_f1=0.9331  patience=0/10
+    [ctuk-CNN1D-s4] Epoch  30/50  loss=0.1746  val_f1=0.9326  patience=10/10
+    [ctuk-CNN1D-s4] Early stop at epoch 30 (best epoch 20)
+[ctuk] trained CNN1D s4
+    [ctuk-LSTM-s0] Epoch   1/50  loss=1.1349  val_f1=0.3565  patience=0/10
+    [ctuk-LSTM-s0] Epoch  10/50  loss=0.2157  val_f1=0.6383  patience=2/10
+    [ctuk-LSTM-s0] Epoch  20/50  loss=0.1793  val_f1=0.9315  patience=3/10
+    [ctuk-LSTM-s0] Epoch  30/50  loss=0.1780  val_f1=0.9317  patience=4/10
+    [ctuk-LSTM-s0] Epoch  40/50  loss=0.1764  val_f1=0.9324  patience=0/10
+    [ctuk-LSTM-s0] Epoch  50/50  loss=0.1754  val_f1=0.9325  patience=4/10
+[ctuk] trained LSTM s0
+    [ctuk-LSTM-s1] Epoch   1/50  loss=1.1070  val_f1=0.2547  patience=0/10
+    [ctuk-LSTM-s1] Epoch  10/50  loss=0.2257  val_f1=0.9269  patience=0/10
+    [ctuk-LSTM-s1] Epoch  20/50  loss=0.2084  val_f1=0.9307  patience=0/10
+    [ctuk-LSTM-s1] Epoch  30/50  loss=0.1790  val_f1=0.9309  patience=1/10
+    [ctuk-LSTM-s1] Epoch  40/50  loss=0.1788  val_f1=0.9323  patience=4/10
+    [ctuk-LSTM-s1] Early stop at epoch 46 (best epoch 36)
+[ctuk] trained LSTM s1
+    [ctuk-LSTM-s2] Epoch   1/50  loss=1.2634  val_f1=0.5300  patience=0/10
+    [ctuk-LSTM-s2] Epoch  10/50  loss=0.2198  val_f1=0.6449  patience=1/10
+    [ctuk-LSTM-s2] Epoch  20/50  loss=0.1856  val_f1=0.9317  patience=0/10
+    [ctuk-LSTM-s2] Epoch  30/50  loss=0.1823  val_f1=0.9282  patience=1/10
+    [ctuk-LSTM-s2] Epoch  40/50  loss=0.1775  val_f1=0.9325  patience=0/10
+    [ctuk-LSTM-s2] Epoch  50/50  loss=0.1812  val_f1=0.9316  patience=4/10
+[ctuk] trained LSTM s2
+    [ctuk-LSTM-s3] Epoch   1/50  loss=1.1439  val_f1=0.5922  patience=0/10
+    [ctuk-LSTM-s3] Epoch  10/50  loss=0.1861  val_f1=0.6442  patience=2/10
+    [ctuk-LSTM-s3] Epoch  20/50  loss=0.1894  val_f1=0.9265  patience=1/10
+    [ctuk-LSTM-s3] Epoch  30/50  loss=0.1786  val_f1=0.9317  patience=3/10
+    [ctuk-LSTM-s3] Epoch  40/50  loss=0.1776  val_f1=0.9321  patience=6/10
+    [ctuk-LSTM-s3] Early stop at epoch 44 (best epoch 34)
+[ctuk] trained LSTM s3
+    [ctuk-LSTM-s4] Epoch   1/50  loss=1.0635  val_f1=0.6024  patience=0/10
+    [ctuk-LSTM-s4] Epoch  10/50  loss=0.2134  val_f1=0.9266  patience=3/10
+    [ctuk-LSTM-s4] Epoch  20/50  loss=0.1804  val_f1=0.9314  patience=3/10
+    [ctuk-LSTM-s4] Early stop at epoch 27 (best epoch 17)
+[ctuk] trained LSTM s4
+[ctuk] MLPBaseline s0: wF1 0.9329 acc 0.9334 mP 0.941 mR 0.933 mF1 0.933 | AUROC 0.8771 TPR tie 0.5176 (paper rule 0.5176) | at tau: rej 0.056 eqfam recall 0.876 | stored AUROC 0.8765 TPR 0.5176
+[ctuk] MLPBaseline s1: wF1 0.9331 acc 0.9336 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8708 TPR tie 0.5179 (paper rule 0.5179) | at tau: rej 0.057 eqfam recall 0.878 | stored AUROC 0.8708 TPR 0.5179
+[ctuk] MLPBaseline s2: wF1 0.9331 acc 0.9336 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8775 TPR tie 0.5179 (paper rule 0.5179) | at tau: rej 0.057 eqfam recall 0.878 | stored AUROC 0.8764 TPR 0.5179
+[ctuk] MLPBaseline s3: wF1 0.9331 acc 0.9336 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8735 TPR tie 0.5196 (paper rule 0.5196) | at tau: rej 0.057 eqfam recall 0.886 | stored AUROC 0.8736 TPR 0.5196
+[ctuk] MLPBaseline s4: wF1 0.9331 acc 0.9336 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8743 TPR tie 0.5197 (paper rule 0.5197) | at tau: rej 0.056 eqfam recall 0.886 | stored AUROC 0.8743 TPR 0.5197
+[ctuk] MLPBaseline: auroc=0.875±0.002 tpr5_tie=0.519±0.001 tpr5_paper=0.519±0.001 accuracy=0.934±0.000 w_precision=0.941±0.000 w_recall=0.934±0.000 w_f1=0.933±0.000 m_precision=0.941±0.000 m_recall=0.934±0.000 m_f1=0.933±0.000 known_rej=0.056±0.000 eqfam_recall=0.881±0.004 pooled_recall=0.641±0.005 unknown_precision=0.940±0.001 macro_f1=0.762±0.001 eqfam_auroc=0.948±0.003
+[ctuk] CNN1D       s0: wF1 0.9334 acc 0.9339 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8170 TPR tie 0.4820 (paper rule 0.4820) | at tau: rej 0.051 eqfam recall 0.797
+[ctuk] CNN1D       s1: wF1 0.9333 acc 0.9338 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8052 TPR tie 0.4820 (paper rule 0.4820) | at tau: rej 0.051 eqfam recall 0.797
+[ctuk] CNN1D       s2: wF1 0.9339 acc 0.9344 mP 0.942 mR 0.934 mF1 0.934 | AUROC 0.8068 TPR tie 0.4823 (paper rule 0.4823) | at tau: rej 0.052 eqfam recall 0.797
+[ctuk] CNN1D       s3: wF1 0.9334 acc 0.9339 mP 0.941 mR 0.934 mF1 0.933 | AUROC 0.8060 TPR tie 0.4820 (paper rule 0.4820) | at tau: rej 0.051 eqfam recall 0.797
+[ctuk] CNN1D       s4: wF1 0.9339 acc 0.9344 mP 0.942 mR 0.934 mF1 0.934 | AUROC 0.8065 TPR tie 0.4824 (paper rule 0.4824) | at tau: rej 0.053 eqfam recall 0.797
+[ctuk] CNN1D: auroc=0.808±0.004 tpr5_tie=0.482±0.000 tpr5_paper=0.482±0.000 accuracy=0.934±0.000 w_precision=0.942±0.000 w_recall=0.934±0.000 w_f1=0.934±0.000 m_precision=0.942±0.000 m_recall=0.934±0.000 m_f1=0.934±0.000 known_rej=0.052±0.001 eqfam_recall=0.797±0.000 pooled_recall=0.668±0.000 unknown_precision=0.947±0.001 macro_f1=0.786±0.000 eqfam_auroc=0.927±0.002
+[ctuk] LSTM        s0: wF1 0.9334 acc 0.9339 mP 0.942 mR 0.934 mF1 0.933 | AUROC 0.7449 TPR tie 0.4737 (paper rule 0.4737) | at tau: rej 0.049 eqfam recall 0.795
+[ctuk] LSTM        s1: wF1 0.9330 acc 0.9335 mP 0.941 mR 0.933 mF1 0.933 | AUROC 0.8020 TPR tie 0.4795 (paper rule 0.4795) | at tau: rej 0.051 eqfam recall 0.797
+[ctuk] LSTM        s2: wF1 0.9327 acc 0.9332 mP 0.941 mR 0.933 mF1 0.933 | AUROC 0.8365 TPR tie 0.4787 (paper rule 0.4787) | at tau: rej 0.050 eqfam recall 0.797
+[ctuk] LSTM        s3: wF1 0.9328 acc 0.9333 mP 0.941 mR 0.933 mF1 0.933 | AUROC 0.8435 TPR tie 0.4759 (paper rule 0.4759) | at tau: rej 0.052 eqfam recall 0.796
+[ctuk] LSTM        s4: wF1 0.9319 acc 0.9325 mP 0.940 mR 0.932 mF1 0.932 | AUROC 0.8217 TPR tie 0.4648 (paper rule 0.4648) | at tau: rej 0.050 eqfam recall 0.794
+[ctuk] LSTM: auroc=0.810±0.035 tpr5_tie=0.475±0.005 tpr5_paper=0.475±0.005 accuracy=0.933±0.000 w_precision=0.941±0.000 w_recall=0.933±0.000 w_f1=0.933±0.000 m_precision=0.941±0.000 m_recall=0.933±0.000 m_f1=0.933±0.000 known_rej=0.050±0.001 eqfam_recall=0.796±0.001 pooled_recall=0.664±0.005 unknown_precision=0.948±0.001 macro_f1=0.785±0.001 eqfam_auroc=0.924±0.018
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/conventional_ctuk.json
+  Train: (175000, 39), Val: (37500, 39)
+  Features: 39, Classes: 5, Concepts: 8
+    [cicr-CNN1D-s0] Epoch   1/50  loss=0.4703  val_f1=0.7998  patience=0/10
+    [cicr-CNN1D-s0] Epoch  10/50  loss=0.4026  val_f1=0.8077  patience=3/10
+    [cicr-CNN1D-s0] Epoch  20/50  loss=0.3909  val_f1=0.8167  patience=0/10
+    [cicr-CNN1D-s0] Epoch  30/50  loss=0.3811  val_f1=0.8146  patience=8/10
+    [cicr-CNN1D-s0] Early stop at epoch 32 (best epoch 22)
+[cicr] trained CNN1D s0
+    [cicr-CNN1D-s1] Epoch   1/50  loss=0.4723  val_f1=0.7986  patience=0/10
+    [cicr-CNN1D-s1] Epoch  10/50  loss=0.4022  val_f1=0.8058  patience=3/10
+    [cicr-CNN1D-s1] Early stop at epoch 17 (best epoch 7)
+[cicr] trained CNN1D s1
+    [cicr-CNN1D-s2] Epoch   1/50  loss=0.4729  val_f1=0.7919  patience=0/10
+    [cicr-CNN1D-s2] Epoch  10/50  loss=0.4029  val_f1=0.8077  patience=2/10
+    [cicr-CNN1D-s2] Epoch  20/50  loss=0.3902  val_f1=0.8094  patience=3/10
+    [cicr-CNN1D-s2] Early stop at epoch 27 (best epoch 17)
+[cicr] trained CNN1D s2
+    [cicr-CNN1D-s3] Epoch   1/50  loss=0.4698  val_f1=0.7969  patience=0/10
+    [cicr-CNN1D-s3] Epoch  10/50  loss=0.4023  val_f1=0.8069  patience=1/10
+    [cicr-CNN1D-s3] Early stop at epoch 19 (best epoch 9)
+[cicr] trained CNN1D s3
+    [cicr-CNN1D-s4] Epoch   1/50  loss=0.4734  val_f1=0.7930  patience=0/10
+    [cicr-CNN1D-s4] Epoch  10/50  loss=0.4022  val_f1=0.8099  patience=3/10
+    [cicr-CNN1D-s4] Epoch  20/50  loss=0.3908  val_f1=0.8134  patience=2/10
+    [cicr-CNN1D-s4] Epoch  30/50  loss=0.3812  val_f1=0.8116  patience=9/10
+    [cicr-CNN1D-s4] Epoch  40/50  loss=0.3713  val_f1=0.8219  patience=9/10
+    [cicr-CNN1D-s4] Early stop at epoch 41 (best epoch 31)
+[cicr] trained CNN1D s4
+    [cicr-LSTM-s0] Epoch   1/50  loss=0.7747  val_f1=0.7371  patience=0/10
+    [cicr-LSTM-s0] Epoch  10/50  loss=0.4412  val_f1=0.7929  patience=0/10
+    [cicr-LSTM-s0] Epoch  20/50  loss=0.4211  val_f1=0.8059  patience=0/10
+    [cicr-LSTM-s0] Epoch  30/50  loss=0.4112  val_f1=0.8041  patience=4/10
+    [cicr-LSTM-s0] Early stop at epoch 36 (best epoch 26)
+[cicr] trained LSTM s0
+    [cicr-LSTM-s1] Epoch   1/50  loss=0.7605  val_f1=0.7476  patience=0/10
+    [cicr-LSTM-s1] Epoch  10/50  loss=0.4401  val_f1=0.8008  patience=0/10
+    [cicr-LSTM-s1] Epoch  20/50  loss=0.4202  val_f1=0.8027  patience=2/10
+    [cicr-LSTM-s1] Epoch  30/50  loss=0.4107  val_f1=0.8100  patience=4/10
+    [cicr-LSTM-s1] Early stop at epoch 36 (best epoch 26)
+[cicr] trained LSTM s1
+    [cicr-LSTM-s2] Epoch   1/50  loss=0.7867  val_f1=0.7358  patience=0/10
+    [cicr-LSTM-s2] Epoch  10/50  loss=0.4431  val_f1=0.7937  patience=2/10
+    [cicr-LSTM-s2] Epoch  20/50  loss=0.4227  val_f1=0.8039  patience=2/10
+    [cicr-LSTM-s2] Epoch  30/50  loss=0.4110  val_f1=0.8062  patience=5/10
+    [cicr-LSTM-s2] Early stop at epoch 35 (best epoch 25)
+[cicr] trained LSTM s2
+    [cicr-LSTM-s3] Epoch   1/50  loss=0.7624  val_f1=0.7449  patience=0/10
+    [cicr-LSTM-s3] Epoch  10/50  loss=0.4393  val_f1=0.7988  patience=0/10
+    [cicr-LSTM-s3] Epoch  20/50  loss=0.4192  val_f1=0.8039  patience=4/10
+    [cicr-LSTM-s3] Epoch  30/50  loss=0.4098  val_f1=0.8115  patience=2/10
+    [cicr-LSTM-s3] Early stop at epoch 38 (best epoch 28)
+[cicr] trained LSTM s3
+    [cicr-LSTM-s4] Epoch   1/50  loss=0.7749  val_f1=0.7327  patience=0/10
+    [cicr-LSTM-s4] Epoch  10/50  loss=0.4374  val_f1=0.7978  patience=0/10
+    [cicr-LSTM-s4] Epoch  20/50  loss=0.4196  val_f1=0.8073  patience=0/10
+    [cicr-LSTM-s4] Epoch  30/50  loss=0.4095  val_f1=0.8049  patience=1/10
+    [cicr-LSTM-s4] Epoch  40/50  loss=0.4027  val_f1=0.8136  patience=0/10
+    [cicr-LSTM-s4] Epoch  50/50  loss=0.3980  val_f1=0.8061  patience=1/10
+[cicr] trained LSTM s4
+[cicr] MLPBaseline s0: wF1 0.8180 acc 0.8196 mP 0.824 mR 0.820 mF1 0.818 | AUROC 0.8099 TPR tie 0.5258 (paper rule 0.5258) | at tau: rej 0.052 eqfam recall 0.519 | stored AUROC 0.8099 TPR 0.5258
+[cicr] MLPBaseline s1: wF1 0.8196 acc 0.8225 mP 0.831 mR 0.822 mF1 0.820 | AUROC 0.8084 TPR tie 0.5201 (paper rule 0.5201) | at tau: rej 0.051 eqfam recall 0.513 | stored AUROC 0.8084 TPR 0.5201
+[cicr] MLPBaseline s2: wF1 0.8187 acc 0.8213 mP 0.829 mR 0.821 mF1 0.819 | AUROC 0.8134 TPR tie 0.5571 (paper rule 0.5571) | at tau: rej 0.055 eqfam recall 0.550 | stored AUROC 0.8134 TPR 0.5571
+[cicr] MLPBaseline s3: wF1 0.8188 acc 0.8217 mP 0.832 mR 0.822 mF1 0.819 | AUROC 0.8091 TPR tie 0.5455 (paper rule 0.5455) | at tau: rej 0.051 eqfam recall 0.540 | stored AUROC 0.8091 TPR 0.5455
+[cicr] MLPBaseline s4: wF1 0.8179 acc 0.8204 mP 0.827 mR 0.820 mF1 0.818 | AUROC 0.7921 TPR tie 0.4313 (paper rule 0.4313) | at tau: rej 0.052 eqfam recall 0.435 | stored AUROC 0.7921 TPR 0.4313
+[cicr] MLPBaseline: auroc=0.807±0.007 tpr5_tie=0.516±0.044 tpr5_paper=0.516±0.044 accuracy=0.821±0.001 w_precision=0.829±0.003 w_recall=0.821±0.001 w_f1=0.819±0.001 m_precision=0.829±0.003 m_recall=0.821±0.001 m_f1=0.819±0.001 known_rej=0.052±0.001 eqfam_recall=0.511±0.040 pooled_recall=0.524±0.042 unknown_precision=0.994±0.000 macro_f1=0.267±0.019 eqfam_auroc=0.806±0.007
+[cicr] CNN1D       s0: wF1 0.8232 acc 0.8252 mP 0.831 mR 0.825 mF1 0.823 | AUROC 0.8044 TPR tie 0.5456 (paper rule 0.5456) | at tau: rej 0.047 eqfam recall 0.537
+[cicr] CNN1D       s1: wF1 0.8158 acc 0.8186 mP 0.828 mR 0.819 mF1 0.816 | AUROC 0.8136 TPR tie 0.5585 (paper rule 0.5585) | at tau: rej 0.050 eqfam recall 0.552
+[cicr] CNN1D       s2: wF1 0.8213 acc 0.8239 mP 0.837 mR 0.824 mF1 0.821 | AUROC 0.8142 TPR tie 0.5606 (paper rule 0.5606) | at tau: rej 0.051 eqfam recall 0.555
+[cicr] CNN1D       s3: wF1 0.8167 acc 0.8186 mP 0.827 mR 0.819 mF1 0.817 | AUROC 0.8170 TPR tie 0.5606 (paper rule 0.5606) | at tau: rej 0.048 eqfam recall 0.551
+[cicr] CNN1D       s4: wF1 0.8237 acc 0.8256 mP 0.833 mR 0.826 mF1 0.824 | AUROC 0.8076 TPR tie 0.5497 (paper rule 0.5497) | at tau: rej 0.049 eqfam recall 0.545
+[cicr] CNN1D: auroc=0.811±0.005 tpr5_tie=0.555±0.006 tpr5_paper=0.555±0.006 accuracy=0.822±0.003 w_precision=0.831±0.004 w_recall=0.822±0.003 w_f1=0.820±0.003 m_precision=0.831±0.004 m_recall=0.822±0.003 m_f1=0.820±0.003 known_rej=0.049±0.001 eqfam_recall=0.548±0.006 pooled_recall=0.560±0.006 unknown_precision=0.995±0.000 macro_f1=0.291±0.002 eqfam_auroc=0.810±0.005
+[W1213 22:11:32.166645503 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 8040480768 bytes (free: 4121427968, total: 11344347136).
+[W1213 22:11:32.369100684 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 12266242048 bytes (free: 170393600, total: 11344347136).
+[W1213 22:11:33.593234146 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 12266242048 bytes (free: 8210874368, total: 11344347136).
+Traceback (most recent call last):
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/conventional_nids.py", line 148, in <module>
+    main()
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/conventional_nids.py", line 144, in main
+    evaluate(ds, device, seeds)
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/conventional_nids.py", line 101, in evaluate
+    auroc, tpr_tie, tpr_paper = table3(ds, ad["emb"], cols)
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/conventional_nids.py", line 72, in table3
+    hk, hu = E(Xk), E(Xu)
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/conventional_nids.py", line 71, in <lambda>
+    E = lambda X: emb(pd.DataFrame(X, columns=cols)).astype(np.float64)
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/openset_all.py", line 56, in <lambda>
+    return {"emb": lambda df: batched(m_emb, T(df)), "pred": lambda df: batched(m_logit, T(df)).argmax(1)}
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/common.py", line 54, in batched
+    out = [fn(X[i:i + bs]) for i in range(0, len(X), bs)]
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/round2/common.py", line 54, in <listcomp>
+    out = [fn(X[i:i + bs]) for i in range(0, len(X), bs)]
+  File "/mnt/4tbnvme/Ngari/projects/interpretable-nids/cbm/model.py", line 193, in get_embedding
+    _, (h, _) = self.lstm(self.inp(x).unsqueeze(-1))
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/torch/nn/modules/rnn.py", line 1164, in forward
+    result = _VF.lstm(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 11.42 GiB. GPU 1 has a total capacity of 10.57 GiB of which 7.65 GiB is free. Including non-PyTorch memory, this process has 2.57 GiB memory in use. Process 1793713 has 314.00 MiB memory in use. Of the allocated memory 692.29 MiB is allocated by PyTorch, and 1.69 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

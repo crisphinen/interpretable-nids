@@ -1,0 +1,18 @@
+
+============================================================
+  NeSy-NIDS Training
+  dataset=cicr_r1  model=rule_only  seed=4  device=cuda:0
+  lambda_sparse=0.0  lambda_alpha=0.0
+============================================================
+
+Loading data...
+  Train: (175000, 39), Val: (37500, 39)
+  Classes: 5, Rules: 8
+  Parameters: 68
+  [rule_only_cicr_r1_s4] Epoch   1/60  k=1.3  loss=1.5769  val_f1=0.5871  patience=0/12
+  [rule_only_cicr_r1_s4] Epoch  10/60  k=4.0  loss=0.6106  val_f1=0.7454  patience=1/12
+  [rule_only_cicr_r1_s4] Epoch  20/60  k=7.0  loss=0.5712  val_f1=0.7450  patience=11/12
+  [rule_only_cicr_r1_s4] Early stop at epoch 21 (best epoch 9)
+
+  Best val F1: 0.7467
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/cicr_r1_rule_only_s4.pt

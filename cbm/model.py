@@ -154,3 +154,44 @@ class HybridCBM(nn.Module):
         concept_preds[:, concept_idx] = concept_value
         combined = torch.cat([concept_preds, emb], dim=-1)
         return self.classifier(combined)
+
+
+# conventional deep intrusion-detection baselines (round-3, reviewer 2 question 3). Same interface as
+# MLPBaseline: forward -> (logits, None), get_embedding -> 64-d vector for the Mahalanobis scorer.
+# The flow's feature vector is read as a one-channel sequence, as in 1D-CNN and LSTM flow classifiers.
+# Input batch normalisation replaces the MLP's first LayerNorm, since the raw CTU features span orders
+# of magnitude.
+class CNN1DBaseline(nn.Module):
+    def __init__(self, in_dim: int, n_classes: int, embed_dim: int = 64):
+        super().__init__()
+        self.inp = nn.BatchNorm1d(in_dim)
+        self.conv = nn.Sequential(
+            nn.Conv1d(1, 32, 3, padding=1), nn.BatchNorm1d(32), nn.ReLU(),
+            nn.Conv1d(32, 64, 3, padding=1), nn.BatchNorm1d(64), nn.ReLU(),
+            nn.MaxPool1d(2),
+        )
+        self.head = nn.Sequential(nn.Flatten(), nn.Linear(64 * (in_dim // 2), 128), nn.ReLU(),
+                                  nn.Linear(128, embed_dim))
+        self.classifier = nn.Linear(embed_dim, n_classes)
+
+    def get_embedding(self, x: torch.Tensor) -> torch.Tensor:
+        return self.head(self.conv(self.inp(x).unsqueeze(1)))
+
+    def forward(self, x: torch.Tensor):
+        return self.classifier(self.get_embedding(x)), None
+
+
+class LSTMBaseline(nn.Module):
+    def __init__(self, in_dim: int, n_classes: int, embed_dim: int = 64, hidden: int = 64):
+        super().__init__()
+        self.inp = nn.BatchNorm1d(in_dim)
+        self.lstm = nn.LSTM(1, hidden, num_layers=2, batch_first=True, dropout=0.1)
+        self.head = nn.Linear(hidden, embed_dim)
+        self.classifier = nn.Linear(embed_dim, n_classes)
+
+    def get_embedding(self, x: torch.Tensor) -> torch.Tensor:
+        _, (h, _) = self.lstm(self.inp(x).unsqueeze(-1))
+        return self.head(h[-1])
+
+    def forward(self, x: torch.Tensor):
+        return self.classifier(self.get_embedding(x)), None

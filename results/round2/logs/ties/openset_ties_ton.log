@@ -1,0 +1,11 @@
+[ton] MLPBaseline    known rej   4.9 ->   4.9% | recall pooled 0.093 -> 0.093, eq-fam 0.130 -> 0.130 | macro-F1 0.439 -> 0.439 | q 0.11
+[ton] JointCBM_g0    known rej   4.7 ->   4.7% | recall pooled 0.041 -> 0.041, eq-fam 0.060 -> 0.060 | macro-F1 0.416 -> 0.416 | q 0.12
+[ton] JointCBM_g0.1  known rej   4.9 ->   4.9% | recall pooled 0.036 -> 0.036, eq-fam 0.052 -> 0.052 | macro-F1 0.415 -> 0.415 | q 0.19
+[ton] JointCBM_g0.5  known rej   4.7 ->   4.8% | recall pooled 0.035 -> 0.035, eq-fam 0.049 -> 0.049 | macro-F1 0.419 -> 0.419 | q 0.30
+[ton] JointCBM_g1.0  known rej   4.7 ->   4.7% | recall pooled 0.013 -> 0.013, eq-fam 0.025 -> 0.025 | macro-F1 0.400 -> 0.400 | q 0.16
+[ton] SequentialCBM  known rej   4.9 ->   4.9% | recall pooled 0.016 -> 0.016, eq-fam 0.019 -> 0.019 | macro-F1 0.298 -> 0.298 | q 0.38
+[ton] HybridCBM      known rej   4.8 ->   4.8% | recall pooled 0.014 -> 0.014, eq-fam 0.016 -> 0.016 | macro-F1 0.418 -> 0.418 | q 0.24
+[ton] PostHocCBM     known rej   4.6 ->   4.6% | recall pooled 0.026 -> 0.026, eq-fam 0.030 -> 0.030 | macro-F1 0.336 -> 0.336 | q 0.02
+[ton] DT             known rej   5.4 ->   5.5% | recall pooled 0.121 -> 0.121, eq-fam 0.188 -> 0.188 | macro-F1 0.465 -> 0.464 | q 0.53
+[ton] RF             known rej   5.0 ->   5.0% | recall pooled 0.424 -> 0.423, eq-fam 0.458 -> 0.457 | macro-F1 0.626 -> 0.623 | q 0.29
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_ties.json

@@ -26,6 +26,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from cbm.concepts import (
     CTU_CONCEPTS, CIC_CONCEPTS,
     ctu_concept_labels, cic_concept_labels, ton_concept_labels, TON_CONCEPTS,
+    concept_labels_for, concept_names_for,
 )
 from cbm.model import MLPBaseline, JointCBM, SequentialCBM, HybridCBM
 from dsets import DATASETS, is_ctu, is_cic, is_ton, data_dir as dataset_dir
@@ -60,13 +61,13 @@ def load_dataset(dataset: str):
             # remap label_ids to [0, n_classes-1]
             id_map = {orig: i for i, orig in enumerate(sorted(known_ids))}
             y = np.array([id_map[lid] for lid in df["label_id"].values], dtype=np.int64)
-            C = ctu_concept_labels(df)
+            C = concept_labels_for(dataset, df)
             return X, y, C
 
         X_tr, y_tr, C_tr = _load("train")
         X_val, y_val, C_val = _load("val")
-        n_concepts = len(CTU_CONCEPTS)
-        concept_names = CTU_CONCEPTS
+        concept_names = concept_names_for(dataset)
+        n_concepts = len(concept_names)
 
     elif is_cic(dataset):
         data_dir = dataset_dir(dataset)
@@ -83,7 +84,7 @@ def load_dataset(dataset: str):
             X = df[feature_cols].values.astype(np.float32)
             id_map = {orig: i for i, orig in enumerate(sorted(known_ids))}
             y = np.array([id_map[lid] for lid in df["label_id"].values], dtype=np.int64)
-            C = (ton_concept_labels if is_ton(dataset) else cic_concept_labels)(df)
+            C = concept_labels_for(dataset, df)
             return X, y, C
 
         X_tr, y_tr, C_tr = _load("train")

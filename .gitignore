@@ -40,3 +40,4 @@ HyperIoT_*.md
 Unknown\ Attack\ Detection*.pdf
 data/cicr/*.parquet
 data/cicr_alt/*.parquet
+data/cicr_r*/*.parquet

@@ -1,0 +1,228 @@
+  Train: (64400, 31), Val: (13800, 31)
+  Features: 31, Classes: 4, Concepts: 8
+    [MLPBaseline-s0] Epoch   1/50  loss=0.5760  val_f1=0.8617  patience=0/10
+    [MLPBaseline-s0] Epoch  10/50  loss=0.1826  val_f1=0.9300  patience=0/10
+    [MLPBaseline-s0] Epoch  20/50  loss=0.1829  val_f1=0.9298  patience=10/10
+    [MLPBaseline-s0] Early stop at epoch 20 (best epoch 10)
+  MLPBaseline    s0: valF1=0.9300 testF1=0.9325 AUROC=0.874 TPR=0.514
+    [MLPBaseline-s1] Epoch   1/50  loss=0.5865  val_f1=0.8613  patience=0/10
+    [MLPBaseline-s1] Epoch  10/50  loss=0.1857  val_f1=0.9300  patience=0/10
+    [MLPBaseline-s1] Epoch  20/50  loss=0.1812  val_f1=0.9298  patience=4/10
+    [MLPBaseline-s1] Early stop at epoch 26 (best epoch 16)
+  MLPBaseline    s1: valF1=0.9300 testF1=0.9324 AUROC=0.879 TPR=0.514
+    [MLPBaseline-s2] Epoch   1/50  loss=0.5580  val_f1=0.8617  patience=0/10
+    [MLPBaseline-s2] Epoch  10/50  loss=0.2306  val_f1=0.9294  patience=1/10
+    [MLPBaseline-s2] Early stop at epoch 19 (best epoch 9)
+  MLPBaseline    s2: valF1=0.9300 testF1=0.9325 AUROC=0.870 TPR=0.513
+    [MLPBaseline-s3] Epoch   1/50  loss=0.5648  val_f1=0.8620  patience=0/10
+    [MLPBaseline-s3] Epoch  10/50  loss=0.1839  val_f1=0.9296  patience=3/10
+    [MLPBaseline-s3] Early stop at epoch 17 (best epoch 7)
+  MLPBaseline    s3: valF1=0.9300 testF1=0.9324 AUROC=0.878 TPR=0.511
+    [MLPBaseline-s4] Epoch   1/50  loss=0.5842  val_f1=0.6060  patience=0/10
+    [MLPBaseline-s4] Epoch  10/50  loss=0.1839  val_f1=0.9299  patience=0/10
+    [MLPBaseline-s4] Epoch  20/50  loss=0.1809  val_f1=0.9297  patience=3/10
+    [MLPBaseline-s4] Early stop at epoch 27 (best epoch 17)
+  MLPBaseline    s4: valF1=0.9300 testF1=0.9324 AUROC=0.872 TPR=0.513
+    [JointCBM_g0-s0] Epoch   1/50  loss=1.2394  val_f1=0.5904  patience=0/10
+    [JointCBM_g0-s0] Epoch  10/50  loss=0.4941  val_f1=0.9290  patience=1/10
+    [JointCBM_g0-s0] Epoch  20/50  loss=0.3157  val_f1=0.9298  patience=5/10
+    [JointCBM_g0-s0] Early stop at epoch 25 (best epoch 15)
+  JointCBM_g0    s0: valF1=0.9298 testF1=0.9326 AUROC=0.760 TPR=0.235 concept=0.832 leak=0.000
+    [JointCBM_g0-s1] Epoch   1/50  loss=1.2836  val_f1=0.5838  patience=0/10
+    [JointCBM_g0-s1] Epoch  10/50  loss=0.4652  val_f1=0.9297  patience=0/10
+    [JointCBM_g0-s1] Epoch  20/50  loss=0.3103  val_f1=0.9299  patience=2/10
+    [JointCBM_g0-s1] Epoch  30/50  loss=0.2706  val_f1=0.9299  patience=6/10
+    [JointCBM_g0-s1] Early stop at epoch 34 (best epoch 24)
+  JointCBM_g0    s1: valF1=0.9300 testF1=0.9327 AUROC=0.779 TPR=0.429 concept=0.890 leak=0.004
+    [JointCBM_g0-s2] Epoch   1/50  loss=1.2959  val_f1=0.5839  patience=0/10
+    [JointCBM_g0-s2] Epoch  10/50  loss=0.4088  val_f1=0.9297  patience=0/10
+    [JointCBM_g0-s2] Epoch  20/50  loss=0.3105  val_f1=0.9297  patience=3/10
+    [JointCBM_g0-s2] Epoch  30/50  loss=0.2734  val_f1=0.9300  patience=8/10
+    [JointCBM_g0-s2] Early stop at epoch 32 (best epoch 22)
+  JointCBM_g0    s2: valF1=0.9300 testF1=0.9325 AUROC=0.870 TPR=0.404 concept=0.865 leak=0.004
+    [JointCBM_g0-s3] Epoch   1/50  loss=1.2541  val_f1=0.5867  patience=0/10
+    [JointCBM_g0-s3] Epoch  10/50  loss=0.4356  val_f1=0.9300  patience=1/10
+    [JointCBM_g0-s3] Early stop at epoch 19 (best epoch 9)
+  JointCBM_g0    s3: valF1=0.9300 testF1=0.9325 AUROC=0.746 TPR=0.143 concept=0.841 leak=0.000
+    [JointCBM_g0-s4] Epoch   1/50  loss=1.4226  val_f1=0.5873  patience=0/10
+    [JointCBM_g0-s4] Epoch  10/50  loss=0.4617  val_f1=0.9296  patience=3/10
+    [JointCBM_g0-s4] Epoch  20/50  loss=0.3316  val_f1=0.9296  patience=7/10
+    [JointCBM_g0-s4] Early stop at epoch 23 (best epoch 13)
+  JointCBM_g0    s4: valF1=0.9297 testF1=0.9325 AUROC=0.797 TPR=0.156 concept=0.818 leak=-0.000
+    [JointCBM_g0.1-s0] Epoch   1/50  loss=1.2446  val_f1=0.5904  patience=0/10
+    [JointCBM_g0.1-s0] Epoch  10/50  loss=0.4551  val_f1=0.9297  patience=0/10
+    [JointCBM_g0.1-s0] Epoch  20/50  loss=0.3215  val_f1=0.9300  patience=4/10
+    [JointCBM_g0.1-s0] Epoch  30/50  loss=0.2855  val_f1=0.9299  patience=7/10
+    [JointCBM_g0.1-s0] Early stop at epoch 33 (best epoch 23)
+  JointCBM_g0.1  s0: valF1=0.9300 testF1=0.9326 AUROC=0.785 TPR=0.415 concept=0.871 leak=0.000
+    [JointCBM_g0.1-s1] Epoch   1/50  loss=1.2902  val_f1=0.5839  patience=0/10
+    [JointCBM_g0.1-s1] Epoch  10/50  loss=0.4419  val_f1=0.9298  patience=1/10
+    [JointCBM_g0.1-s1] Epoch  20/50  loss=0.3105  val_f1=0.9298  patience=8/10
+    [JointCBM_g0.1-s1] Early stop at epoch 22 (best epoch 12)
+  JointCBM_g0.1  s1: valF1=0.9298 testF1=0.9327 AUROC=0.720 TPR=0.150 concept=0.841 leak=0.000
+    [JointCBM_g0.1-s2] Epoch   1/50  loss=1.3031  val_f1=0.5840  patience=0/10
+    [JointCBM_g0.1-s2] Epoch  10/50  loss=0.4168  val_f1=0.9297  patience=0/10
+    [JointCBM_g0.1-s2] Epoch  20/50  loss=0.3151  val_f1=0.9296  patience=3/10
+    [JointCBM_g0.1-s2] Epoch  30/50  loss=0.2765  val_f1=0.9299  patience=0/10
+    [JointCBM_g0.1-s2] Epoch  40/50  loss=0.2553  val_f1=0.9300  patience=6/10
+    [JointCBM_g0.1-s2] Early stop at epoch 44 (best epoch 34)
+  JointCBM_g0.1  s2: valF1=0.9300 testF1=0.9327 AUROC=0.872 TPR=0.542 concept=0.944 leak=0.070
+    [JointCBM_g0.1-s3] Epoch   1/50  loss=1.2607  val_f1=0.5867  patience=0/10
+    [JointCBM_g0.1-s3] Epoch  10/50  loss=0.4305  val_f1=0.9300  patience=0/10
+    [JointCBM_g0.1-s3] Epoch  20/50  loss=0.3159  val_f1=0.9299  patience=10/10
+    [JointCBM_g0.1-s3] Early stop at epoch 20 (best epoch 10)
+  JointCBM_g0.1  s3: valF1=0.9300 testF1=0.9325 AUROC=0.770 TPR=0.148 concept=0.852 leak=0.000
+    [JointCBM_g0.1-s4] Epoch   1/50  loss=1.4355  val_f1=0.5852  patience=0/10
+    [JointCBM_g0.1-s4] Epoch  10/50  loss=0.4638  val_f1=0.9296  patience=3/10
+    [JointCBM_g0.1-s4] Epoch  20/50  loss=0.3393  val_f1=0.9297  patience=7/10
+    [JointCBM_g0.1-s4] Early stop at epoch 23 (best epoch 13)
+  JointCBM_g0.1  s4: valF1=0.9297 testF1=0.9325 AUROC=0.760 TPR=0.162 concept=0.825 leak=-0.000
+    [JointCBM_g0.5-s0] Epoch   1/50  loss=1.2615  val_f1=0.5900  patience=0/10
+    [JointCBM_g0.5-s0] Epoch  10/50  loss=0.4759  val_f1=0.9297  patience=0/10
+    [JointCBM_g0.5-s0] Epoch  20/50  loss=0.3405  val_f1=0.9300  patience=5/10
+    [JointCBM_g0.5-s0] Early stop at epoch 25 (best epoch 15)
+  JointCBM_g0.5  s0: valF1=0.9300 testF1=0.9326 AUROC=0.793 TPR=0.419 concept=0.871 leak=0.000
+    [JointCBM_g0.5-s1] Epoch   1/50  loss=1.3099  val_f1=0.5703  patience=0/10
+    [JointCBM_g0.5-s1] Epoch  10/50  loss=0.6127  val_f1=0.6557  patience=1/10
+    [JointCBM_g0.5-s1] Epoch  20/50  loss=0.3705  val_f1=0.9296  patience=1/10
+    [JointCBM_g0.5-s1] Epoch  30/50  loss=0.3012  val_f1=0.9298  patience=2/10
+    [JointCBM_g0.5-s1] Epoch  40/50  loss=0.2703  val_f1=0.9299  patience=1/10
+    [JointCBM_g0.5-s1] Early stop at epoch 49 (best epoch 39)
+  JointCBM_g0.5  s1: valF1=0.9300 testF1=0.9327 AUROC=0.772 TPR=0.414 concept=0.947 leak=0.038
+    [JointCBM_g0.5-s2] Epoch   1/50  loss=1.3271  val_f1=0.5842  patience=0/10
+    [JointCBM_g0.5-s2] Epoch  10/50  loss=0.4878  val_f1=0.9296  patience=0/10
+    [JointCBM_g0.5-s2] Epoch  20/50  loss=0.3409  val_f1=0.9297  patience=5/10
+    [JointCBM_g0.5-s2] Epoch  30/50  loss=0.2942  val_f1=0.9300  patience=7/10
+    [JointCBM_g0.5-s2] Early stop at epoch 33 (best epoch 23)
+  JointCBM_g0.5  s2: valF1=0.9300 testF1=0.9326 AUROC=0.856 TPR=0.561 concept=0.918 leak=0.004
+    [JointCBM_g0.5-s3] Epoch   1/50  loss=1.2790  val_f1=0.5767  patience=0/10
+    [JointCBM_g0.5-s3] Epoch  10/50  loss=0.5202  val_f1=0.9299  patience=1/10
+    [JointCBM_g0.5-s3] Early stop at epoch 19 (best epoch 9)
+  JointCBM_g0.5  s3: valF1=0.9299 testF1=0.9326 AUROC=0.791 TPR=0.180 concept=0.887 leak=0.000
+    [JointCBM_g0.5-s4] Epoch   1/50  loss=1.4764  val_f1=0.3951  patience=0/10
+    [JointCBM_g0.5-s4] Epoch  10/50  loss=0.5012  val_f1=0.9297  patience=1/10
+    [JointCBM_g0.5-s4] Early stop at epoch 19 (best epoch 9)
+  JointCBM_g0.5  s4: valF1=0.9297 testF1=0.9325 AUROC=0.818 TPR=0.296 concept=0.839 leak=0.000
+    [JointCBM_g1.0-s0] Epoch   1/50  loss=1.2787  val_f1=0.5891  patience=0/10
+    [JointCBM_g1.0-s0] Epoch  10/50  loss=0.5682  val_f1=0.9290  patience=0/10
+    [JointCBM_g1.0-s0] Epoch  20/50  loss=0.3715  val_f1=0.9298  patience=0/10
+    [JointCBM_g1.0-s0] Epoch  30/50  loss=0.3177  val_f1=0.9300  patience=0/10
+    [JointCBM_g1.0-s0] Epoch  40/50  loss=0.2851  val_f1=0.9299  patience=10/10
+    [JointCBM_g1.0-s0] Early stop at epoch 40 (best epoch 30)
+  JointCBM_g1.0  s0: valF1=0.9300 testF1=0.9327 AUROC=0.787 TPR=0.420 concept=0.942 leak=0.040
+    [JointCBM_g1.0-s1] Epoch   1/50  loss=1.3279  val_f1=0.5703  patience=0/10
+    [JointCBM_g1.0-s1] Epoch  10/50  loss=0.6248  val_f1=0.6237  patience=1/10
+    [JointCBM_g1.0-s1] Epoch  20/50  loss=0.3605  val_f1=0.9297  patience=3/10
+    [JointCBM_g1.0-s1] Epoch  30/50  loss=0.3047  val_f1=0.9299  patience=3/10
+    [JointCBM_g1.0-s1] Epoch  40/50  loss=0.2754  val_f1=0.9298  patience=6/10
+    [JointCBM_g1.0-s1] Early stop at epoch 44 (best epoch 34)
+  JointCBM_g1.0  s1: valF1=0.9300 testF1=0.9325 AUROC=0.817 TPR=0.422 concept=0.954 leak=0.039
+    [JointCBM_g1.0-s2] Epoch   1/50  loss=1.3493  val_f1=0.5702  patience=0/10
+    [JointCBM_g1.0-s2] Epoch  10/50  loss=0.6392  val_f1=0.9195  patience=0/10
+    [JointCBM_g1.0-s2] Epoch  20/50  loss=0.3662  val_f1=0.9299  patience=7/10
+    [JointCBM_g1.0-s2] Epoch  30/50  loss=0.3106  val_f1=0.9300  patience=9/10
+    [JointCBM_g1.0-s2] Early stop at epoch 31 (best epoch 21)
+  JointCBM_g1.0  s2: valF1=0.9300 testF1=0.9325 AUROC=0.873 TPR=0.629 concept=0.911 leak=0.001
+    [JointCBM_g1.0-s3] Epoch   1/50  loss=1.2987  val_f1=0.5420  patience=0/10
+    [JointCBM_g1.0-s3] Epoch  10/50  loss=0.5841  val_f1=0.9285  patience=1/10
+    [JointCBM_g1.0-s3] Epoch  20/50  loss=0.3705  val_f1=0.9300  patience=0/10
+    [JointCBM_g1.0-s3] Epoch  30/50  loss=0.3134  val_f1=0.9300  patience=10/10
+    [JointCBM_g1.0-s3] Early stop at epoch 30 (best epoch 20)
+  JointCBM_g1.0  s3: valF1=0.9300 testF1=0.9327 AUROC=0.800 TPR=0.393 concept=0.881 leak=0.001
+    [JointCBM_g1.0-s4] Epoch   1/50  loss=1.5135  val_f1=0.2972  patience=0/10
+    [JointCBM_g1.0-s4] Epoch  10/50  loss=0.5721  val_f1=0.9291  patience=0/10
+    [JointCBM_g1.0-s4] Epoch  20/50  loss=0.3813  val_f1=0.9292  patience=7/10
+    [JointCBM_g1.0-s4] Early stop at epoch 23 (best epoch 13)
+  JointCBM_g1.0  s4: valF1=0.9292 testF1=0.9321 AUROC=0.770 TPR=0.166 concept=0.866 leak=-0.000
+    [SequentialCBM-s0] Epoch   1/50  loss=0.0827  val_f1=-0.0827  patience=0/10
+    [SequentialCBM-s0] Epoch  10/50  loss=0.0056  val_f1=-0.0056  patience=0/10
+    [SequentialCBM-s0] Epoch  20/50  loss=0.0050  val_f1=-0.0050  patience=0/10
+    [SequentialCBM-s0] Epoch  30/50  loss=0.0048  val_f1=-0.0048  patience=2/10
+    [SequentialCBM-s0] Epoch  40/50  loss=0.0044  val_f1=-0.0044  patience=4/10
+    [SequentialCBM-s0] Epoch  50/50  loss=0.0040  val_f1=-0.0040  patience=0/10
+    [SequentialCBM-s0 stage2] Epoch   1/50  loss=1.2280  val_f1=0.4707  patience=0/10
+    [SequentialCBM-s0 stage2] Epoch  10/50  loss=0.8145  val_f1=0.5523  patience=1/10
+    [SequentialCBM-s0 stage2] Epoch  20/50  loss=0.7355  val_f1=0.5578  patience=3/10
+    [SequentialCBM-s0 stage2] Epoch  30/50  loss=0.7033  val_f1=0.5662  patience=0/10
+    [SequentialCBM-s0 stage2] Epoch  40/50  loss=0.6866  val_f1=0.5663  patience=0/10
+    [SequentialCBM-s0 stage2] Epoch  50/50  loss=0.6771  val_f1=0.5698  patience=0/10
+  SequentialCBM  s0: valF1=0.5698 testF1=0.5711 AUROC=0.739 TPR=0.154 concept=0.999 leak=0.000
+    [SequentialCBM-s1] Epoch   1/50  loss=0.0801  val_f1=-0.0801  patience=0/10
+    [SequentialCBM-s1] Epoch  10/50  loss=0.0055  val_f1=-0.0055  patience=0/10
+    [SequentialCBM-s1] Epoch  20/50  loss=0.0049  val_f1=-0.0049  patience=0/10
+    [SequentialCBM-s1] Epoch  30/50  loss=0.0047  val_f1=-0.0047  patience=0/10
+    [SequentialCBM-s1] Epoch  40/50  loss=0.0058  val_f1=-0.0058  patience=3/10
+    [SequentialCBM-s1] Epoch  50/50  loss=0.0040  val_f1=-0.0040  patience=0/10
+    [SequentialCBM-s1 stage2] Epoch   1/50  loss=1.2709  val_f1=0.4927  patience=0/10
+    [SequentialCBM-s1 stage2] Epoch  10/50  loss=0.8143  val_f1=0.5480  patience=0/10
+    [SequentialCBM-s1 stage2] Epoch  20/50  loss=0.7380  val_f1=0.5535  patience=8/10
+    [SequentialCBM-s1 stage2] Early stop at epoch 22
+  SequentialCBM  s1: valF1=0.5535 testF1=0.5540 AUROC=0.776 TPR=0.195 concept=0.999 leak=0.000
+    [SequentialCBM-s2] Epoch   1/50  loss=0.0815  val_f1=-0.0815  patience=0/10
+    [SequentialCBM-s2] Epoch  10/50  loss=0.0054  val_f1=-0.0054  patience=0/10
+    [SequentialCBM-s2] Epoch  20/50  loss=0.0050  val_f1=-0.0050  patience=0/10
+    [SequentialCBM-s2] Epoch  30/50  loss=0.0049  val_f1=-0.0049  patience=1/10
+    [SequentialCBM-s2] Epoch  40/50  loss=0.0047  val_f1=-0.0047  patience=2/10
+    [SequentialCBM-s2] Epoch  50/50  loss=0.0040  val_f1=-0.0040  patience=0/10
+    [SequentialCBM-s2 stage2] Epoch   1/50  loss=1.3077  val_f1=0.4446  patience=0/10
+    [SequentialCBM-s2 stage2] Epoch  10/50  loss=0.8240  val_f1=0.5478  patience=0/10
+    [SequentialCBM-s2 stage2] Epoch  20/50  loss=0.7416  val_f1=0.5536  patience=6/10
+    [SequentialCBM-s2 stage2] Epoch  30/50  loss=0.7079  val_f1=0.5539  patience=0/10
+    [SequentialCBM-s2 stage2] Epoch  40/50  loss=0.6897  val_f1=0.5696  patience=7/10
+    [SequentialCBM-s2 stage2] Early stop at epoch 43
+  SequentialCBM  s2: valF1=0.5696 testF1=0.5712 AUROC=0.817 TPR=0.215 concept=0.999 leak=0.000
+    [SequentialCBM-s3] Epoch   1/50  loss=0.0810  val_f1=-0.0810  patience=0/10
+    [SequentialCBM-s3] Epoch  10/50  loss=0.0057  val_f1=-0.0057  patience=0/10
+    [SequentialCBM-s3] Epoch  20/50  loss=0.0050  val_f1=-0.0050  patience=0/10
+    [SequentialCBM-s3] Epoch  30/50  loss=0.0047  val_f1=-0.0047  patience=0/10
+    [SequentialCBM-s3] Epoch  40/50  loss=0.0046  val_f1=-0.0046  patience=1/10
+    [SequentialCBM-s3] Epoch  50/50  loss=0.0039  val_f1=-0.0039  patience=1/10
+    [SequentialCBM-s3 stage2] Epoch   1/50  loss=1.2574  val_f1=0.4360  patience=0/10
+    [SequentialCBM-s3 stage2] Epoch  10/50  loss=0.8149  val_f1=0.5487  patience=2/10
+    [SequentialCBM-s3 stage2] Epoch  20/50  loss=0.7314  val_f1=0.5661  patience=0/10
+    [SequentialCBM-s3 stage2] Epoch  30/50  loss=0.7002  val_f1=0.5662  patience=2/10
+    [SequentialCBM-s3 stage2] Epoch  40/50  loss=0.6843  val_f1=0.5698  patience=0/10
+    [SequentialCBM-s3 stage2] Epoch  50/50  loss=0.6754  val_f1=0.5698  patience=5/10
+  SequentialCBM  s3: valF1=0.5699 testF1=0.5713 AUROC=0.682 TPR=0.208 concept=0.999 leak=0.000
+    [SequentialCBM-s4] Epoch   1/50  loss=0.0806  val_f1=-0.0806  patience=0/10
+    [SequentialCBM-s4] Epoch  10/50  loss=0.0056  val_f1=-0.0056  patience=0/10
+    [SequentialCBM-s4] Epoch  20/50  loss=0.0050  val_f1=-0.0050  patience=2/10
+    [SequentialCBM-s4] Epoch  30/50  loss=0.0047  val_f1=-0.0047  patience=0/10
+    [SequentialCBM-s4] Epoch  40/50  loss=0.0044  val_f1=-0.0044  patience=5/10
+    [SequentialCBM-s4] Epoch  50/50  loss=0.0038  val_f1=-0.0038  patience=0/10
+    [SequentialCBM-s4 stage2] Epoch   1/50  loss=1.5229  val_f1=0.1831  patience=0/10
+    [SequentialCBM-s4 stage2] Epoch  10/50  loss=0.8593  val_f1=0.5418  patience=0/10
+    [SequentialCBM-s4 stage2] Epoch  20/50  loss=0.7535  val_f1=0.5583  patience=2/10
+    [SequentialCBM-s4 stage2] Epoch  30/50  loss=0.7125  val_f1=0.5670  patience=3/10
+    [SequentialCBM-s4 stage2] Epoch  40/50  loss=0.6916  val_f1=0.5701  patience=1/10
+    [SequentialCBM-s4 stage2] Epoch  50/50  loss=0.6797  val_f1=0.5702  patience=2/10
+  SequentialCBM  s4: valF1=0.5702 testF1=0.5714 AUROC=0.667 TPR=0.211 concept=0.999 leak=0.000
+    [HybridCBM-s0] Epoch   1/50  loss=0.6688  val_f1=0.5954  patience=0/10
+    [HybridCBM-s0] Epoch  10/50  loss=0.1870  val_f1=0.9299  patience=1/10
+    [HybridCBM-s0] Epoch  20/50  loss=0.2248  val_f1=0.9291  patience=4/10
+    [HybridCBM-s0] Epoch  30/50  loss=0.1838  val_f1=0.9300  patience=8/10
+    [HybridCBM-s0] Early stop at epoch 32 (best epoch 22)
+  HybridCBM      s0: valF1=0.9300 testF1=0.9324 AUROC=0.737 TPR=0.291 concept=0.997 leak=-0.000
+    [HybridCBM-s1] Epoch   1/50  loss=0.6631  val_f1=0.8616  patience=0/10
+    [HybridCBM-s1] Epoch  10/50  loss=0.1888  val_f1=0.9299  patience=1/10
+    [HybridCBM-s1] Epoch  20/50  loss=0.1865  val_f1=0.9295  patience=8/10
+    [HybridCBM-s1] Epoch  30/50  loss=0.1856  val_f1=0.9300  patience=9/10
+    [HybridCBM-s1] Early stop at epoch 31 (best epoch 21)
+  HybridCBM      s1: valF1=0.9300 testF1=0.9326 AUROC=0.720 TPR=0.385 concept=0.997 leak=0.000
+    [HybridCBM-s2] Epoch   1/50  loss=0.6630  val_f1=0.8237  patience=0/10
+    [HybridCBM-s2] Epoch  10/50  loss=0.1902  val_f1=0.9300  patience=0/10
+    [HybridCBM-s2] Epoch  20/50  loss=0.1855  val_f1=0.9299  patience=10/10
+    [HybridCBM-s2] Early stop at epoch 20 (best epoch 10)
+  HybridCBM      s2: valF1=0.9300 testF1=0.9326 AUROC=0.851 TPR=0.350 concept=0.996 leak=-0.000
+    [HybridCBM-s3] Epoch   1/50  loss=0.6599  val_f1=0.8622  patience=0/10
+    [HybridCBM-s3] Epoch  10/50  loss=0.1906  val_f1=0.9300  patience=0/10
+    [HybridCBM-s3] Epoch  20/50  loss=0.1894  val_f1=0.9299  patience=9/10
+    [HybridCBM-s3] Early stop at epoch 21 (best epoch 11)
+  HybridCBM      s3: valF1=0.9300 testF1=0.9325 AUROC=0.686 TPR=0.122 concept=0.995 leak=-0.000
+    [HybridCBM-s4] Epoch   1/50  loss=0.6575  val_f1=0.8618  patience=0/10
+    [HybridCBM-s4] Epoch  10/50  loss=0.2336  val_f1=0.9298  patience=2/10
+    [HybridCBM-s4] Epoch  20/50  loss=0.1856  val_f1=0.9297  patience=8/10
+    [HybridCBM-s4] Early stop at epoch 22 (best epoch 12)
+  HybridCBM      s4: valF1=0.9300 testF1=0.9325 AUROC=0.750 TPR=0.298 concept=0.996 leak=0.000
+[ctuk_r4] wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/cbm/multiseed_ctuk_r4_v2_seeds.json
+[ctuk_r4] cbm COMPLETE

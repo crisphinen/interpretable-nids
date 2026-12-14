@@ -151,12 +151,46 @@ CIC_RULES = [
 ]
 
 
+# ton_iot rule templates (round 2, reviewer-facing gap: NeSy-NIDS on the third corpus).
+# written from documented attack behaviour and known-class training statistics only (no held-out family).
+# feature_indices name columns of data/ton/vocab.json feature_cols; thresholds are in raw Zeek units
+# and are converted to the split's z-scores by rules_for().
+# idx: duration=0, src_bytes=1, dst_bytes=2, src_pkts=4, dst_pkts=6, dns_qtype=9
+TON_RULES = [
+    # scanning: one probe packet, no reply (scanning p90 src_pkts=1, dst_pkts=0)
+    RuleTemplate("scan_single_probe", [4, 6], ['lt', 'lt'], [1.5, 0.5]),
+    # scanning: no payload and near-zero duration
+    RuleTemplate("scan_no_payload", [1, 0], ['lt', 'lt'], [1.0, 0.01]),
+    # ddos: long-lived, low-volume connections (ddos median duration 9.6 s, src_bytes 0)
+    RuleTemplate("ddos_slow_persistent", [0, 1], ['gt', 'lt'], [2.5, 200.0]),
+    # password: short login exchanges with several replies and small requests
+    RuleTemplate("password_short_login", [0, 6, 1], ['lt', 'gt', 'lt'], [0.6, 2.5, 300.0]),
+    # injection: large request and large response (injected queries, dumped pages)
+    RuleTemplate("injection_large_exchange", [2, 1], ['gt', 'gt'], [1000.0, 200.0]),
+    # web or application session: request bytes and a two-way exchange (password, injection)
+    RuleTemplate("request_response", [1, 6], ['gt', 'gt'], [100.0, 1.5]),
+    # normal: dns queries
+    RuleTemplate("normal_dns_query", [9], ['gt'], [0.5]),
+    # normal: no originator packets (Zeek OTH and partial records)
+    RuleTemplate("normal_no_orig_pkts", [4], ['lt'], [0.5]),
+]
+
+
 # one differentiable logical rule.
 # score in (0, 1) - how well the sample matches the rule's conditions.
 # CTU_RULES feature_indices refer to positions in the submitted 37-feature list
 # (config.ALL_FEATURES). For another CTU feature list, remap each index by feature name.
 def rules_for(dataset: str) -> List[RuleTemplate]:
-    from dsets import is_ctu, nesy_feature_cols
+    from dsets import is_ctu, is_ton, nesy_feature_cols, load_vocab
+    if is_ton(dataset):
+        v = load_vocab(dataset)
+        zi = {c: j for j, c in enumerate(v["numeric_zscored"])}
+        cols = v["feature_cols"]
+        def z(i, t):
+            j = zi[cols[i]]
+            return (t - v["scaler_mean"][j]) / v["scaler_scale"][j]
+        return [replace(t, init_thresholds=[z(i, th) for i, th in zip(t.feature_indices, t.init_thresholds)])
+                for t in TON_RULES]
     if not is_ctu(dataset):
         return CIC_RULES
     from config import ALL_FEATURES

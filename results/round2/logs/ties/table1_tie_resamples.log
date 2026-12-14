@@ -1,0 +1,1325 @@
+[ctuk_r1] MLPBaseline    s0: TPR paper 0.5175 (stored 0.5175) tie-aware 0.5175; realised FPR 0.0459; distinct known scores 4937
+[ctuk_r1] MLPBaseline    s1: TPR paper 0.5170 (stored 0.5170) tie-aware 0.5170; realised FPR 0.0453; distinct known scores 4948
+[ctuk_r1] MLPBaseline    s2: TPR paper 0.5197 (stored 0.5197) tie-aware 0.5197; realised FPR 0.0461; distinct known scores 4945
+[ctuk_r1] MLPBaseline    s3: TPR paper 0.5174 (stored 0.5174) tie-aware 0.5174; realised FPR 0.0475; distinct known scores 4949
+[ctuk_r1] MLPBaseline    s4: TPR paper 0.5149 (stored 0.5149) tie-aware 0.5149; realised FPR 0.0500; distinct known scores 4938
+[ctuk_r1] JointCBM_g0    s0: TPR paper 0.2234 (stored 0.2234) tie-aware 0.2234; realised FPR 0.0500; distinct known scores 4737
+[ctuk_r1] JointCBM_g0    s1: TPR paper 0.2431 (stored 0.2431) tie-aware 0.2432; realised FPR 0.0500; distinct known scores 4913
+[ctuk_r1] JointCBM_g0    s2: TPR paper 0.4053 (stored 0.4053) tie-aware 0.4053; realised FPR 0.0447; distinct known scores 4907
+[ctuk_r1] JointCBM_g0    s3: TPR paper 0.2061 (stored 0.2061) tie-aware 0.2061; realised FPR 0.0500; distinct known scores 4910
+[ctuk_r1] JointCBM_g0    s4: TPR paper 0.1979 (stored 0.1979) tie-aware 0.1979; realised FPR 0.0500; distinct known scores 4850
+[ctuk_r1] JointCBM_g0.1  s0: TPR paper 0.2465 (stored 0.2465) tie-aware 0.2465; realised FPR 0.0500; distinct known scores 4897
+[ctuk_r1] JointCBM_g0.1  s1: TPR paper 0.2383 (stored 0.2383) tie-aware 0.2383; realised FPR 0.0500; distinct known scores 4919
+[ctuk_r1] JointCBM_g0.1  s2: TPR paper 0.4029 (stored 0.4029) tie-aware 0.4029; realised FPR 0.0423; distinct known scores 4890
+[ctuk_r1] JointCBM_g0.1  s3: TPR paper 0.1883 (stored 0.1883) tie-aware 0.1883; realised FPR 0.0500; distinct known scores 4918
+[ctuk_r1] JointCBM_g0.1  s4: TPR paper 0.4292 (stored 0.4292) tie-aware 0.4292; realised FPR 0.0388; distinct known scores 4806
+[ctuk_r1] JointCBM_g0.5  s0: TPR paper 0.2056 (stored 0.2056) tie-aware 0.2056; realised FPR 0.0500; distinct known scores 4916
+[ctuk_r1] JointCBM_g0.5  s1: TPR paper 0.4964 (stored 0.4964) tie-aware 0.4964; realised FPR 0.0500; distinct known scores 4824
+[ctuk_r1] JointCBM_g0.5  s2: TPR paper 0.6582 (stored 0.6582) tie-aware 0.6582; realised FPR 0.0500; distinct known scores 4907
+[ctuk_r1] JointCBM_g0.5  s3: TPR paper 0.2501 (stored 0.2501) tie-aware 0.2501; realised FPR 0.0500; distinct known scores 4869
+[ctuk_r1] JointCBM_g0.5  s4: TPR paper 0.2372 (stored 0.2372) tie-aware 0.2372; realised FPR 0.0500; distinct known scores 4918
+[ctuk_r1] JointCBM_g1.0  s0: TPR paper 0.5075 (stored 0.5075) tie-aware 0.5074; realised FPR 0.0500; distinct known scores 4894
+[ctuk_r1] JointCBM_g1.0  s1: TPR paper 0.4626 (stored 0.4626) tie-aware 0.4626; realised FPR 0.0500; distinct known scores 4906
+[ctuk_r1] JointCBM_g1.0  s2: TPR paper 0.5430 (stored 0.5430) tie-aware 0.5430; realised FPR 0.0500; distinct known scores 4899
+[ctuk_r1] JointCBM_g1.0  s3: TPR paper 0.2356 (stored 0.2356) tie-aware 0.2356; realised FPR 0.0500; distinct known scores 4894
+[ctuk_r1] JointCBM_g1.0  s4: TPR paper 0.4295 (stored 0.4295) tie-aware 0.4295; realised FPR 0.0500; distinct known scores 4062
+[ctuk_r1] SequentialCBM  s0: TPR paper 0.5729 (stored 0.5729) tie-aware 0.5747; realised FPR 0.0500; distinct known scores 1935
+[ctuk_r1] SequentialCBM  s1: TPR paper 0.6339 (stored 0.6339) tie-aware 0.6339; realised FPR 0.0500; distinct known scores 2338
+[ctuk_r1] SequentialCBM  s2: TPR paper 0.5946 (stored 0.5946) tie-aware 0.5910; realised FPR 0.0500; distinct known scores 1801
+[ctuk_r1] SequentialCBM  s3: TPR paper 0.6344 (stored 0.6344) tie-aware 0.6298; realised FPR 0.0500; distinct known scores 2715
+[ctuk_r1] SequentialCBM  s4: TPR paper 0.6434 (stored 0.6434) tie-aware 0.6434; realised FPR 0.0500; distinct known scores 2777
+[ctuk_r1] HybridCBM      s0: TPR paper 0.5080 (stored 0.5080) tie-aware 0.5080; realised FPR 0.0500; distinct known scores 3574
+[ctuk_r1] HybridCBM      s1: TPR paper 0.4987 (stored 0.4987) tie-aware 0.4987; realised FPR 0.0500; distinct known scores 2691
+[ctuk_r1] HybridCBM      s2: TPR paper 0.3744 (stored 0.3744) tie-aware 0.3744; realised FPR 0.0500; distinct known scores 3752
+[ctuk_r1] HybridCBM      s3: TPR paper 0.5010 (stored 0.5010) tie-aware 0.5010; realised FPR 0.0500; distinct known scores 3044
+[ctuk_r1] HybridCBM      s4: TPR paper 0.3818 (stored 0.3818) tie-aware 0.3818; realised FPR 0.0500; distinct known scores 3676
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r1] PostHocCBM     s0: TPR paper 0.4243 (stored 0.4243) tie-aware 0.4243; realised FPR 0.0500; distinct known scores 3569
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r1] PostHocCBM     s1: TPR paper 0.5505 (stored 0.5505) tie-aware 0.5505; realised FPR 0.0382; distinct known scores 3595
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r1] PostHocCBM     s2: TPR paper 0.5517 (stored 0.5517) tie-aware 0.5517; realised FPR 0.0500; distinct known scores 3675
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r1] PostHocCBM     s3: TPR paper 0.5045 (stored 0.5045) tie-aware 0.5045; realised FPR 0.0500; distinct known scores 3839
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r1] PostHocCBM     s4: TPR paper 0.2432 (stored 0.2432) tie-aware 0.2432; realised FPR 0.0432; distinct known scores 4143
+[ctuk_r1] NeSy           s0: TPR paper 0.4882 (stored 0.4882) tie-aware 0.6357; realised FPR 0.0424; distinct known scores 25
+[ctuk_r1] NeSy           s1: TPR paper 0.4541 (stored 0.4541) tie-aware 0.4569; realised FPR 0.0391; distinct known scores 21
+[ctuk_r1] NeSy           s2: TPR paper 0.4253 (stored 0.4253) tie-aware 0.4880; realised FPR 0.0425; distinct known scores 24
+[ctuk_r1] NeSy           s3: TPR paper 0.4519 (stored 0.4519) tie-aware 0.4549; realised FPR 0.0383; distinct known scores 27
+[ctuk_r1] NeSy           s4: TPR paper 0.5151 (stored 0.5151) tie-aware 0.6300; realised FPR 0.0436; distinct known scores 21
+[ctuk_r1] NeSy_a0.1      s0: TPR paper 0.5155 (stored 0.5155) tie-aware 0.5155; realised FPR 0.0428; distinct known scores 20
+[ctuk_r1] NeSy_a0.1      s1: TPR paper 0.4540 (stored 0.4540) tie-aware 0.4568; realised FPR 0.0391; distinct known scores 23
+[ctuk_r1] NeSy_a0.1      s2: TPR paper 0.5083 (stored 0.5083) tie-aware 0.5506; realised FPR 0.0477; distinct known scores 24
+[ctuk_r1] NeSy_a0.1      s3: TPR paper 0.4519 (stored 0.4519) tie-aware 0.4543; realised FPR 0.0404; distinct known scores 26
+[ctuk_r1] NeSy_a0.1      s4: TPR paper 0.4525 (stored 0.4525) tie-aware 0.4536; realised FPR 0.0393; distinct known scores 22
+[ctuk_r1] RuleOnly       s0: TPR paper 0.4469 (stored 0.4469) tie-aware 0.4479; realised FPR 0.0366; distinct known scores 22
+[ctuk_r1] RuleOnly       s1: TPR paper 0.3867 (stored 0.3867) tie-aware 0.3878; realised FPR 0.0351; distinct known scores 20
+[ctuk_r1] RuleOnly       s2: TPR paper 0.4557 (stored 0.4557) tie-aware 0.4557; realised FPR 0.0432; distinct known scores 25
+[ctuk_r1] RuleOnly       s3: TPR paper 0.4468 (stored 0.4468) tie-aware 0.4478; realised FPR 0.0366; distinct known scores 22
+[ctuk_r1] RuleOnly       s4: TPR paper 0.4466 (stored 0.4466) tie-aware 0.4500; realised FPR 0.0365; distinct known scores 22
+[ctuk_r1] DT             s0: TPR paper 0.2921 (stored 0.2921) tie-aware 0.2921; realised FPR 0.0263; distinct known scores 4746
+[ctuk_r1] RF             s0: TPR paper 0.4342 (stored 0.4342) tie-aware 0.4342; realised FPR 0.0275; distinct known scores 342
+[ctuk_r1] RF             s1: TPR paper 0.4435 (stored 0.4435) tie-aware 0.4435; realised FPR 0.0186; distinct known scores 389
+[ctuk_r1] RF             s2: TPR paper 0.4335 (stored 0.4335) tie-aware 0.4335; realised FPR 0.0107; distinct known scores 338
+[ctuk_r1] RF             s3: TPR paper 0.4539 (stored 0.4539) tie-aware 0.4539; realised FPR 0.0260; distinct known scores 356
+[ctuk_r1] RF             s4: TPR paper 0.4304 (stored 0.4304) tie-aware 0.4304; realised FPR 0.0499; distinct known scores 390
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[ctuk_r2] MLPBaseline    s0: TPR paper 0.4440 (stored 0.4440) tie-aware 0.4440; realised FPR 0.0500; distinct known scores 4974
+[ctuk_r2] MLPBaseline    s1: TPR paper 0.5078 (stored 0.5078) tie-aware 0.5078; realised FPR 0.0472; distinct known scores 4983
+[ctuk_r2] MLPBaseline    s2: TPR paper 0.5122 (stored 0.5122) tie-aware 0.5122; realised FPR 0.0438; distinct known scores 4977
+[ctuk_r2] MLPBaseline    s3: TPR paper 0.5110 (stored 0.5110) tie-aware 0.5110; realised FPR 0.0487; distinct known scores 4978
+[ctuk_r2] MLPBaseline    s4: TPR paper 0.5113 (stored 0.5113) tie-aware 0.5113; realised FPR 0.0484; distinct known scores 4971
+[ctuk_r2] JointCBM_g0    s0: TPR paper 0.4691 (stored 0.4691) tie-aware 0.4691; realised FPR 0.0500; distinct known scores 4859
+[ctuk_r2] JointCBM_g0    s1: TPR paper 0.3513 (stored 0.3513) tie-aware 0.3513; realised FPR 0.0500; distinct known scores 4938
+[ctuk_r2] JointCBM_g0    s2: TPR paper 0.4900 (stored 0.4900) tie-aware 0.4900; realised FPR 0.0495; distinct known scores 4933
+[ctuk_r2] JointCBM_g0    s3: TPR paper 0.2373 (stored 0.2373) tie-aware 0.2373; realised FPR 0.0500; distinct known scores 4953
+[ctuk_r2] JointCBM_g0    s4: TPR paper 0.1525 (stored 0.1525) tie-aware 0.1525; realised FPR 0.0500; distinct known scores 4950
+[ctuk_r2] JointCBM_g0.1  s0: TPR paper 0.4157 (stored 0.4157) tie-aware 0.4157; realised FPR 0.0500; distinct known scores 4916
+[ctuk_r2] JointCBM_g0.1  s1: TPR paper 0.3016 (stored 0.3016) tie-aware 0.3016; realised FPR 0.0500; distinct known scores 4904
+[ctuk_r2] JointCBM_g0.1  s2: TPR paper 0.6279 (stored 0.6279) tie-aware 0.6279; realised FPR 0.0493; distinct known scores 4946
+[ctuk_r2] JointCBM_g0.1  s3: TPR paper 0.3967 (stored 0.3967) tie-aware 0.3967; realised FPR 0.0500; distinct known scores 4922
+[ctuk_r2] JointCBM_g0.1  s4: TPR paper 0.1822 (stored 0.1822) tie-aware 0.1822; realised FPR 0.0500; distinct known scores 4971
+[ctuk_r2] JointCBM_g0.5  s0: TPR paper 0.5045 (stored 0.5045) tie-aware 0.5045; realised FPR 0.0500; distinct known scores 4915
+[ctuk_r2] JointCBM_g0.5  s1: TPR paper 0.6413 (stored 0.6413) tie-aware 0.6413; realised FPR 0.0500; distinct known scores 4957
+[ctuk_r2] JointCBM_g0.5  s2: TPR paper 0.6633 (stored 0.6633) tie-aware 0.6633; realised FPR 0.0500; distinct known scores 4935
+[ctuk_r2] JointCBM_g0.5  s3: TPR paper 0.4484 (stored 0.4484) tie-aware 0.4484; realised FPR 0.0500; distinct known scores 4948
+[ctuk_r2] JointCBM_g0.5  s4: TPR paper 0.1616 (stored 0.1616) tie-aware 0.1616; realised FPR 0.0500; distinct known scores 4962
+[ctuk_r2] JointCBM_g1.0  s0: TPR paper 0.4905 (stored 0.4905) tie-aware 0.4905; realised FPR 0.0500; distinct known scores 4920
+[ctuk_r2] JointCBM_g1.0  s1: TPR paper 0.4917 (stored 0.4917) tie-aware 0.4917; realised FPR 0.0500; distinct known scores 4900
+[ctuk_r2] JointCBM_g1.0  s2: TPR paper 0.6847 (stored 0.6847) tie-aware 0.6847; realised FPR 0.0500; distinct known scores 4930
+[ctuk_r2] JointCBM_g1.0  s3: TPR paper 0.4296 (stored 0.4296) tie-aware 0.4296; realised FPR 0.0500; distinct known scores 4883
+[ctuk_r2] JointCBM_g1.0  s4: TPR paper 0.4930 (stored 0.4930) tie-aware 0.4930; realised FPR 0.0500; distinct known scores 4649
+[ctuk_r2] SequentialCBM  s0: TPR paper 0.6323 (stored 0.6323) tie-aware 0.6388; realised FPR 0.0498; distinct known scores 2034
+[ctuk_r2] SequentialCBM  s1: TPR paper 0.6268 (stored 0.6268) tie-aware 0.6268; realised FPR 0.0500; distinct known scores 1998
+[ctuk_r2] SequentialCBM  s2: TPR paper 0.6510 (stored 0.6510) tie-aware 0.6510; realised FPR 0.0500; distinct known scores 1950
+[ctuk_r2] SequentialCBM  s3: TPR paper 0.5598 (stored 0.5598) tie-aware 0.5590; realised FPR 0.0500; distinct known scores 2514
+[ctuk_r2] SequentialCBM  s4: TPR paper 0.5509 (stored 0.5509) tie-aware 0.5481; realised FPR 0.0500; distinct known scores 2175
+[ctuk_r2] HybridCBM      s0: TPR paper 0.4888 (stored 0.4888) tie-aware 0.4888; realised FPR 0.0500; distinct known scores 3485
+[ctuk_r2] HybridCBM      s1: TPR paper 0.5015 (stored 0.5015) tie-aware 0.5015; realised FPR 0.0500; distinct known scores 3292
+[ctuk_r2] HybridCBM      s2: TPR paper 0.3644 (stored 0.3644) tie-aware 0.3644; realised FPR 0.0500; distinct known scores 3514
+[ctuk_r2] HybridCBM      s3: TPR paper 0.3653 (stored 0.3653) tie-aware 0.3653; realised FPR 0.0464; distinct known scores 3662
+[ctuk_r2] HybridCBM      s4: TPR paper 0.4109 (stored 0.4109) tie-aware 0.4109; realised FPR 0.0500; distinct known scores 3037
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r2] PostHocCBM     s0: TPR paper 0.3609 (stored 0.3609) tie-aware 0.3609; realised FPR 0.0375; distinct known scores 4811
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r2] PostHocCBM     s1: TPR paper 0.4183 (stored 0.4183) tie-aware 0.4183; realised FPR 0.0477; distinct known scores 3961
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r2] PostHocCBM     s2: TPR paper 0.4419 (stored 0.4419) tie-aware 0.4419; realised FPR 0.0482; distinct known scores 4283
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r2] PostHocCBM     s3: TPR paper 0.5094 (stored 0.5094) tie-aware 0.5094; realised FPR 0.0500; distinct known scores 3814
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r2] PostHocCBM     s4: TPR paper 0.6739 (stored 0.6739) tie-aware 0.6739; realised FPR 0.0500; distinct known scores 3705
+[ctuk_r2] NeSy           s0: TPR paper 0.4815 (stored 0.4815) tie-aware 0.6711; realised FPR 0.0418; distinct known scores 26
+[ctuk_r2] NeSy           s1: TPR paper 0.4509 (stored 0.4509) tie-aware 0.4532; realised FPR 0.0399; distinct known scores 21
+[ctuk_r2] NeSy           s2: TPR paper 0.4205 (stored 0.4205) tie-aware 0.4653; realised FPR 0.0443; distinct known scores 24
+[ctuk_r2] NeSy           s3: TPR paper 0.4528 (stored 0.4528) tie-aware 0.4554; realised FPR 0.0393; distinct known scores 20
+[ctuk_r2] NeSy           s4: TPR paper 0.4487 (stored 0.4487) tie-aware 0.4504; realised FPR 0.0427; distinct known scores 22
+[ctuk_r2] NeSy_a0.1      s0: TPR paper 0.5077 (stored 0.5077) tie-aware 0.5078; realised FPR 0.0435; distinct known scores 21
+[ctuk_r2] NeSy_a0.1      s1: TPR paper 0.4486 (stored 0.4486) tie-aware 0.4505; realised FPR 0.0416; distinct known scores 22
+[ctuk_r2] NeSy_a0.1      s2: TPR paper 0.4377 (stored 0.4377) tie-aware 0.5035; realised FPR 0.0399; distinct known scores 22
+[ctuk_r2] NeSy_a0.1      s3: TPR paper 0.5133 (stored 0.5133) tie-aware 0.6573; realised FPR 0.0432; distinct known scores 20
+[ctuk_r2] NeSy_a0.1      s4: TPR paper 0.4489 (stored 0.4489) tie-aware 0.4507; realised FPR 0.0420; distinct known scores 23
+[ctuk_r2] RuleOnly       s0: TPR paper 0.4436 (stored 0.4436) tie-aware 0.4443; realised FPR 0.0375; distinct known scores 18
+[ctuk_r2] RuleOnly       s1: TPR paper 0.3860 (stored 0.3860) tie-aware 0.3868; realised FPR 0.0363; distinct known scores 15
+[ctuk_r2] RuleOnly       s2: TPR paper 0.4203 (stored 0.4203) tie-aware 0.4203; realised FPR 0.0435; distinct known scores 23
+[ctuk_r2] RuleOnly       s3: TPR paper 0.4419 (stored 0.4419) tie-aware 0.4426; realised FPR 0.0375; distinct known scores 18
+[ctuk_r2] RuleOnly       s4: TPR paper 0.4424 (stored 0.4424) tie-aware 0.4431; realised FPR 0.0375; distinct known scores 18
+[ctuk_r2] DT             s0: TPR paper 0.2969 (stored 0.2969) tie-aware 0.2969; realised FPR 0.0252; distinct known scores 2072
+[ctuk_r2] RF             s0: TPR paper 0.4514 (stored 0.4514) tie-aware 0.4514; realised FPR 0.0455; distinct known scores 411
+[ctuk_r2] RF             s1: TPR paper 0.4466 (stored 0.4466) tie-aware 0.4466; realised FPR 0.0419; distinct known scores 403
+[ctuk_r2] RF             s2: TPR paper 0.4483 (stored 0.4483) tie-aware 0.4483; realised FPR 0.0420; distinct known scores 447
+[ctuk_r2] RF             s3: TPR paper 0.4477 (stored 0.4477) tie-aware 0.4477; realised FPR 0.0454; distinct known scores 370
+[ctuk_r2] RF             s4: TPR paper 0.4262 (stored 0.4262) tie-aware 0.4262; realised FPR 0.0459; distinct known scores 365
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[ctuk_r3] MLPBaseline    s0: TPR paper 0.5130 (stored 0.5130) tie-aware 0.5131; realised FPR 0.0455; distinct known scores 5027
+[ctuk_r3] MLPBaseline    s1: TPR paper 0.5118 (stored 0.5118) tie-aware 0.5120; realised FPR 0.0428; distinct known scores 5019
+[ctuk_r3] MLPBaseline    s2: TPR paper 0.5089 (stored 0.5089) tie-aware 0.5090; realised FPR 0.0447; distinct known scores 5024
+[ctuk_r3] MLPBaseline    s3: TPR paper 0.5123 (stored 0.5123) tie-aware 0.5124; realised FPR 0.0453; distinct known scores 5017
+[ctuk_r3] MLPBaseline    s4: TPR paper 0.5144 (stored 0.5144) tie-aware 0.5145; realised FPR 0.0458; distinct known scores 5021
+[ctuk_r3] JointCBM_g0    s0: TPR paper 0.2679 (stored 0.2679) tie-aware 0.2679; realised FPR 0.0500; distinct known scores 4742
+[ctuk_r3] JointCBM_g0    s1: TPR paper 0.3724 (stored 0.3724) tie-aware 0.3724; realised FPR 0.0500; distinct known scores 4998
+[ctuk_r3] JointCBM_g0    s2: TPR paper 0.4048 (stored 0.4048) tie-aware 0.4048; realised FPR 0.0500; distinct known scores 4986
+[ctuk_r3] JointCBM_g0    s3: TPR paper 0.2515 (stored 0.2515) tie-aware 0.2515; realised FPR 0.0500; distinct known scores 4984
+[ctuk_r3] JointCBM_g0    s4: TPR paper 0.1459 (stored 0.1459) tie-aware 0.1459; realised FPR 0.0500; distinct known scores 5008
+[ctuk_r3] JointCBM_g0.1  s0: TPR paper 0.2726 (stored 0.2726) tie-aware 0.2726; realised FPR 0.0500; distinct known scores 4951
+[ctuk_r3] JointCBM_g0.1  s1: TPR paper 0.4613 (stored 0.4613) tie-aware 0.4613; realised FPR 0.0500; distinct known scores 4909
+[ctuk_r3] JointCBM_g0.1  s2: TPR paper 0.5991 (stored 0.5991) tie-aware 0.5991; realised FPR 0.0394; distinct known scores 5002
+[ctuk_r3] JointCBM_g0.1  s3: TPR paper 0.4524 (stored 0.4524) tie-aware 0.4524; realised FPR 0.0500; distinct known scores 4942
+[ctuk_r3] JointCBM_g0.1  s4: TPR paper 0.2104 (stored 0.2104) tie-aware 0.2104; realised FPR 0.0500; distinct known scores 4983
+[ctuk_r3] JointCBM_g0.5  s0: TPR paper 0.5049 (stored 0.5049) tie-aware 0.5049; realised FPR 0.0500; distinct known scores 4921
+[ctuk_r3] JointCBM_g0.5  s1: TPR paper 0.4383 (stored 0.4383) tie-aware 0.4383; realised FPR 0.0500; distinct known scores 4960
+[ctuk_r3] JointCBM_g0.5  s2: TPR paper 0.6756 (stored 0.6756) tie-aware 0.6756; realised FPR 0.0500; distinct known scores 4970
+[ctuk_r3] JointCBM_g0.5  s3: TPR paper 0.4122 (stored 0.4122) tie-aware 0.4121; realised FPR 0.0499; distinct known scores 4953
+[ctuk_r3] JointCBM_g0.5  s4: TPR paper 0.4360 (stored 0.4360) tie-aware 0.4361; realised FPR 0.0500; distinct known scores 4957
+[ctuk_r3] JointCBM_g1.0  s0: TPR paper 0.6830 (stored 0.6830) tie-aware 0.6830; realised FPR 0.0500; distinct known scores 4948
+[ctuk_r3] JointCBM_g1.0  s1: TPR paper 0.6414 (stored 0.6414) tie-aware 0.6414; realised FPR 0.0500; distinct known scores 4958
+[ctuk_r3] JointCBM_g1.0  s2: TPR paper 0.5998 (stored 0.5998) tie-aware 0.5998; realised FPR 0.0500; distinct known scores 4987
+[ctuk_r3] JointCBM_g1.0  s3: TPR paper 0.4742 (stored 0.4742) tie-aware 0.4742; realised FPR 0.0500; distinct known scores 4948
+[ctuk_r3] JointCBM_g1.0  s4: TPR paper 0.4371 (stored 0.4371) tie-aware 0.4371; realised FPR 0.0500; distinct known scores 4717
+[ctuk_r3] SequentialCBM  s0: TPR paper 0.6085 (stored 0.6085) tie-aware 0.6138; realised FPR 0.0497; distinct known scores 1634
+[ctuk_r3] SequentialCBM  s1: TPR paper 0.6066 (stored 0.6066) tie-aware 0.6066; realised FPR 0.0500; distinct known scores 1710
+[ctuk_r3] SequentialCBM  s2: TPR paper 0.6406 (stored 0.6406) tie-aware 0.6406; realised FPR 0.0500; distinct known scores 1861
+[ctuk_r3] SequentialCBM  s3: TPR paper 0.6453 (stored 0.6453) tie-aware 0.6453; realised FPR 0.0500; distinct known scores 2513
+[ctuk_r3] SequentialCBM  s4: TPR paper 0.5828 (stored 0.5828) tie-aware 0.5817; realised FPR 0.0500; distinct known scores 1728
+[ctuk_r3] HybridCBM      s0: TPR paper 0.5542 (stored 0.5542) tie-aware 0.5542; realised FPR 0.0500; distinct known scores 3210
+[ctuk_r3] HybridCBM      s1: TPR paper 0.5556 (stored 0.5556) tie-aware 0.5556; realised FPR 0.0500; distinct known scores 3069
+[ctuk_r3] HybridCBM      s2: TPR paper 0.2957 (stored 0.2957) tie-aware 0.2957; realised FPR 0.0500; distinct known scores 3850
+[ctuk_r3] HybridCBM      s3: TPR paper 0.4384 (stored 0.4384) tie-aware 0.4384; realised FPR 0.0500; distinct known scores 3180
+[ctuk_r3] HybridCBM      s4: TPR paper 0.6126 (stored 0.6126) tie-aware 0.6126; realised FPR 0.0500; distinct known scores 2884
+[ctuk_r3] PostHocCBM     s0: TPR paper 0.4283 (stored 0.4283) tie-aware 0.4283; realised FPR 0.0472; distinct known scores 4402
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r3] PostHocCBM     s1: TPR paper 0.3111 (stored 0.3111) tie-aware 0.3111; realised FPR 0.0499; distinct known scores 3844
+[ctuk_r3] PostHocCBM     s2: TPR paper 0.5770 (stored 0.5770) tie-aware 0.5770; realised FPR 0.0500; distinct known scores 3465
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r3] PostHocCBM     s3: TPR paper 0.5029 (stored 0.5029) tie-aware 0.5029; realised FPR 0.0483; distinct known scores 3940
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r3] PostHocCBM     s4: TPR paper 0.4166 (stored 0.4166) tie-aware 0.4166; realised FPR 0.0500; distinct known scores 3603
+[ctuk_r3] NeSy           s0: TPR paper 0.4838 (stored 0.4838) tie-aware 0.6453; realised FPR 0.0420; distinct known scores 26
+[ctuk_r3] NeSy           s1: TPR paper 0.5094 (stored 0.5094) tie-aware 0.6663; realised FPR 0.0410; distinct known scores 20
+[ctuk_r3] NeSy           s2: TPR paper 0.5066 (stored 0.5066) tie-aware 0.5174; realised FPR 0.0493; distinct known scores 26
+[ctuk_r3] NeSy           s3: TPR paper 0.4590 (stored 0.4590) tie-aware 0.4624; realised FPR 0.0383; distinct known scores 19
+[ctuk_r3] NeSy           s4: TPR paper 0.5081 (stored 0.5081) tie-aware 0.5958; realised FPR 0.0449; distinct known scores 20
+[ctuk_r3] NeSy_a0.1      s0: TPR paper 0.4837 (stored 0.4837) tie-aware 0.6496; realised FPR 0.0418; distinct known scores 26
+[ctuk_r3] NeSy_a0.1      s1: TPR paper 0.4521 (stored 0.4521) tie-aware 0.4533; realised FPR 0.0381; distinct known scores 20
+[ctuk_r3] NeSy_a0.1      s2: TPR paper 0.4230 (stored 0.4230) tie-aware 0.4876; realised FPR 0.0398; distinct known scores 24
+[ctuk_r3] NeSy_a0.1      s3: TPR paper 0.4590 (stored 0.4590) tie-aware 0.4623; realised FPR 0.0383; distinct known scores 19
+[ctuk_r3] NeSy_a0.1      s4: TPR paper 0.4521 (stored 0.4521) tie-aware 0.4543; realised FPR 0.0404; distinct known scores 19
+[ctuk_r3] RuleOnly       s0: TPR paper 0.4445 (stored 0.4445) tie-aware 0.4456; realised FPR 0.0346; distinct known scores 19
+[ctuk_r3] RuleOnly       s1: TPR paper 0.3888 (stored 0.3888) tie-aware 0.3900; realised FPR 0.0330; distinct known scores 17
+[ctuk_r3] RuleOnly       s2: TPR paper 0.4485 (stored 0.4485) tie-aware 0.4485; realised FPR 0.0402; distinct known scores 24
+[ctuk_r3] RuleOnly       s3: TPR paper 0.4463 (stored 0.4463) tie-aware 0.4473; realised FPR 0.0363; distinct known scores 21
+[ctuk_r3] RuleOnly       s4: TPR paper 0.4458 (stored 0.4458) tie-aware 0.4491; realised FPR 0.0346; distinct known scores 19
+[ctuk_r3] DT             s0: TPR paper 0.2077 (stored 0.2077) tie-aware 0.2077; realised FPR 0.0500; distinct known scores 4886
+[ctuk_r3] RF             s0: TPR paper 0.3927 (stored 0.3927) tie-aware 0.3927; realised FPR 0.0472; distinct known scores 274
+[ctuk_r3] RF             s1: TPR paper 0.4319 (stored 0.4319) tie-aware 0.4319; realised FPR 0.0458; distinct known scores 345
+[ctuk_r3] RF             s2: TPR paper 0.4359 (stored 0.4359) tie-aware 0.4359; realised FPR 0.0454; distinct known scores 397
+[ctuk_r3] RF             s3: TPR paper 0.4466 (stored 0.4466) tie-aware 0.4466; realised FPR 0.0457; distinct known scores 313
+[ctuk_r3] RF             s4: TPR paper 0.4251 (stored 0.4251) tie-aware 0.4251; realised FPR 0.0460; distinct known scores 398
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[ctuk_r4] MLPBaseline    s0: TPR paper 0.5136 (stored 0.5136) tie-aware 0.5136; realised FPR 0.0433; distinct known scores 5003
+[ctuk_r4] MLPBaseline    s1: TPR paper 0.5136 (stored 0.5136) tie-aware 0.5136; realised FPR 0.0446; distinct known scores 5012
+[ctuk_r4] MLPBaseline    s2: TPR paper 0.5130 (stored 0.5130) tie-aware 0.5130; realised FPR 0.0499; distinct known scores 5005
+[ctuk_r4] MLPBaseline    s3: TPR paper 0.5107 (stored 0.5107) tie-aware 0.5107; realised FPR 0.0457; distinct known scores 5003
+[ctuk_r4] MLPBaseline    s4: TPR paper 0.5130 (stored 0.5130) tie-aware 0.5130; realised FPR 0.0500; distinct known scores 5004
+[ctuk_r4] JointCBM_g0    s0: TPR paper 0.2349 (stored 0.2349) tie-aware 0.2349; realised FPR 0.0500; distinct known scores 4723
+[ctuk_r4] JointCBM_g0    s1: TPR paper 0.4292 (stored 0.4292) tie-aware 0.4293; realised FPR 0.0500; distinct known scores 4889
+[ctuk_r4] JointCBM_g0    s2: TPR paper 0.4035 (stored 0.4035) tie-aware 0.4035; realised FPR 0.0309; distinct known scores 4969
+[ctuk_r4] JointCBM_g0    s3: TPR paper 0.1433 (stored 0.1433) tie-aware 0.1433; realised FPR 0.0500; distinct known scores 4998
+[ctuk_r4] JointCBM_g0    s4: TPR paper 0.1557 (stored 0.1557) tie-aware 0.1557; realised FPR 0.0500; distinct known scores 4982
+[ctuk_r4] JointCBM_g0.1  s0: TPR paper 0.4148 (stored 0.4148) tie-aware 0.4148; realised FPR 0.0421; distinct known scores 4918
+[ctuk_r4] JointCBM_g0.1  s1: TPR paper 0.1498 (stored 0.1498) tie-aware 0.1497; realised FPR 0.0500; distinct known scores 4975
+[ctuk_r4] JointCBM_g0.1  s2: TPR paper 0.5424 (stored 0.5424) tie-aware 0.5424; realised FPR 0.0423; distinct known scores 4930
+[ctuk_r4] JointCBM_g0.1  s3: TPR paper 0.1481 (stored 0.1481) tie-aware 0.1481; realised FPR 0.0500; distinct known scores 4972
+[ctuk_r4] JointCBM_g0.1  s4: TPR paper 0.1617 (stored 0.1617) tie-aware 0.1617; realised FPR 0.0500; distinct known scores 4964
+[ctuk_r4] JointCBM_g0.5  s0: TPR paper 0.4187 (stored 0.4187) tie-aware 0.4187; realised FPR 0.0500; distinct known scores 4947
+[ctuk_r4] JointCBM_g0.5  s1: TPR paper 0.4140 (stored 0.4140) tie-aware 0.4140; realised FPR 0.0500; distinct known scores 4905
+[ctuk_r4] JointCBM_g0.5  s2: TPR paper 0.5612 (stored 0.5612) tie-aware 0.5612; realised FPR 0.0500; distinct known scores 4903
+[ctuk_r4] JointCBM_g0.5  s3: TPR paper 0.1797 (stored 0.1797) tie-aware 0.1797; realised FPR 0.0500; distinct known scores 4922
+[ctuk_r4] JointCBM_g0.5  s4: TPR paper 0.2961 (stored 0.2961) tie-aware 0.2961; realised FPR 0.0500; distinct known scores 4983
+[ctuk_r4] JointCBM_g1.0  s0: TPR paper 0.4205 (stored 0.4205) tie-aware 0.4205; realised FPR 0.0500; distinct known scores 4933
+[ctuk_r4] JointCBM_g1.0  s1: TPR paper 0.4216 (stored 0.4216) tie-aware 0.4216; realised FPR 0.0500; distinct known scores 4942
+[ctuk_r4] JointCBM_g1.0  s2: TPR paper 0.6287 (stored 0.6287) tie-aware 0.6287; realised FPR 0.0500; distinct known scores 4981
+[ctuk_r4] JointCBM_g1.0  s3: TPR paper 0.3930 (stored 0.3930) tie-aware 0.3929; realised FPR 0.0500; distinct known scores 4919
+[ctuk_r4] JointCBM_g1.0  s4: TPR paper 0.1660 (stored 0.1660) tie-aware 0.1660; realised FPR 0.0500; distinct known scores 4828
+[ctuk_r4] SequentialCBM  s0: TPR paper 0.1543 (stored 0.1543) tie-aware 0.1543; realised FPR 0.0314; distinct known scores 2534
+[ctuk_r4] SequentialCBM  s1: TPR paper 0.1947 (stored 0.1947) tie-aware 0.1947; realised FPR 0.0438; distinct known scores 2103
+[ctuk_r4] SequentialCBM  s2: TPR paper 0.2153 (stored 0.2153) tie-aware 0.2153; realised FPR 0.0387; distinct known scores 1843
+[ctuk_r4] SequentialCBM  s3: TPR paper 0.2082 (stored 0.2082) tie-aware 0.2082; realised FPR 0.0380; distinct known scores 2028
+[ctuk_r4] SequentialCBM  s4: TPR paper 0.2115 (stored 0.2115) tie-aware 0.2115; realised FPR 0.0379; distinct known scores 2043
+[ctuk_r4] HybridCBM      s0: TPR paper 0.2910 (stored 0.2910) tie-aware 0.2910; realised FPR 0.0480; distinct known scores 3512
+[ctuk_r4] HybridCBM      s1: TPR paper 0.3849 (stored 0.3849) tie-aware 0.3849; realised FPR 0.0404; distinct known scores 2984
+[ctuk_r4] HybridCBM      s2: TPR paper 0.3503 (stored 0.3503) tie-aware 0.3503; realised FPR 0.0341; distinct known scores 3485
+[ctuk_r4] HybridCBM      s3: TPR paper 0.1220 (stored 0.1220) tie-aware 0.1220; realised FPR 0.0358; distinct known scores 3610
+[ctuk_r4] HybridCBM      s4: TPR paper 0.2980 (stored 0.2980) tie-aware 0.2980; realised FPR 0.0314; distinct known scores 3096
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r4] PostHocCBM     s0: TPR paper 0.4171 (stored 0.4171) tie-aware 0.4166; realised FPR 0.0500; distinct known scores 3759
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r4] PostHocCBM     s1: TPR paper 0.3643 (stored 0.3643) tie-aware 0.3643; realised FPR 0.0500; distinct known scores 3821
+[ctuk_r4] PostHocCBM     s2: TPR paper 0.4506 (stored 0.4506) tie-aware 0.4506; realised FPR 0.0500; distinct known scores 3696
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r4] PostHocCBM     s3: TPR paper 0.3706 (stored 0.3706) tie-aware 0.3706; realised FPR 0.0330; distinct known scores 3857
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk_r4] PostHocCBM     s4: TPR paper 0.4080 (stored 0.4080) tie-aware 0.4079; realised FPR 0.0500; distinct known scores 4180
+[ctuk_r4] NeSy           s0: TPR paper 0.5126 (stored 0.5126) tie-aware 0.6802; realised FPR 0.0415; distinct known scores 21
+[ctuk_r4] NeSy           s1: TPR paper 0.5123 (stored 0.5123) tie-aware 0.5148; realised FPR 0.0383; distinct known scores 22
+[ctuk_r4] NeSy           s2: TPR paper 0.5091 (stored 0.5091) tie-aware 0.5092; realised FPR 0.0392; distinct known scores 26
+[ctuk_r4] NeSy           s3: TPR paper 0.4557 (stored 0.4557) tie-aware 0.4586; realised FPR 0.0364; distinct known scores 22
+[ctuk_r4] NeSy           s4: TPR paper 0.4503 (stored 0.4503) tie-aware 0.4526; realised FPR 0.0391; distinct known scores 23
+[ctuk_r4] NeSy_a0.1      s0: TPR paper 0.5125 (stored 0.5125) tie-aware 0.6887; realised FPR 0.0411; distinct known scores 21
+[ctuk_r4] NeSy_a0.1      s1: TPR paper 0.4503 (stored 0.4503) tie-aware 0.4531; realised FPR 0.0371; distinct known scores 20
+[ctuk_r4] NeSy_a0.1      s2: TPR paper 0.5130 (stored 0.5130) tie-aware 0.5131; realised FPR 0.0430; distinct known scores 26
+[ctuk_r4] NeSy_a0.1      s3: TPR paper 0.4557 (stored 0.4557) tie-aware 0.4611; realised FPR 0.0349; distinct known scores 20
+[ctuk_r4] NeSy_a0.1      s4: TPR paper 0.4500 (stored 0.4500) tie-aware 0.4527; realised FPR 0.0376; distinct known scores 20
+[ctuk_r4] RuleOnly       s0: TPR paper 0.4440 (stored 0.4440) tie-aware 0.4450; realised FPR 0.0334; distinct known scores 20
+[ctuk_r4] RuleOnly       s1: TPR paper 0.3861 (stored 0.3861) tie-aware 0.3872; realised FPR 0.0324; distinct known scores 18
+[ctuk_r4] RuleOnly       s2: TPR paper 0.4459 (stored 0.4459) tie-aware 0.4459; realised FPR 0.0403; distinct known scores 26
+[ctuk_r4] RuleOnly       s3: TPR paper 0.4429 (stored 0.4429) tie-aware 0.4439; realised FPR 0.0334; distinct known scores 20
+[ctuk_r4] RuleOnly       s4: TPR paper 0.4430 (stored 0.4430) tie-aware 0.4440; realised FPR 0.0334; distinct known scores 20
+[ctuk_r4] DT             s0: TPR paper 0.0060 (stored 0.0060) tie-aware 0.0060; realised FPR 0.0500; distinct known scores 3588
+[ctuk_r4] RF             s0: TPR paper 0.4383 (stored 0.4383) tie-aware 0.4383; realised FPR 0.0092; distinct known scores 355
+[ctuk_r4] RF             s1: TPR paper 0.4271 (stored 0.4271) tie-aware 0.4271; realised FPR 0.0088; distinct known scores 340
+[ctuk_r4] RF             s2: TPR paper 0.4344 (stored 0.4344) tie-aware 0.4344; realised FPR 0.0089; distinct known scores 374
+[ctuk_r4] RF             s3: TPR paper 0.4489 (stored 0.4489) tie-aware 0.4489; realised FPR 0.0091; distinct known scores 327
+[ctuk_r4] RF             s4: TPR paper 0.4269 (stored 0.4269) tie-aware 0.4269; realised FPR 0.0088; distinct known scores 412
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[cicr_r1] MLPBaseline    s0: TPR paper 0.4984 (stored 0.4984) tie-aware 0.4984; realised FPR 0.0500; distinct known scores 36946
+[cicr_r1] MLPBaseline    s1: TPR paper 0.5059 (stored 0.5059) tie-aware 0.5059; realised FPR 0.0500; distinct known scores 36958
+[cicr_r1] MLPBaseline    s2: TPR paper 0.5496 (stored 0.5496) tie-aware 0.5496; realised FPR 0.0500; distinct known scores 36945
+[cicr_r1] MLPBaseline    s3: TPR paper 0.5453 (stored 0.5453) tie-aware 0.5453; realised FPR 0.0500; distinct known scores 36944
+[cicr_r1] MLPBaseline    s4: TPR paper 0.4721 (stored 0.4721) tie-aware 0.4721; realised FPR 0.0500; distinct known scores 36945
+[cicr_r1] JointCBM_g0    s0: TPR paper 0.3395 (stored 0.3395) tie-aware 0.3395; realised FPR 0.0500; distinct known scores 36544
+[cicr_r1] JointCBM_g0    s1: TPR paper 0.3429 (stored 0.3429) tie-aware 0.3429; realised FPR 0.0500; distinct known scores 36146
+[cicr_r1] JointCBM_g0    s2: TPR paper 0.4169 (stored 0.4169) tie-aware 0.4169; realised FPR 0.0500; distinct known scores 36513
+[cicr_r1] JointCBM_g0    s3: TPR paper 0.3556 (stored 0.3556) tie-aware 0.3556; realised FPR 0.0500; distinct known scores 36554
+[cicr_r1] JointCBM_g0    s4: TPR paper 0.4055 (stored 0.4055) tie-aware 0.4055; realised FPR 0.0500; distinct known scores 36099
+[cicr_r1] JointCBM_g0.1  s0: TPR paper 0.2995 (stored 0.2995) tie-aware 0.2995; realised FPR 0.0500; distinct known scores 36397
+[cicr_r1] JointCBM_g0.1  s1: TPR paper 0.3955 (stored 0.3955) tie-aware 0.3955; realised FPR 0.0500; distinct known scores 35701
+[cicr_r1] JointCBM_g0.1  s2: TPR paper 0.4008 (stored 0.4008) tie-aware 0.4008; realised FPR 0.0500; distinct known scores 36531
+[cicr_r1] JointCBM_g0.1  s3: TPR paper 0.3724 (stored 0.3724) tie-aware 0.3724; realised FPR 0.0500; distinct known scores 36324
+[cicr_r1] JointCBM_g0.1  s4: TPR paper 0.3734 (stored 0.3734) tie-aware 0.3734; realised FPR 0.0500; distinct known scores 35173
+[cicr_r1] JointCBM_g0.5  s0: TPR paper 0.3555 (stored 0.3555) tie-aware 0.3555; realised FPR 0.0500; distinct known scores 35784
+[cicr_r1] JointCBM_g0.5  s1: TPR paper 0.4237 (stored 0.4237) tie-aware 0.4237; realised FPR 0.0500; distinct known scores 36391
+[cicr_r1] JointCBM_g0.5  s2: TPR paper 0.3642 (stored 0.3642) tie-aware 0.3642; realised FPR 0.0500; distinct known scores 36156
+[cicr_r1] JointCBM_g0.5  s3: TPR paper 0.3645 (stored 0.3645) tie-aware 0.3645; realised FPR 0.0500; distinct known scores 35707
+[cicr_r1] JointCBM_g0.5  s4: TPR paper 0.3962 (stored 0.3962) tie-aware 0.3962; realised FPR 0.0500; distinct known scores 36083
+[cicr_r1] JointCBM_g1.0  s0: TPR paper 0.4034 (stored 0.4034) tie-aware 0.4034; realised FPR 0.0500; distinct known scores 35487
+[cicr_r1] JointCBM_g1.0  s1: TPR paper 0.3650 (stored 0.3650) tie-aware 0.3650; realised FPR 0.0500; distinct known scores 36519
+[cicr_r1] JointCBM_g1.0  s2: TPR paper 0.3600 (stored 0.3600) tie-aware 0.3600; realised FPR 0.0500; distinct known scores 36356
+[cicr_r1] JointCBM_g1.0  s3: TPR paper 0.3918 (stored 0.3918) tie-aware 0.3918; realised FPR 0.0500; distinct known scores 35281
+[cicr_r1] JointCBM_g1.0  s4: TPR paper 0.3804 (stored 0.3804) tie-aware 0.3804; realised FPR 0.0500; distinct known scores 35822
+[cicr_r1] SequentialCBM  s0: TPR paper 0.1777 (stored 0.1777) tie-aware 0.1777; realised FPR 0.0500; distinct known scores 28906
+[cicr_r1] SequentialCBM  s1: TPR paper 0.1913 (stored 0.1913) tie-aware 0.1913; realised FPR 0.0500; distinct known scores 30807
+[cicr_r1] SequentialCBM  s2: TPR paper 0.2111 (stored 0.2111) tie-aware 0.2111; realised FPR 0.0500; distinct known scores 29206
+[cicr_r1] SequentialCBM  s3: TPR paper 0.2018 (stored 0.2018) tie-aware 0.2018; realised FPR 0.0500; distinct known scores 31240
+[cicr_r1] SequentialCBM  s4: TPR paper 0.1777 (stored 0.1777) tie-aware 0.1777; realised FPR 0.0500; distinct known scores 29736
+[cicr_r1] HybridCBM      s0: TPR paper 0.1892 (stored 0.1892) tie-aware 0.1893; realised FPR 0.0500; distinct known scores 32448
+[cicr_r1] HybridCBM      s1: TPR paper 0.2093 (stored 0.2093) tie-aware 0.2093; realised FPR 0.0500; distinct known scores 33552
+[cicr_r1] HybridCBM      s2: TPR paper 0.1882 (stored 0.1882) tie-aware 0.1882; realised FPR 0.0500; distinct known scores 33407
+[cicr_r1] HybridCBM      s3: TPR paper 0.1644 (stored 0.1644) tie-aware 0.1644; realised FPR 0.0500; distinct known scores 33656
+[cicr_r1] HybridCBM      s4: TPR paper 0.2349 (stored 0.2349) tie-aware 0.2348; realised FPR 0.0500; distinct known scores 33975
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r1] PostHocCBM     s0: TPR paper 0.2248 (stored 0.2248) tie-aware 0.2248; realised FPR 0.0500; distinct known scores 36904
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r1] PostHocCBM     s1: TPR paper 0.2593 (stored 0.2593) tie-aware 0.2593; realised FPR 0.0500; distinct known scores 36937
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r1] PostHocCBM     s2: TPR paper 0.2480 (stored 0.2480) tie-aware 0.2480; realised FPR 0.0500; distinct known scores 36887
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r1] PostHocCBM     s3: TPR paper 0.1469 (stored 0.1469) tie-aware 0.1469; realised FPR 0.0500; distinct known scores 36479
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r1] PostHocCBM     s4: TPR paper 0.2214 (stored 0.2214) tie-aware 0.2214; realised FPR 0.0500; distinct known scores 36913
+[cicr_r1] NeSy           s0: TPR paper 0.2515 (stored 0.2515) tie-aware 0.2649; realised FPR 0.0422; distinct known scores 24
+[cicr_r1] NeSy           s1: TPR paper 0.1228 (stored 0.1228) tie-aware 0.1374; realised FPR 0.0376; distinct known scores 36
+[cicr_r1] NeSy           s2: TPR paper 0.1922 (stored 0.1922) tie-aware 0.2029; realised FPR 0.0429; distinct known scores 26
+[cicr_r1] NeSy           s3: TPR paper 0.1104 (stored 0.1104) tie-aware 0.1188; realised FPR 0.0432; distinct known scores 30
+[cicr_r1] NeSy           s4: TPR paper 0.2770 (stored 0.2770) tie-aware 0.2792; realised FPR 0.0484; distinct known scores 27
+[cicr_r1] NeSy_a0.1      s0: TPR paper 0.1812 (stored 0.1812) tie-aware 0.1997; realised FPR 0.0363; distinct known scores 29
+[cicr_r1] NeSy_a0.1      s1: TPR paper 0.1111 (stored 0.1111) tie-aware 0.1277; realised FPR 0.0351; distinct known scores 29
+[cicr_r1] NeSy_a0.1      s2: TPR paper 0.1268 (stored 0.1268) tie-aware 0.1317; realised FPR 0.0456; distinct known scores 29
+[cicr_r1] NeSy_a0.1      s3: TPR paper 0.1387 (stored 0.1387) tie-aware 0.1445; realised FPR 0.0431; distinct known scores 35
+[cicr_r1] NeSy_a0.1      s4: TPR paper 0.2769 (stored 0.2769) tie-aware 0.2771; realised FPR 0.0499; distinct known scores 32
+[cicr_r1] RuleOnly       s0: TPR paper 0.1953 (stored 0.1953) tie-aware 0.2362; realised FPR 0.0327; distinct known scores 57
+[cicr_r1] RuleOnly       s1: TPR paper 0.1277 (stored 0.1277) tie-aware 0.1572; realised FPR 0.0377; distinct known scores 37
+[cicr_r1] RuleOnly       s2: TPR paper 0.1507 (stored 0.1507) tie-aware 0.1542; realised FPR 0.0425; distinct known scores 50
+[cicr_r1] RuleOnly       s3: TPR paper 0.1946 (stored 0.1946) tie-aware 0.2491; realised FPR 0.0250; distinct known scores 59
+[cicr_r1] RuleOnly       s4: TPR paper 0.2307 (stored 0.2307) tie-aware 0.2798; realised FPR 0.0449; distinct known scores 56
+[cicr_r1] DT             s0: TPR paper 0.5518 (stored 0.5518) tie-aware 0.5518; realised FPR 0.0500; distinct known scores 36890
+[cicr_r1] RF             s0: TPR paper 0.1738 (stored 0.1738) tie-aware 0.1738; realised FPR 0.0500; distinct known scores 20292
+[cicr_r1] RF             s1: TPR paper 0.1929 (stored 0.1929) tie-aware 0.1929; realised FPR 0.0500; distinct known scores 20180
+[cicr_r1] RF             s2: TPR paper 0.0984 (stored 0.0984) tie-aware 0.0984; realised FPR 0.0500; distinct known scores 20267
+[cicr_r1] RF             s3: TPR paper 0.1832 (stored 0.1832) tie-aware 0.1832; realised FPR 0.0500; distinct known scores 20350
+[cicr_r1] RF             s4: TPR paper 0.1246 (stored 0.1246) tie-aware 0.1246; realised FPR 0.0500; distinct known scores 20202
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[cicr_r2] MLPBaseline    s0: TPR paper 0.5549 (stored 0.5549) tie-aware 0.5549; realised FPR 0.0500; distinct known scores 36918
+[cicr_r2] MLPBaseline    s1: TPR paper 0.5264 (stored 0.5264) tie-aware 0.5264; realised FPR 0.0500; distinct known scores 36913
+[cicr_r2] MLPBaseline    s2: TPR paper 0.5416 (stored 0.5416) tie-aware 0.5416; realised FPR 0.0500; distinct known scores 36930
+[cicr_r2] MLPBaseline    s3: TPR paper 0.5472 (stored 0.5472) tie-aware 0.5472; realised FPR 0.0500; distinct known scores 36934
+[cicr_r2] MLPBaseline    s4: TPR paper 0.5564 (stored 0.5564) tie-aware 0.5564; realised FPR 0.0500; distinct known scores 36913
+[cicr_r2] JointCBM_g0    s0: TPR paper 0.3973 (stored 0.3973) tie-aware 0.3973; realised FPR 0.0500; distinct known scores 36563
+[cicr_r2] JointCBM_g0    s1: TPR paper 0.3739 (stored 0.3739) tie-aware 0.3739; realised FPR 0.0500; distinct known scores 36154
+[cicr_r2] JointCBM_g0    s2: TPR paper 0.3622 (stored 0.3622) tie-aware 0.3622; realised FPR 0.0500; distinct known scores 36356
+[cicr_r2] JointCBM_g0    s3: TPR paper 0.3617 (stored 0.3617) tie-aware 0.3617; realised FPR 0.0500; distinct known scores 35187
+[cicr_r2] JointCBM_g0    s4: TPR paper 0.3927 (stored 0.3927) tie-aware 0.3927; realised FPR 0.0500; distinct known scores 35962
+[cicr_r2] JointCBM_g0.1  s0: TPR paper 0.3718 (stored 0.3718) tie-aware 0.3718; realised FPR 0.0500; distinct known scores 36103
+[cicr_r2] JointCBM_g0.1  s1: TPR paper 0.2982 (stored 0.2982) tie-aware 0.2982; realised FPR 0.0500; distinct known scores 35560
+[cicr_r2] JointCBM_g0.1  s2: TPR paper 0.3936 (stored 0.3936) tie-aware 0.3936; realised FPR 0.0500; distinct known scores 36215
+[cicr_r2] JointCBM_g0.1  s3: TPR paper 0.3135 (stored 0.3135) tie-aware 0.3135; realised FPR 0.0500; distinct known scores 36091
+[cicr_r2] JointCBM_g0.1  s4: TPR paper 0.3907 (stored 0.3907) tie-aware 0.3907; realised FPR 0.0500; distinct known scores 36301
+[cicr_r2] JointCBM_g0.5  s0: TPR paper 0.3961 (stored 0.3961) tie-aware 0.3961; realised FPR 0.0500; distinct known scores 36355
+[cicr_r2] JointCBM_g0.5  s1: TPR paper 0.3730 (stored 0.3730) tie-aware 0.3730; realised FPR 0.0500; distinct known scores 36287
+[cicr_r2] JointCBM_g0.5  s2: TPR paper 0.3316 (stored 0.3316) tie-aware 0.3316; realised FPR 0.0500; distinct known scores 36390
+[cicr_r2] JointCBM_g0.5  s3: TPR paper 0.3345 (stored 0.3345) tie-aware 0.3345; realised FPR 0.0500; distinct known scores 35845
+[cicr_r2] JointCBM_g0.5  s4: TPR paper 0.3754 (stored 0.3754) tie-aware 0.3754; realised FPR 0.0500; distinct known scores 35966
+[cicr_r2] JointCBM_g1.0  s0: TPR paper 0.3407 (stored 0.3407) tie-aware 0.3407; realised FPR 0.0500; distinct known scores 35823
+[cicr_r2] JointCBM_g1.0  s1: TPR paper 0.3162 (stored 0.3162) tie-aware 0.3162; realised FPR 0.0500; distinct known scores 35833
+[cicr_r2] JointCBM_g1.0  s2: TPR paper 0.3639 (stored 0.3639) tie-aware 0.3639; realised FPR 0.0500; distinct known scores 36169
+[cicr_r2] JointCBM_g1.0  s3: TPR paper 0.3551 (stored 0.3551) tie-aware 0.3551; realised FPR 0.0500; distinct known scores 34703
+[cicr_r2] JointCBM_g1.0  s4: TPR paper 0.3718 (stored 0.3718) tie-aware 0.3718; realised FPR 0.0500; distinct known scores 36376
+[cicr_r2] SequentialCBM  s0: TPR paper 0.1734 (stored 0.1734) tie-aware 0.1734; realised FPR 0.0500; distinct known scores 31716
+[cicr_r2] SequentialCBM  s1: TPR paper 0.1621 (stored 0.1621) tie-aware 0.1621; realised FPR 0.0500; distinct known scores 29813
+[cicr_r2] SequentialCBM  s2: TPR paper 0.1509 (stored 0.1509) tie-aware 0.1509; realised FPR 0.0500; distinct known scores 30856
+[cicr_r2] SequentialCBM  s3: TPR paper 0.1873 (stored 0.1873) tie-aware 0.1873; realised FPR 0.0500; distinct known scores 29631
+[cicr_r2] SequentialCBM  s4: TPR paper 0.1790 (stored 0.1790) tie-aware 0.1790; realised FPR 0.0500; distinct known scores 30491
+[cicr_r2] HybridCBM      s0: TPR paper 0.1384 (stored 0.1384) tie-aware 0.1384; realised FPR 0.0500; distinct known scores 33818
+[cicr_r2] HybridCBM      s1: TPR paper 0.1923 (stored 0.1923) tie-aware 0.1923; realised FPR 0.0500; distinct known scores 35112
+[cicr_r2] HybridCBM      s2: TPR paper 0.1967 (stored 0.1967) tie-aware 0.1967; realised FPR 0.0500; distinct known scores 34026
+[cicr_r2] HybridCBM      s3: TPR paper 0.1709 (stored 0.1709) tie-aware 0.1709; realised FPR 0.0500; distinct known scores 34383
+[cicr_r2] HybridCBM      s4: TPR paper 0.1162 (stored 0.1162) tie-aware 0.1162; realised FPR 0.0500; distinct known scores 34391
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r2] PostHocCBM     s0: TPR paper 0.2455 (stored 0.2455) tie-aware 0.2455; realised FPR 0.0500; distinct known scores 36889
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r2] PostHocCBM     s1: TPR paper 0.2390 (stored 0.2390) tie-aware 0.2390; realised FPR 0.0500; distinct known scores 36891
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r2] PostHocCBM     s2: TPR paper 0.3104 (stored 0.3104) tie-aware 0.3104; realised FPR 0.0500; distinct known scores 36880
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r2] PostHocCBM     s3: TPR paper 0.1978 (stored 0.1978) tie-aware 0.1978; realised FPR 0.0500; distinct known scores 36914
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r2] PostHocCBM     s4: TPR paper 0.2046 (stored 0.2046) tie-aware 0.2046; realised FPR 0.0500; distinct known scores 36575
+[cicr_r2] NeSy           s0: TPR paper 0.1919 (stored 0.1919) tie-aware 0.1928; realised FPR 0.0483; distinct known scores 34
+[cicr_r2] NeSy           s1: TPR paper 0.1445 (stored 0.1445) tie-aware 0.1520; realised FPR 0.0431; distinct known scores 27
+[cicr_r2] NeSy           s2: TPR paper 0.1892 (stored 0.1892) tie-aware 0.1962; realised FPR 0.0438; distinct known scores 23
+[cicr_r2] NeSy           s3: TPR paper 0.1765 (stored 0.1765) tie-aware 0.1867; realised FPR 0.0414; distinct known scores 28
+[cicr_r2] NeSy           s4: TPR paper 0.2120 (stored 0.2120) tie-aware 0.2565; realised FPR 0.0322; distinct known scores 24
+[cicr_r2] NeSy_a0.1      s0: TPR paper 0.1927 (stored 0.1927) tie-aware 0.1960; realised FPR 0.0481; distinct known scores 31
+[cicr_r2] NeSy_a0.1      s1: TPR paper 0.1908 (stored 0.1908) tie-aware 0.1968; realised FPR 0.0452; distinct known scores 34
+[cicr_r2] NeSy_a0.1      s2: TPR paper 0.1216 (stored 0.1216) tie-aware 0.1495; realised FPR 0.0335; distinct known scores 28
+[cicr_r2] NeSy_a0.1      s3: TPR paper 0.1944 (stored 0.1944) tie-aware 0.1977; realised FPR 0.0411; distinct known scores 30
+[cicr_r2] NeSy_a0.1      s4: TPR paper 0.2160 (stored 0.2160) tie-aware 0.2709; realised FPR 0.0326; distinct known scores 31
+[cicr_r2] RuleOnly       s0: TPR paper 0.1553 (stored 0.1553) tie-aware 0.1569; realised FPR 0.0465; distinct known scores 49
+[cicr_r2] RuleOnly       s1: TPR paper 0.1100 (stored 0.1100) tie-aware 0.1143; realised FPR 0.0383; distinct known scores 34
+[cicr_r2] RuleOnly       s2: TPR paper 0.1543 (stored 0.1543) tie-aware 0.1550; realised FPR 0.0489; distinct known scores 50
+[cicr_r2] RuleOnly       s3: TPR paper 0.1552 (stored 0.1552) tie-aware 0.1569; realised FPR 0.0462; distinct known scores 49
+[cicr_r2] RuleOnly       s4: TPR paper 0.1132 (stored 0.1132) tie-aware 0.1338; realised FPR 0.0235; distinct known scores 22
+[cicr_r2] DT             s0: TPR paper 0.5510 (stored 0.5510) tie-aware 0.5510; realised FPR 0.0500; distinct known scores 36842
+[cicr_r2] RF             s0: TPR paper 0.1818 (stored 0.1818) tie-aware 0.1818; realised FPR 0.0500; distinct known scores 20119
+[cicr_r2] RF             s1: TPR paper 0.1449 (stored 0.1449) tie-aware 0.1449; realised FPR 0.0500; distinct known scores 20187
+[cicr_r2] RF             s2: TPR paper 0.1078 (stored 0.1078) tie-aware 0.1078; realised FPR 0.0500; distinct known scores 20339
+[cicr_r2] RF             s3: TPR paper 0.1840 (stored 0.1840) tie-aware 0.1840; realised FPR 0.0500; distinct known scores 20022
+[cicr_r2] RF             s4: TPR paper 0.1753 (stored 0.1753) tie-aware 0.1753; realised FPR 0.0500; distinct known scores 20147
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[cicr_r3] MLPBaseline    s0: TPR paper 0.5437 (stored 0.5437) tie-aware 0.5437; realised FPR 0.0500; distinct known scores 36875
+[cicr_r3] MLPBaseline    s1: TPR paper 0.5459 (stored 0.5459) tie-aware 0.5459; realised FPR 0.0500; distinct known scores 36867
+[cicr_r3] MLPBaseline    s2: TPR paper 0.5271 (stored 0.5271) tie-aware 0.5271; realised FPR 0.0500; distinct known scores 36868
+[cicr_r3] MLPBaseline    s3: TPR paper 0.5398 (stored 0.5398) tie-aware 0.5398; realised FPR 0.0500; distinct known scores 36868
+[cicr_r3] MLPBaseline    s4: TPR paper 0.5209 (stored 0.5209) tie-aware 0.5209; realised FPR 0.0500; distinct known scores 36861
+[cicr_r3] JointCBM_g0    s0: TPR paper 0.3560 (stored 0.3560) tie-aware 0.3560; realised FPR 0.0500; distinct known scores 36141
+[cicr_r3] JointCBM_g0    s1: TPR paper 0.3502 (stored 0.3502) tie-aware 0.3502; realised FPR 0.0500; distinct known scores 36555
+[cicr_r3] JointCBM_g0    s2: TPR paper 0.4312 (stored 0.4312) tie-aware 0.4312; realised FPR 0.0500; distinct known scores 34378
+[cicr_r3] JointCBM_g0    s3: TPR paper 0.4299 (stored 0.4299) tie-aware 0.4299; realised FPR 0.0500; distinct known scores 34595
+[cicr_r3] JointCBM_g0    s4: TPR paper 0.4303 (stored 0.4303) tie-aware 0.4303; realised FPR 0.0500; distinct known scores 35846
+[cicr_r3] JointCBM_g0.1  s0: TPR paper 0.3238 (stored 0.3238) tie-aware 0.3238; realised FPR 0.0500; distinct known scores 35713
+[cicr_r3] JointCBM_g0.1  s1: TPR paper 0.3351 (stored 0.3351) tie-aware 0.3351; realised FPR 0.0500; distinct known scores 35482
+[cicr_r3] JointCBM_g0.1  s2: TPR paper 0.3460 (stored 0.3460) tie-aware 0.3460; realised FPR 0.0500; distinct known scores 35350
+[cicr_r3] JointCBM_g0.1  s3: TPR paper 0.3905 (stored 0.3905) tie-aware 0.3905; realised FPR 0.0500; distinct known scores 35035
+[cicr_r3] JointCBM_g0.1  s4: TPR paper 0.4006 (stored 0.4006) tie-aware 0.4006; realised FPR 0.0500; distinct known scores 36419
+[cicr_r3] JointCBM_g0.5  s0: TPR paper 0.3562 (stored 0.3562) tie-aware 0.3562; realised FPR 0.0500; distinct known scores 36446
+[cicr_r3] JointCBM_g0.5  s1: TPR paper 0.3576 (stored 0.3576) tie-aware 0.3576; realised FPR 0.0500; distinct known scores 36447
+[cicr_r3] JointCBM_g0.5  s2: TPR paper 0.3496 (stored 0.3496) tie-aware 0.3496; realised FPR 0.0500; distinct known scores 35541
+[cicr_r3] JointCBM_g0.5  s3: TPR paper 0.4141 (stored 0.4141) tie-aware 0.4141; realised FPR 0.0500; distinct known scores 34799
+[cicr_r3] JointCBM_g0.5  s4: TPR paper 0.3683 (stored 0.3683) tie-aware 0.3683; realised FPR 0.0500; distinct known scores 36259
+[cicr_r3] JointCBM_g1.0  s0: TPR paper 0.3967 (stored 0.3967) tie-aware 0.3967; realised FPR 0.0500; distinct known scores 36295
+[cicr_r3] JointCBM_g1.0  s1: TPR paper 0.3534 (stored 0.3534) tie-aware 0.3534; realised FPR 0.0500; distinct known scores 36509
+[cicr_r3] JointCBM_g1.0  s2: TPR paper 0.3282 (stored 0.3282) tie-aware 0.3282; realised FPR 0.0500; distinct known scores 36220
+[cicr_r3] JointCBM_g1.0  s3: TPR paper 0.3033 (stored 0.3033) tie-aware 0.3033; realised FPR 0.0500; distinct known scores 34958
+[cicr_r3] JointCBM_g1.0  s4: TPR paper 0.3405 (stored 0.3405) tie-aware 0.3405; realised FPR 0.0500; distinct known scores 36522
+[cicr_r3] SequentialCBM  s0: TPR paper 0.1774 (stored 0.1774) tie-aware 0.1774; realised FPR 0.0500; distinct known scores 30411
+[cicr_r3] SequentialCBM  s1: TPR paper 0.1787 (stored 0.1787) tie-aware 0.1787; realised FPR 0.0500; distinct known scores 31345
+[cicr_r3] SequentialCBM  s2: TPR paper 0.1778 (stored 0.1778) tie-aware 0.1778; realised FPR 0.0500; distinct known scores 33115
+[cicr_r3] SequentialCBM  s3: TPR paper 0.1842 (stored 0.1842) tie-aware 0.1842; realised FPR 0.0500; distinct known scores 31072
+[cicr_r3] SequentialCBM  s4: TPR paper 0.1713 (stored 0.1713) tie-aware 0.1713; realised FPR 0.0500; distinct known scores 30021
+[cicr_r3] HybridCBM      s0: TPR paper 0.1710 (stored 0.1710) tie-aware 0.1710; realised FPR 0.0500; distinct known scores 33157
+[cicr_r3] HybridCBM      s1: TPR paper 0.1701 (stored 0.1701) tie-aware 0.1701; realised FPR 0.0500; distinct known scores 33575
+[cicr_r3] HybridCBM      s2: TPR paper 0.2778 (stored 0.2778) tie-aware 0.2778; realised FPR 0.0500; distinct known scores 35295
+[cicr_r3] HybridCBM      s3: TPR paper 0.1770 (stored 0.1770) tie-aware 0.1770; realised FPR 0.0500; distinct known scores 33069
+[cicr_r3] HybridCBM      s4: TPR paper 0.2108 (stored 0.2108) tie-aware 0.2108; realised FPR 0.0500; distinct known scores 32419
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r3] PostHocCBM     s0: TPR paper 0.2888 (stored 0.2888) tie-aware 0.2888; realised FPR 0.0500; distinct known scores 36862
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r3] PostHocCBM     s1: TPR paper 0.2355 (stored 0.2355) tie-aware 0.2355; realised FPR 0.0500; distinct known scores 36841
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r3] PostHocCBM     s2: TPR paper 0.1334 (stored 0.1334) tie-aware 0.1334; realised FPR 0.0500; distinct known scores 36817
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r3] PostHocCBM     s3: TPR paper 0.2193 (stored 0.2193) tie-aware 0.2193; realised FPR 0.0500; distinct known scores 36838
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r3] PostHocCBM     s4: TPR paper 0.2377 (stored 0.2377) tie-aware 0.2377; realised FPR 0.0500; distinct known scores 36823
+[cicr_r3] NeSy           s0: TPR paper 0.1586 (stored 0.1586) tie-aware 0.1624; realised FPR 0.0459; distinct known scores 35
+[cicr_r3] NeSy           s1: TPR paper 0.1203 (stored 0.1203) tie-aware 0.1374; realised FPR 0.0432; distinct known scores 36
+[cicr_r3] NeSy           s2: TPR paper 0.1556 (stored 0.1556) tie-aware 0.1577; realised FPR 0.0483; distinct known scores 29
+[cicr_r3] NeSy           s3: TPR paper 0.1322 (stored 0.1322) tie-aware 0.1342; realised FPR 0.0483; distinct known scores 30
+[cicr_r3] NeSy           s4: TPR paper 0.2516 (stored 0.2516) tie-aware 0.3035; realised FPR 0.0336; distinct known scores 29
+[cicr_r3] NeSy_a0.1      s0: TPR paper 0.2058 (stored 0.2058) tie-aware 0.2072; realised FPR 0.0486; distinct known scores 35
+[cicr_r3] NeSy_a0.1      s1: TPR paper 0.1256 (stored 0.1256) tie-aware 0.1300; realised FPR 0.0476; distinct known scores 35
+[cicr_r3] NeSy_a0.1      s2: TPR paper 0.1812 (stored 0.1812) tie-aware 0.2040; realised FPR 0.0379; distinct known scores 24
+[cicr_r3] NeSy_a0.1      s3: TPR paper 0.1625 (stored 0.1625) tie-aware 0.1759; realised FPR 0.0390; distinct known scores 33
+[cicr_r3] NeSy_a0.1      s4: TPR paper 0.2448 (stored 0.2448) tie-aware 0.2978; realised FPR 0.0350; distinct known scores 38
+[cicr_r3] RuleOnly       s0: TPR paper 0.1548 (stored 0.1548) tie-aware 0.1570; realised FPR 0.0455; distinct known scores 50
+[cicr_r3] RuleOnly       s1: TPR paper 0.1330 (stored 0.1330) tie-aware 0.1382; realised FPR 0.0432; distinct known scores 37
+[cicr_r3] RuleOnly       s2: TPR paper 0.1376 (stored 0.1376) tie-aware 0.1412; realised FPR 0.0442; distinct known scores 50
+[cicr_r3] RuleOnly       s3: TPR paper 0.1922 (stored 0.1922) tie-aware 0.2426; realised FPR 0.0271; distinct known scores 57
+[cicr_r3] RuleOnly       s4: TPR paper 0.2263 (stored 0.2263) tie-aware 0.2280; realised FPR 0.0444; distinct known scores 58
+[cicr_r3] DT             s0: TPR paper 0.5498 (stored 0.5498) tie-aware 0.5498; realised FPR 0.0500; distinct known scores 36879
+[cicr_r3] RF             s0: TPR paper 0.1715 (stored 0.1715) tie-aware 0.1715; realised FPR 0.0500; distinct known scores 20246
+[cicr_r3] RF             s1: TPR paper 0.1851 (stored 0.1851) tie-aware 0.1851; realised FPR 0.0500; distinct known scores 20204
+[cicr_r3] RF             s2: TPR paper 0.1452 (stored 0.1452) tie-aware 0.1452; realised FPR 0.0500; distinct known scores 20289
+[cicr_r3] RF             s3: TPR paper 0.1642 (stored 0.1642) tie-aware 0.1642; realised FPR 0.0500; distinct known scores 20118
+[cicr_r3] RF             s4: TPR paper 0.1724 (stored 0.1724) tie-aware 0.1724; realised FPR 0.0500; distinct known scores 20271
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[cicr_r4] MLPBaseline    s0: TPR paper 0.5307 (stored 0.5307) tie-aware 0.5307; realised FPR 0.0500; distinct known scores 36890
+[cicr_r4] MLPBaseline    s1: TPR paper 0.4849 (stored 0.4849) tie-aware 0.4849; realised FPR 0.0500; distinct known scores 36882
+[cicr_r4] MLPBaseline    s2: TPR paper 0.5454 (stored 0.5454) tie-aware 0.5454; realised FPR 0.0500; distinct known scores 36879
+[cicr_r4] MLPBaseline    s3: TPR paper 0.5039 (stored 0.5039) tie-aware 0.5039; realised FPR 0.0500; distinct known scores 36896
+[cicr_r4] MLPBaseline    s4: TPR paper 0.5556 (stored 0.5556) tie-aware 0.5556; realised FPR 0.0500; distinct known scores 36879
+[cicr_r4] JointCBM_g0    s0: TPR paper 0.3398 (stored 0.3398) tie-aware 0.3398; realised FPR 0.0499; distinct known scores 36404
+[cicr_r4] JointCBM_g0    s1: TPR paper 0.2262 (stored 0.2262) tie-aware 0.2262; realised FPR 0.0500; distinct known scores 34523
+[cicr_r4] JointCBM_g0    s2: TPR paper 0.4097 (stored 0.4097) tie-aware 0.4097; realised FPR 0.0500; distinct known scores 36488
+[cicr_r4] JointCBM_g0    s3: TPR paper 0.3659 (stored 0.3659) tie-aware 0.3659; realised FPR 0.0500; distinct known scores 35339
+[cicr_r4] JointCBM_g0    s4: TPR paper 0.4368 (stored 0.4368) tie-aware 0.4368; realised FPR 0.0500; distinct known scores 35017
+[cicr_r4] JointCBM_g0.1  s0: TPR paper 0.2887 (stored 0.2887) tie-aware 0.2887; realised FPR 0.0500; distinct known scores 35487
+[cicr_r4] JointCBM_g0.1  s1: TPR paper 0.2353 (stored 0.2353) tie-aware 0.2353; realised FPR 0.0500; distinct known scores 36068
+[cicr_r4] JointCBM_g0.1  s2: TPR paper 0.3842 (stored 0.3842) tie-aware 0.3842; realised FPR 0.0500; distinct known scores 36370
+[cicr_r4] JointCBM_g0.1  s3: TPR paper 0.3736 (stored 0.3736) tie-aware 0.3736; realised FPR 0.0500; distinct known scores 33587
+[cicr_r4] JointCBM_g0.1  s4: TPR paper 0.3986 (stored 0.3986) tie-aware 0.3986; realised FPR 0.0500; distinct known scores 35755
+[cicr_r4] JointCBM_g0.5  s0: TPR paper 0.3132 (stored 0.3132) tie-aware 0.3132; realised FPR 0.0500; distinct known scores 34991
+[cicr_r4] JointCBM_g0.5  s1: TPR paper 0.3265 (stored 0.3265) tie-aware 0.3265; realised FPR 0.0500; distinct known scores 36270
+[cicr_r4] JointCBM_g0.5  s2: TPR paper 0.3054 (stored 0.3054) tie-aware 0.3054; realised FPR 0.0500; distinct known scores 36304
+[cicr_r4] JointCBM_g0.5  s3: TPR paper 0.3592 (stored 0.3592) tie-aware 0.3592; realised FPR 0.0500; distinct known scores 35685
+[cicr_r4] JointCBM_g0.5  s4: TPR paper 0.2894 (stored 0.2894) tie-aware 0.2894; realised FPR 0.0500; distinct known scores 35035
+[cicr_r4] JointCBM_g1.0  s0: TPR paper 0.1940 (stored 0.1940) tie-aware 0.1940; realised FPR 0.0500; distinct known scores 36262
+[cicr_r4] JointCBM_g1.0  s1: TPR paper 0.3546 (stored 0.3546) tie-aware 0.3546; realised FPR 0.0500; distinct known scores 36398
+[cicr_r4] JointCBM_g1.0  s2: TPR paper 0.2888 (stored 0.2888) tie-aware 0.2889; realised FPR 0.0499; distinct known scores 36523
+[cicr_r4] JointCBM_g1.0  s3: TPR paper 0.3358 (stored 0.3358) tie-aware 0.3358; realised FPR 0.0500; distinct known scores 34543
+[cicr_r4] JointCBM_g1.0  s4: TPR paper 0.4020 (stored 0.4020) tie-aware 0.4020; realised FPR 0.0500; distinct known scores 36005
+[cicr_r4] SequentialCBM  s0: TPR paper 0.1855 (stored 0.1855) tie-aware 0.1854; realised FPR 0.0500; distinct known scores 31663
+[cicr_r4] SequentialCBM  s1: TPR paper 0.1895 (stored 0.1895) tie-aware 0.1895; realised FPR 0.0500; distinct known scores 31177
+[cicr_r4] SequentialCBM  s2: TPR paper 0.1843 (stored 0.1843) tie-aware 0.1843; realised FPR 0.0500; distinct known scores 29900
+[cicr_r4] SequentialCBM  s3: TPR paper 0.1919 (stored 0.1919) tie-aware 0.1919; realised FPR 0.0500; distinct known scores 30774
+[cicr_r4] SequentialCBM  s4: TPR paper 0.1667 (stored 0.1667) tie-aware 0.1674; realised FPR 0.0500; distinct known scores 30214
+[cicr_r4] HybridCBM      s0: TPR paper 0.1388 (stored 0.1388) tie-aware 0.1388; realised FPR 0.0500; distinct known scores 33721
+[cicr_r4] HybridCBM      s1: TPR paper 0.1113 (stored 0.1113) tie-aware 0.1113; realised FPR 0.0500; distinct known scores 33799
+[cicr_r4] HybridCBM      s2: TPR paper 0.1685 (stored 0.1685) tie-aware 0.1685; realised FPR 0.0500; distinct known scores 34610
+[cicr_r4] HybridCBM      s3: TPR paper 0.1722 (stored 0.1722) tie-aware 0.1722; realised FPR 0.0500; distinct known scores 34282
+[cicr_r4] HybridCBM      s4: TPR paper 0.1378 (stored 0.1378) tie-aware 0.1378; realised FPR 0.0500; distinct known scores 34263
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r4] PostHocCBM     s0: TPR paper 0.2141 (stored 0.2141) tie-aware 0.2141; realised FPR 0.0500; distinct known scores 36862
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r4] PostHocCBM     s1: TPR paper 0.2249 (stored 0.2249) tie-aware 0.2249; realised FPR 0.0500; distinct known scores 36843
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r4] PostHocCBM     s2: TPR paper 0.1785 (stored 0.1785) tie-aware 0.1785; realised FPR 0.0500; distinct known scores 36796
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r4] PostHocCBM     s3: TPR paper 0.2024 (stored 0.2024) tie-aware 0.2024; realised FPR 0.0500; distinct known scores 36839
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[cicr_r4] PostHocCBM     s4: TPR paper 0.1869 (stored 0.1869) tie-aware 0.1869; realised FPR 0.0500; distinct known scores 36863
+[cicr_r4] NeSy           s0: TPR paper 0.2525 (stored 0.2525) tie-aware 0.2621; realised FPR 0.0434; distinct known scores 32
+[cicr_r4] NeSy           s1: TPR paper 0.1303 (stored 0.1303) tie-aware 0.1356; realised FPR 0.0359; distinct known scores 35
+[cicr_r4] NeSy           s2: TPR paper 0.1792 (stored 0.1792) tie-aware 0.1963; realised FPR 0.0406; distinct known scores 29
+[cicr_r4] NeSy           s3: TPR paper 0.1368 (stored 0.1368) tie-aware 0.1379; realised FPR 0.0486; distinct known scores 34
+[cicr_r4] NeSy           s4: TPR paper 0.2592 (stored 0.2592) tie-aware 0.2837; realised FPR 0.0406; distinct known scores 28
+[cicr_r4] NeSy_a0.1      s0: TPR paper 0.1324 (stored 0.1324) tie-aware 0.1533; realised FPR 0.0235; distinct known scores 37
+[cicr_r4] NeSy_a0.1      s1: TPR paper 0.1301 (stored 0.1301) tie-aware 0.1422; realised FPR 0.0365; distinct known scores 31
+[cicr_r4] NeSy_a0.1      s2: TPR paper 0.2134 (stored 0.2134) tie-aware 0.2172; realised FPR 0.0452; distinct known scores 27
+[cicr_r4] NeSy_a0.1      s3: TPR paper 0.1396 (stored 0.1396) tie-aware 0.1540; realised FPR 0.0333; distinct known scores 33
+[cicr_r4] NeSy_a0.1      s4: TPR paper 0.2351 (stored 0.2351) tie-aware 0.2815; realised FPR 0.0359; distinct known scores 39
+[cicr_r4] RuleOnly       s0: TPR paper 0.1910 (stored 0.1910) tie-aware 0.2408; realised FPR 0.0293; distinct known scores 53
+[cicr_r4] RuleOnly       s1: TPR paper 0.1289 (stored 0.1289) tie-aware 0.1593; realised FPR 0.0378; distinct known scores 36
+[cicr_r4] RuleOnly       s2: TPR paper 0.1505 (stored 0.1505) tie-aware 0.1534; realised FPR 0.0451; distinct known scores 57
+[cicr_r4] RuleOnly       s3: TPR paper 0.1507 (stored 0.1507) tie-aware 0.1549; realised FPR 0.0421; distinct known scores 53
+[cicr_r4] RuleOnly       s4: TPR paper 0.1173 (stored 0.1173) tie-aware 0.1319; realised FPR 0.0302; distinct known scores 37
+[cicr_r4] DT             s0: TPR paper 0.5526 (stored 0.5526) tie-aware 0.5526; realised FPR 0.0500; distinct known scores 36564
+[cicr_r4] RF             s0: TPR paper 0.1741 (stored 0.1741) tie-aware 0.1741; realised FPR 0.0500; distinct known scores 20273
+[cicr_r4] RF             s1: TPR paper 0.1834 (stored 0.1834) tie-aware 0.1834; realised FPR 0.0500; distinct known scores 20191
+[cicr_r4] RF             s2: TPR paper 0.1755 (stored 0.1755) tie-aware 0.1755; realised FPR 0.0500; distinct known scores 20256
+[cicr_r4] RF             s3: TPR paper 0.1586 (stored 0.1586) tie-aware 0.1586; realised FPR 0.0500; distinct known scores 20189
+[cicr_r4] RF             s4: TPR paper 0.1800 (stored 0.1800) tie-aware 0.1800; realised FPR 0.0500; distinct known scores 20287
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+EXIT 0

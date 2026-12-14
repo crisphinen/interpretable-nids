@@ -1,0 +1,13 @@
+2026-12-13_00:34:58 [ctuk_r1] start on cuda:0
+2026-12-13_00:53:21 [ctuk_r1] trained; post
+2026-12-13_00:53:21 [ctuk_r2] start on cuda:0
+2026-12-13_01:09:11 [ctuk_r2] trained; post
+2026-12-13_01:09:11 [ctuk_r3] start on cuda:0
+2026-12-13_01:28:35 [ctuk_r3] trained; post
+2026-12-13_01:28:35 [ctuk_r4] start on cuda:0
+2026-12-13_01:49:31 [ctuk_r4] trained; post
+2026-12-13_01:49:31 [cicr_r1] start on cuda:0
+2026-12-13_02:57:13 [cicr_r1] trained; post
+2026-12-13_02:57:13 [cicr_r2] start on cuda:0
+2026-12-13_04:02:22 [cicr_r2] trained; post
+2026-12-13_04:07:05 QUEUE cuda:0 COMPLETE

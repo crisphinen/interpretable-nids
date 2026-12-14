@@ -7,6 +7,7 @@
 #
 # usage: python 04_make_splits_ciciot23.py [--name cic] [--order-by-rowid]
 #        python 04_make_splits_ciciot23.py --name cicr_alt --order-by-rowid --alt
+#        python 04_make_splits_ciciot23.py --name cicr_r1 --order-by-rowid --sample-seed 1   (resample)
 
 import os, json, sys
 import duckdb
@@ -31,7 +32,11 @@ ap.add_argument("--order-by-rowid", action="store_true",
 ap.add_argument("--alt", action="store_true",
                 help="alternative known set: DDoS-ICMP_Flood and Mirai-udpplain replace "
                      "DDoS-SYN_Flood and Mirai-greeth_flood")
+ap.add_argument("--sample-seed", type=int, default=RANDOM_SEED,
+                help="seed of the known-class sample and the 70/15/15 split; a value other than the "
+                     "default draws a resample of the main split and reuses its scaler")
 args = ap.parse_args()
+resample = args.sample_seed != RANDOM_SEED
 if args.alt:
     swap = {"DDoS-SYN_Flood": "DDoS-ICMP_Flood", "Mirai-greeth_flood": "Mirai-udpplain"}
     KNOWN_CLASSES = [swap.get(c, c) for c in KNOWN_CLASSES]
@@ -74,19 +79,19 @@ parts = []
 for cls in KNOWN_CLASSES:
     cls_df = known_df[known_df['label'] == cls]
     n      = min(len(cls_df), SAMPLES_PER_CLASS)
-    parts.append(cls_df.sample(n=n, random_state=RANDOM_SEED))
+    parts.append(cls_df.sample(n=n, random_state=args.sample_seed))
     print(f"  {cls:35s}  {len(cls_df):>7,} -> {n:,}")
 known_balanced = pd.concat(parts, ignore_index=True)
 
 # 5. 70/15/15 stratified split
 X_train, X_tmp = train_test_split(
     known_balanced, test_size=VAL_FRAC + TEST_FRAC,
-    stratify=known_balanced['label'], random_state=RANDOM_SEED
+    stratify=known_balanced['label'], random_state=args.sample_seed
 )
 val_frac_of_tmp = VAL_FRAC / (VAL_FRAC + TEST_FRAC)
 X_val, X_test_k = train_test_split(
     X_tmp, test_size=1 - val_frac_of_tmp,
-    stratify=X_tmp['label'], random_state=RANDOM_SEED
+    stratify=X_tmp['label'], random_state=args.sample_seed
 )
 print(f"\nSplit sizes: train={len(X_train):,}  val={len(X_val):,}  "
       f"test_known={len(X_test_k):,}  test_unknown={len(unknown_df):,}")
@@ -99,7 +104,7 @@ X_val   = X_val.copy()
 X_test_k = X_test_k.copy()
 unknown_df = unknown_df.copy()
 
-if args.alt:
+if args.alt or resample:
     # CIC concept thresholds are z-scores of the main split's scaler; reuse it so the concepts
     # keep their raw-unit meaning (the old alternative split re-used main-scaled rows too)
     main_vocab = json.load(open(os.path.join(os.path.dirname(DATA_DIR), "cicr", "vocab.json")))
@@ -130,6 +135,8 @@ vocab = {
     'scaler_mean':      scaler.mean_.tolist(),
     'scaler_scale':     scaler.scale_.tolist(),
 }
+if resample:
+    vocab['sample_seed'] = args.sample_seed
 with open(os.path.join(DATA_DIR, 'vocab.json'), 'w') as f:
     json.dump(vocab, f, indent=2)
 

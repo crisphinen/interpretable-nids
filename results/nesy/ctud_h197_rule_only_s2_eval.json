@@ -1,0 +1,94 @@
+{
+  "dataset": "ctud_h197",
+  "model": "rule_only",
+  "seed": 2,
+  "known_f1": 0.5807042135902856,
+  "test_f1": 0.4691247923261264,
+  "test_f1_per_class": [
+    0.5979073243647235,
+    0.8094670526136557,
+    0.0
+  ],
+  "protocol": "per-class Mahalanobis fit on train; AUROC/TPR on test_known vs unknown; F1/tau on val",
+  "ood_auroc_mahal": 0.9227053000000001,
+  "ood_auroc_energy": 0.4718641799999999,
+  "ood_auroc_comb_avg": 0.82095842,
+  "ood_auroc_comb_max": 0.90402462,
+  "ood_auroc_comb_ada": 0.82095842,
+  "tpr_at_5fpr_mahal": 0.7878,
+  "tpr_at_5fpr_comb_avg": 0.3602,
+  "tau": 1.0934535780110946,
+  "unk_rejection_rate": 0.2512,
+  "known_rejection_rate": 0.023,
+  "mean_crispness": 1.0,
+  "soft_crispness_0.1": 0.9681249260902405,
+  "gate_alpha": NaN,
+  "crispness_per_rule": {
+    "ddos_high_rate": 1.0,
+    "cc_heartbeat_beaconing": 1.0,
+    "benign_single_probe": 1.0,
+    "okiru_low_rate": 1.0,
+    "asymmetric_flood": 1.0,
+    "persistent_connection": 1.0,
+    "incomplete_handshake": 1.0,
+    "ddos_short_burst": 1.0
+  },
+  "editing_results": {
+    "ddos_high_rate": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.6505072116851807,
+      "acc_forced_lo": 0.5688405632972717,
+      "delta_hi": -0.022971034049987793,
+      "delta_lo": -0.10463768243789673
+    },
+    "cc_heartbeat_beaconing": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.47333329916000366,
+      "acc_forced_lo": 0.5429710149765015,
+      "delta_hi": -0.2001449465751648,
+      "delta_lo": -0.130507230758667
+    },
+    "benign_single_probe": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.4876086711883545,
+      "acc_forced_lo": 0.6544202566146851,
+      "delta_hi": -0.18586957454681396,
+      "delta_lo": -0.0190579891204834
+    },
+    "okiru_low_rate": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.6735506653785706,
+      "acc_forced_lo": 0.5467391014099121,
+      "delta_hi": 7.241964340209961e-05,
+      "delta_lo": -0.12673914432525635
+    },
+    "asymmetric_flood": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.6275361776351929,
+      "acc_forced_lo": 0.49550721049308777,
+      "delta_hi": -0.045942068099975586,
+      "delta_lo": -0.1779710352420807
+    },
+    "persistent_connection": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.6071014404296875,
+      "acc_forced_lo": 0.6734782457351685,
+      "delta_hi": -0.06637680530548096,
+      "delta_lo": 0.0
+    },
+    "incomplete_handshake": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.4973188042640686,
+      "acc_forced_lo": 0.44999998807907104,
+      "delta_hi": -0.17615944147109985,
+      "delta_lo": -0.2234782576560974
+    },
+    "ddos_short_burst": {
+      "base_acc": 0.6734782457351685,
+      "acc_forced_hi": 0.6505796909332275,
+      "acc_forced_lo": 0.5688405632972717,
+      "delta_hi": -0.022898554801940918,
+      "delta_lo": -0.10463768243789673
+    }
+  }
+}

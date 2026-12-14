@@ -1,0 +1,13 @@
+{'train': 20000, 'val': 13800, 'test_known': 5000, 'unknown': 6951}
+MLPBaseline {'all': 0.875, 'shared capture': 0.738, 'other capture': 0.941, 'C&C shared': 0.736, 'C&C other': 0.949}
+JointCBM_g0 {'all': 0.825, 'shared capture': 0.73, 'other capture': 0.867, 'C&C shared': 0.73, 'C&C other': 0.916}
+SequentialCBM {'all': 0.873, 'shared capture': 0.785, 'other capture': 0.913, 'C&C shared': 0.785, 'C&C other': 0.952}
+NeSy {'all': 0.904, 'shared capture': 0.81, 'other capture': 0.951, 'C&C shared': 0.809, 'C&C other': 0.911}
+RuleOnly {'all': 0.873, 'shared capture': 0.806, 'other capture': 0.905, 'C&C shared': 0.805, 'C&C other': 0.835}
+                 all  shared capture  other capture  C&C shared  C&C other
+MLPBaseline    0.875           0.738          0.941       0.736      0.949
+JointCBM_g0    0.825           0.730          0.867       0.730      0.916
+SequentialCBM  0.873           0.785          0.913       0.785      0.952
+NeSy           0.904           0.810          0.951       0.809      0.911
+RuleOnly       0.873           0.806          0.905       0.805      0.835
+n: same 10350 other block 21994 C&C shared 10300 C&C other 11695
