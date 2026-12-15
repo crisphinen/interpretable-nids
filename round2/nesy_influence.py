@@ -92,14 +92,14 @@ def analyse(m, X, y, Xtr):
     return out
 
 
-def run(ds, device):
+def run(ds, device, lambdas=None):
     X, y, _ = load_known_split(ds, device, "test_known")
     Xtr, _, _ = load_known_split(ds, device, "train")
     g = torch.Generator(device="cpu").manual_seed(42)
     Xtr = Xtr[torch.randperm(len(Xtr), generator=g)[:20000].to(device)]
     names = None
     res = {}
-    for la in LAMBDAS:
+    for la in (lambdas or LAMBDAS):
         rows = []
         for s in range(5):
             m, _ = load_model(ckpt(ds, s, la), device)
@@ -123,9 +123,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", nargs="+", default=["ctuk", "cicr"])
     ap.add_argument("--device", default="cuda:1")
+    ap.add_argument("--lambdas", nargs="+", default=None, help="subset of the lambda_alpha sweep (TON: 0 only)")
     args = ap.parse_args()
     for ds in args.datasets:
-        run(ds, torch.device(args.device))
+        run(ds, torch.device(args.device), args.lambdas)
 
 
 if __name__ == "__main__":

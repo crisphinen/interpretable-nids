@@ -14,6 +14,7 @@
 # Writes results/nesy/fidelity_{ds}.json.
 #
 # usage: python -m nesy.run_fidelity --datasets ctuk cicr --device cuda
+#        python -m nesy.run_fidelity --datasets ton --device cuda   (lambda_alpha=0 only)
 import argparse, json
 
 import numpy as np
@@ -31,6 +32,9 @@ TARGETS = {  # declared target class per rule (tab:rulebank / tab:rulequality)
     "recon_port_scan": "Recon-PortScan", "vuln_scan": "VulnerabilityScan", "benign_low_rate": "Benign_Final",
     "large_payload_flood": "Benign_Final", "high_entropy_scan": "Recon-PortScan",
     "short_connection_flood": "DDoS-SYN_Flood",
+    "scan_single_probe": "scanning", "scan_no_payload": "scanning", "ddos_slow_persistent": "ddos",
+    "password_short_login": "password", "injection_large_exchange": "injection",
+    "request_response": "injection", "normal_dns_query": "normal", "normal_no_orig_pkts": "normal",
 }
 
 

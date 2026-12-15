@@ -180,6 +180,11 @@ $PY -m round2.explain_flows --datasets ctuk cicr ton --device cpu
 $PY -m round2.label_conflicts --datasets ctuk cicr ton                        # label-conflict ceiling (Section IV-A)
 # NeSy-NIDS on TON_IoT (TON_RULES in nesy/model.py)
 bash round2/run_ton_nesy.sh && $PY -m nesy.run_shared_eval --datasets ton --device cuda
+$PY -m round2.nesy_influence --datasets ton --lambdas 0 --device cuda:0   # TON branch contributions
+$PY -m round2.nesy_wcv --device cuda:0                                       # rule-activation variance vs AUROC, 15 models (Section IV-F)
+$PY -m nesy.run_fidelity --datasets ton --device cuda:0                      # TON rule quality (Supplementary rule-quality table)
+$PY -m nesy.run_rule_init --datasets ton --device cuda:0                     # TON rule quality at the initial thresholds
+$PY -m round2.ton_rule_coverage --device cuda:0                              # TON rule coverage, initial vs learned (Section IV-B)
 # computational cost (Section V)
 $PY -m round2.latency
 ```

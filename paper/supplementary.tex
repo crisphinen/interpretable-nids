@@ -25,17 +25,12 @@
 
 \begin{document}
 
-\title{Supplementary Material for\\ ``Do Interpretable Models Explain IoT Intrusion Decisions?
-An Open-Set Evaluation of Concept Bottlenecks and Neuro-Symbolic Rules''}
+\title{Supplementary Material for\\ ``Evaluating Interpretable Open-Set Intrusion Detection in IoT Networks''}
 \author{Ngari~Crisphine~Macharia and~Ning~Weng}
 \maketitle
 
 \noindent This supplement provides the complete concept and rule definitions, the CTU-IoT-23
-feature derivation, the threshold-gradient derivation, expanded ablations, and per-class and per-family results. It also provides additional robustness analyses, namely the resampled training sets
-(Section~\ref{sec:ci}), the held-out hosts and capture periods (Section~\ref{sec:groups}), every model at the open-set threshold (Section~\ref{sec:openset_supp}),
-the label-conflict check (Section~\ref{sec:prf}) and the capture-period holdout (Section~\ref{sec:period_supp}). Finally, it gives the shared concept vocabulary
-(Section~\ref{sec:shared_vocab}), the NeSy-NIDS branch contributions (Section~\ref{sec:influence}) and
-per-flow explanations (Section~\ref{sec:explain}). The main article presents the
+feature derivation, the threshold-gradient derivation, expanded ablations, and per-class and per-family results. It also gives the resampled training sets (Section~\ref{sec:ci}), held-out hosts and capture periods (Section~\ref{sec:groups}), every model at the open-set threshold (Section~\ref{sec:openset_supp}), the label-conflict check (Section~\ref{sec:prf}), the capture-period holdout (Section~\ref{sec:period_supp}), the shared concept vocabulary (Section~\ref{sec:shared_vocab}), the NeSy-NIDS branch contributions (Section~\ref{sec:influence}) and per-flow explanations (Section~\ref{sec:explain}). The main article presents the
 methods, principal evidence, and limitations supporting the central conclusions. Table,
 figure, and section numbers here are prefixed ``S''; references to the main article use its
 numbering.
@@ -67,9 +62,7 @@ next paragraph shows, it is not evidence that the decision moved onto the rules.
 
 \textbf{Does raising $\alpha$ move the decision onto the rules? No.} A larger gate weight need not
 mean more rule reliance, because the two heads can emit logits of different magnitudes and the
-learned weights can compensate. Section~\ref{sec:influence} measures each branch's contribution to the decision directly. It shows that the neural branch decides almost every known-class prediction at every
-$\lambda_\alpha$. We therefore describe $\alpha$ as the learned rule-head weight in the logit blend,
-not as a measure of how interpretable the decision is. It is also a global scalar gate, so it cannot
+learned weights can compensate. Section~\ref{sec:influence} shows that the neural branch decides almost every known-class prediction at every $\lambda_\alpha$, so $\alpha$ is the rule-head weight in the logit blend, not a measure of interpretability. It is also a global scalar gate, so it cannot
 route individual hard flows to the neural branch. Each point was trained from scratch.
 \section{Concept Leakage and the \texorpdfstring{$\gamma$}{gamma} Ablation}
 \label{sec:leakage}
@@ -234,7 +227,7 @@ $7{,}500$ test flows per attack class from 192.168.1.30 or .31 and $7{,}500$ nor
 \centering\footnotesize
 \caption{CTU address .108 and the two TON\_IoT source-IP holdouts: known-class weighted F1 (five-seed
 mean) and OOD AUROC against the main split's unknown pool (mean$\pm$std, five seeds). 31f: the
-main 31-feature CTU list. TON\_IoT main split: F1 $0.704$--$0.898$, AUROC $0.552$--$0.654$.}
+main 31-feature CTU list. TON\_IoT main split, models of this table: F1 $0.704$--$0.898$, AUROC $0.552$--$0.654$.}
 \label{tab:device2}
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\columnwidth}{!}{%
@@ -441,11 +434,11 @@ CIC & NeSy-NIDS $-$ JointCBM & $-.077$ (5) $[-.097,-.056]$ & $-.170$ (5) $[-.209
 \section{Held-Out Hosts and Capture Periods}
 \label{sec:groups}
 
-Main Section~\ref{M-sec:ood} summarises nine CTU-IoT-23 group splits, and Table~\ref{tab:groups} gives every group. A host split tests on the known-class flows of one infected host and trains and validates on all other addresses. Hosts .1.195--.1.197 have only two or three known classes, so their results rest on fewer classes. Each period has its own hosts, so host and period splits overlap and are not independent. NeSy-NIDS matches the MLP's weighted F1 (difference $0.000$, CI $[-0.032, 0.034]$). Against JointCBM it also gains in TPR ($+0.147$, CI $[0.030, 0.264]$).
+Main Section~\ref{M-sec:ood} summarises nine CTU-IoT-23 group splits, and Table~\ref{tab:groups} gives every group. A host split tests on the known-class flows of one infected host and trains and validates on all other addresses. Hosts .1.195--.1.197 have only two or three known classes, so their results rest on fewer classes.  Over the six hosts, NeSy-NIDS matches the MLP's weighted F1 (difference $+0.009$, CI $[-0.030, 0.054]$). Against JointCBM it also gains in TPR ($+0.176$, CI $[0.045, 0.306]$).
 
 \begin{table}[!htb]
 \centering\footnotesize
-\caption{OOD AUROC on the nine CTU-IoT-23 group splits (five-seed means; hosts by address suffix). $\Delta$: difference from the MLP with 95\% CI. $n$: groups with $\Delta{>}0$.}
+\caption{OOD AUROC on the nine CTU-IoT-23 group splits (five-seed means; hosts by address suffix). Mean, $\Delta$ (difference from the MLP, 95\% CI) and $n$ (hosts with $\Delta{>}0$) are over the six hosts.}
 \label{tab:groups}
 \setlength{\tabcolsep}{1.5pt}
 \resizebox{\columnwidth}{!}{%
@@ -456,15 +449,15 @@ Main Section~\ref{M-sec:ood} summarises nine CTU-IoT-23 group splits, and Table~
 Model & 100.108 & 100.111 & 1.195 & 1.196 & 1.197 & 1.198 & Jul & Sep & Dec & Mean & $\Delta$ [95\% CI] & $n$ \\
 \midrule
 MLP & .55 & .22 & .35 & .51 & .83 & .53 & .55 & .19 & .73 & .50 & -- & -- \\
-JointCBM $\gamma{=}0$ & .60 & .21 & .46 & .44 & .76 & .74 & .61 & .25 & .74 & .53 & $+.037$ $[-.021, +.100]$ & 6 \\
-SequentialCBM & .75 & .17 & .66 & .74 & .84 & .86 & .84 & .08 & .57 & .61 & $+.118$ $[-.006, +.233]$ & 6 \\
-HybridCBM & .62 & .21 & .58 & .57 & .86 & .82 & .73 & .15 & .60 & .57 & $+.076$ $[-.009, +.163]$ & 6 \\
-Post-hoc CBM & .57 & .13 & .66 & .63 & .84 & .75 & .71 & .08 & .57 & .55 & $+.052$ $[-.045, +.153]$ & 6 \\
-NeSy-NIDS & .91 & .28 & .74 & .60 & .88 & .84 & .91 & .22 & .77 & .69 & $+.190$ $[+.090, +.294]$ & 9 \\
-NeSy ($\alpha$-reg) & .91 & .28 & .73 & .60 & .90 & .85 & .91 & .20 & .75 & .68 & $+.185$ $[+.084, +.289]$ & 9 \\
-Rule-only & .89 & .19 & .74 & .51 & .92 & .77 & .89 & .19 & .69 & .64 & $+.149$ $[+.042, +.262]$ & 6 \\
-DT & .59 & .17 & .39 & .41 & .66 & .40 & .52 & .15 & .68 & .44 & $-.054$ $[-.097, -.010]$ & 2 \\
-RF & .61 & .33 & .69 & .34 & .89 & .41 & .61 & .31 & .62 & .53 & $+.038$ $[-.054, +.137]$ & 6 \\
+JointCBM $\gamma{=}0$ & .60 & .21 & .46 & .44 & .76 & .74 & .61 & .25 & .74 & .53 & $+.035$ $[-.047, +.125]$ & 3 \\
+SequentialCBM & .75 & .17 & .66 & .74 & .84 & .86 & .84 & .08 & .57 & .67 & $+.173$ $[+.053, +.284]$ & 5 \\
+HybridCBM & .62 & .21 & .58 & .57 & .86 & .82 & .73 & .15 & .60 & .61 & $+.112$ $[+.027, +.209]$ & 5 \\
+Post-hoc CBM & .57 & .13 & .66 & .63 & .84 & .75 & .71 & .08 & .57 & .59 & $+.097$ $[-.011, +.211]$ & 5 \\
+NeSy-NIDS & .91 & .28 & .74 & .60 & .88 & .84 & .91 & .22 & .77 & .71 & $+.213$ $[+.103, +.331]$ & 6 \\
+NeSy ($\alpha$-reg) & .91 & .28 & .73 & .60 & .90 & .85 & .91 & .20 & .75 & .71 & $+.213$ $[+.105, +.330]$ & 6 \\
+Rule-only & .89 & .19 & .74 & .51 & .92 & .77 & .89 & .19 & .69 & .67 & $+.172$ $[+.041, +.303]$ & 4 \\
+DT & .59 & .17 & .39 & .41 & .66 & .40 & .52 & .15 & .68 & .44 & $-.060$ $[-.124, +.006]$ & 2 \\
+RF & .61 & .33 & .69 & .34 & .89 & .41 & .61 & .31 & .62 & .55 & $+.047$ $[-.078, +.179]$ & 4 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -727,7 +720,7 @@ normal\_no\_orig\_pkts      & normal    & src\_pkts${<}0.5$ \\
 five seeds). Cov.: fraction of flows activating the rule. Prec.: fraction of activating flows
 in the rule's dominant class. Target prec.: fraction in the rule's declared target class
 (Table~\ref{tab:rulebank}), seed std in parentheses. Init.: target precision at the expert
-initial thresholds, before training. Thr.: relative std of the learned threshold across seeds.}
+initial thresholds, before training. Thr.: relative std of the learned threshold across seeds. --: the rule fires on no flow in any seed. A seed on which a rule never fires counts as precision 0.}
 \label{tab:rulequality}
 \setlength{\tabcolsep}{4pt}
 \resizebox{\columnwidth}{!}{%
@@ -754,6 +747,16 @@ benign\_low\_rate & 0.70 & Mirai & 0.28 & Benign & 0.28 (0.02) & 0.26 & 2.90 \\
 large\_payload\_flood & 0.06 & Benign & 0.59 & Benign & 0.59 (0.06) & 0.67 & 1.91 \\
 high\_entropy\_scan & 0.00 & Recon & 0.46 & Recon & 0.46 (0.05) & 0.44 & 0.42 \\
 short\_connection\_flood & 0.29 & DDoS-SYN & 0.63 & DDoS-SYN & 0.63 (0.09) & 0.80 & 0.55 \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{TON\_IoT}} \\
+scan\_single\_probe & 0.00 & -- & -- & scanning & -- & 0.57 & 0.55 \\
+scan\_no\_payload & 0.00 & -- & -- & scanning & -- & 0.47 & 0.37 \\
+ddos\_slow\_persistent & 0.44 & DDoS & 0.45 & DDoS & 0.45 (0.39) & 0.86 & 2.88 \\
+password\_short\_login & 0.34 & normal & 0.09 & password & 0.09 (0.11) & 0.62 & 1.05 \\
+injection\_large\_exchange & 0.00 & DDoS & 0.92 & injection & 0.08 (0.00) & 0.77 & 0.29 \\
+request\_response & 0.00 & normal & 0.98 & injection & 0.00 (0.01) & 0.52 & 1.14 \\
+normal\_dns\_query & 0.05 & normal & 0.73 & normal & 0.73 (0.18) & 0.58 & 3.24 \\
+normal\_no\_orig\_pkts & 0.79 & password & 0.16 & normal & 0.15 (0.08) & 0.88 & 8.54 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -813,17 +816,18 @@ training vectors) \\
 \caption{NeSy-NIDS OOD AUROC by scorer (mean over five seeds, standard deviation in parentheses). Mahalanobis, Hamming and Jaccard score the binary rule vector. Energy scores the logits, and Comb.\ is their $z$-normalised average. Bold: highest observed mean per dataset.}
 \label{tab:scorer}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{llcc}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccc}
 \toprule
-Scorer & Space & CTU-IoT-23 & CIC-IoT-2023 \\
+Scorer & Space & CTU-IoT-23 & CIC-IoT-2023 & TON\_IoT \\
 \midrule
-Mahalanobis (per-class) & activations & \textbf{0.904} (.014) & 0.647 (.027) \\
-Hamming to centroid     & activations & 0.858 (.008) & 0.640 (.006) \\
-Jaccard to centroid     & activations & 0.888 (.006) & 0.633 (.010) \\
-Energy                  & logits      & 0.460 (.077) & 0.721 (.032) \\
-Mahalanobis $+$ Energy  & both        & 0.654 (.103) & \textbf{0.743} (.020) \\
+Mahalanobis (per-class) & activations & \textbf{0.904} (.014) & 0.647 (.027) & 0.490 (.027) \\
+Hamming to centroid     & activations & 0.858 (.008) & 0.640 (.006) & 0.489 (.025) \\
+Jaccard to centroid     & activations & 0.888 (.006) & 0.633 (.010) & 0.490 (.026) \\
+Energy                  & logits      & 0.460 (.077) & 0.721 (.032) & \textbf{0.579} (.072) \\
+Mahalanobis $+$ Energy  & both        & 0.654 (.103) & \textbf{0.743} (.020) & 0.578 (.067) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Leave-Family-Out Scorer Selection}
@@ -1129,14 +1133,12 @@ $\lambda{=}1.0$ & 0.703 (.013) & 0.704 (.005) & 0.700 (.007) & 0.8184 & 0.975 \\
 \section{Label Conflicts}
 \label{sec:prf}
 
-Main Section~\ref{M-sec:acc} gives the CTU-IoT-23 check. There, $43\%$ of known test flows share their exact feature vector with another class, which caps accuracy at $0.935$. On
+Main Section~\ref{M-sec:acc} gives the CTU-IoT-23 check. On
 CIC-IoT-2023 only $0.03\%$ of test flows conflict ($36{,}933$ of $37{,}500$ test vectors are
 distinct), so its $0.82$ is a model limit, mostly confusion among Recon-PortScan, VulnerabilityScan
 and Benign. On TON\_IoT $13\%$ of test flows conflict. Known-class accuracy / macro precision / F1
 there: MLP $0.877/0.880/0.876$ (two of five seeds at $0.83$), JointCBM $\gamma{=}0$--$1.0$
-$0.880$--$0.898/0.884$--$0.900/0.879$--$0.898$, SequentialCBM $0.717/0.715/0.704$, HybridCBM
-$0.898/0.902/0.897$, Post-hoc CBM $0.752/0.748/0.741$, DT $0.981/0.981/0.981$, RF
-$0.979/0.979/0.979$.
+$0.880$--$0.898/0.884$--$0.900/0.879$--$0.898$, SequentialCBM $0.717/0.715/0.704$, HybridCBM $0.898/0.902/0.897$, Post-hoc CBM $0.752/0.748/0.741$, NeSy-NIDS $0.906/0.909/0.906$, rule-only model $0.388/0.492/0.334$, 1D-CNN $0.773/0.814/0.770$, LSTM $0.776/0.805/0.771$, DT $0.981/0.981/0.981$, RF $0.979/0.979/0.979$.
 \section{Capture-Period Holdout}
 \label{sec:period_supp}
 
@@ -1189,7 +1191,7 @@ RF                      & .67 & 11 & .83 & .74 & .60 & 92 & .44 & .77 & .65 & 24
 
 The eight TON\_IoT concepts (main Table~\ref{M-tab:concepts}) read only Zeek connection fields:
 duration, packets in each direction, connection state and service. CTU-IoT-23 flows are Zeek
-connection records with the same fields, so the same definitions and thresholds apply. A missing duration counts as 0 on both, as in the TON\_IoT release. CIC-IoT-2023 computes same-named features over packet windows (C\&C-HeartBeat inter-arrival time is about $1.8$\,s in CTU and milliseconds in CIC), so it is excluded. We retrained every CBM on CTU-IoT-23 with the shared vocabulary (five seeds). Three shared concepts barely vary on CTU,
+connection records with the same fields, so the same definitions and thresholds apply. A missing duration counts as 0 on both, as in the TON\_IoT release. CIC-IoT-2023 computes same-named features over packet windows (the median inter-arrival time is $1.8$\,s for CTU C\&C-HeartBeat flows but about $1$\,ms across CIC-IoT-2023), so it is excluded. We retrained every CBM on CTU-IoT-23 with the shared vocabulary (five seeds). Three shared concepts barely vary on CTU,
 whose known flows are almost all unanswered SYNs (\textit{is\_incomplete\_handshake} ${\approx}1$,
 \textit{is\_responsive} and \textit{is\_web\_service} ${\approx}0$).
 
@@ -1220,10 +1222,9 @@ JointCBM vs.\ bottleneck AUROC & $0.823$ vs.\ $0.561$ & $0.826$ vs.\ $0.561$ & $
 \section{NeSy-NIDS Branch Contributions and Rule Interventions}
 \label{sec:influence}
 
-The deployed logits are $\mathbf{l}{=}R{+}N$, with rule part $R{=}\alpha\,\mathbf{l}_{\mathrm{rule}}$ and neural part $N{=}(1{-}\alpha)\,\mathbf{l}_{\mathrm{neural}}$. For the predicted class $c_1$ and the runner-up $c_2$, we split the margin into a rule part $R_{c_1}{-}R_{c_2}$ and a neural part $N_{c_1}{-}N_{c_2}$. We report the rule
+Main Section~\ref{M-sec:fidelity} splits the margin between the predicted and runner-up classes into a rule part $r$ and a neural part $n$. We report the rule
 part's mean share $|r|/(|r|{+}|n|)$ and the share of flows where it is the larger part. Three interventions set all rule activations to 0, replace the rule part by its mean over training flows, or remove the neural branch, leaving the rule-only head. A fourth flips single rule activations per flow. Each is scored by the share of known test predictions that change. Table~\ref{tab:influence} gives the five-seed means across the
-$\lambda_\alpha$ sweep. Known-class F1 is constant across the sweep ($0.933$ CTU, $0.819$--$0.820$
-CIC).
+$\lambda_\alpha$ sweep. Known-class F1 is constant across the sweep ($0.933$ CTU, $0.819$--$0.820$ CIC). TON\_IoT was run at $\lambda_\alpha{=}0$ only (F1 $0.906$).
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1248,6 +1249,8 @@ CIC & 0.1  & 0.86 & 0.672 & 17.3 & 4.5 & 6 & 2.24 & 2.62 & 47.4 & 20.3 \\
 CIC & 0.2  & 0.90 & 0.659 & 15.3 & 3.3 & 5 & 2.48 & 3.06 & 47.0 & 21.4 \\
 CIC & 0.5  & 0.93 & 0.660 & 18.4 & 5.4 & 3 & 2.23 & 3.03 & 48.2 & 22.4 \\
 CIC & 1.0  & 0.95 & 0.673 & 20.5 & 9.4 & 3 & 2.87 & 3.22 & 45.5 & 23.2 \\
+\midrule
+TON & 0    & 0.07 & 0.490 & 1.1 & 0.1 & 3517 & 0.02 & 0.00 & 79.2 & 0.03 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -1275,12 +1278,10 @@ HybridCBM             & $0.00$ & $0.76$ & 1 & $0.19$ & $0.63$ & 3 & $0.16$ & $0.
 \label{sec:explain}
 
 \textbf{Decompositions.} SequentialCBM's classifier is linear in its eight concepts, so its margin over the runner-up splits exactly into one term per concept plus a bias.
-NeSy-NIDS's margin splits into one term per rule, a rule bias and one neural term. The per-class
-Mahalanobis score splits into one term per concept or rule, $\delta_j(\Sigma^{-1}\delta)_j$ with
-$\delta$ the difference from the nearest class mean. The terms sum to the score but include
+NeSy-NIDS's margin splits into one term per rule, a rule bias and one neural term. The Mahalanobis terms of main Section~\ref{M-sec:fidelity} sum to the score but include
 covariance cross-products, so a term can be negative or exceed the score. For each flow, we report the predicted and declared concepts and the smallest set of concept flips that changes the class (all 256 patterns). We also report the terms that carry the distance past $\tau$.
 
-\textbf{Two rejected CTU flows (seed 0).} SequentialCBM predicts Benign for an \emph{Attack} flow, with margin $1.21$ over Okiru, almost all from \textit{is\_persistent} ($+1.29$, predicted $0.65$, declared 1). Setting it to 0 changes the class to Okiru. Its distance to the Benign mean ($57$, $\tau{=}29.8$) comes mostly from \textit{is\_persistent} ($78\%$, Benign mean $0.13$), so the rejection reads ``persistent, unlike known Benign traffic''. NeSy-NIDS predicts C\&C-HeartBeat for a \emph{C\&C-HeartBeat-Attack} flow with margin $0.79$, of which the rules contribute $-0.07$. Its distance to the class mean ($180$, $\tau{=}19.9$) comes from \texttt{asymmetric\_flood} ($47\%$) and \texttt{benign\_single\_probe} ($42\%$). Each fires on about half of the class's flows but not on this one. The rules thus state this rejection in feature terms, not the class decision.
+\textbf{Two rejected CTU flows (seed 0).} SequentialCBM predicts Benign for an \emph{Attack} flow, with margin $1.21$ over Okiru, almost all from \textit{is\_persistent} ($+1.29$, predicted $0.65$, declared 1). Setting it to 0 changes the class to Okiru. Its distance to the Benign mean ($57$, $\tau{=}29.8$) comes mostly from \textit{is\_persistent} ($78\%$, Benign mean $0.13$), so the rejection reads ``persistent, unlike known Benign traffic''. NeSy-NIDS predicts C\&C-HeartBeat for the \emph{C\&C-HeartBeat-Attack} flow of main Section~\ref{M-sec:fidelity} with margin $0.79$, of which the rules contribute only $-0.07$. The rules thus state its rejection in feature terms, not the class decision.
 
 \textbf{Aggregate checks.} Over all rejected unknown flows (main Section~\ref{M-sec:fidelity}), the largest term is true of the flow for $89$--$93\%$ of flows. For NeSy-NIDS, it carries $62\%$ (CTU) and $88\%$ (CIC) of the distance.
 
