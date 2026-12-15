@@ -1151,8 +1151,8 @@ remain for training and validation. Features are re-selected on each fold's trai
 The main-list control gives the same picture, with weighted F1 $0.12$--$0.70$
 for the neural models and known rejection $3$--$100\%$. Its largest changes are DT F1 on Jul 2018 ($0.85\to0.54$) and JointCBM's Dec 2018 AUROC ($0.78\to0.58$). 
 \textbf{Resetting $\tau$.} Resetting $\tau$ on 2\% instead of 10\% of the held-out period's known
-flows changes equal-family recall by at most $0.12$ (MLP on Sep 2018, $0.23$ against $0.11$). Known rejection then stays at $4.5$--$6.5\%$. With $\tau$ reset on 10\%, recall of the Dec 2018 period's own
-$6{,}805$ unknown flows (mostly C\&C) is $0.02$--$0.28$.
+flows changes equal-family recall by at most $0.12$ (MLP on Sep 2018, $0.23$ against $0.11$). Known rejection then stays at $4.5$--$6.5\%$. With $\tau$ reset on 10\%, recall of the
+$6{,}805$ in-period unknown flows (mostly C\&C) is $0.02$--$0.28$.
 
 \textbf{Remedies.} Refitting the scorer with true labels changes mean equal-family recall by at most $0.05$. Final-layer retraining raises SequentialCBM's mean weighted F1 from $0.35$ to $0.47$. Retraining the RF on the same flows gives $0.89$. A 2\% slice gives nearly the same results. Training on both other periods (class sizes fixed) gives MLP weighted F1 $0.57$, $0.33$ and $0.42$ on the Jul, Sep and Dec 2018 folds. One period gives $0.12$--$0.55$, $0.23$--$0.49$ and $0.12$--$0.40$.
 
