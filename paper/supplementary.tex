@@ -1199,7 +1199,7 @@ whose known flows are almost all unanswered SYNs (\textit{is\_incomplete\_handsh
 \centering\footnotesize
 \caption{CTU-IoT-23 with its own and with the shared vocabulary, and TON\_IoT (five seeds).
 Eq.-fam AUROC and recall at $\tau$ for MLP / JointCBM $\gamma{=}0$ / HybridCBM / SequentialCBM.
-Bottleneck: JointCBM against the same 8 units trained without concept labels (paper protocol).}
+Bottleneck: JointCBM against the same 8 units trained without concept labels (paper protocol). Lower rows (Section~\ref{sec:cross_corpus}): F1 in the same model order, trained on the column's corpus and tested on the other.}
 \label{tab:shared_vocab}
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\columnwidth}{!}{%
@@ -1215,9 +1215,15 @@ Changed by declared concepts, Seq.\ / Hybrid & $0.1\%$ / $0\%$ & $0.1\%$ / $0\%$
 Eq.-fam AUROC & .948/.818/.664/.746 & .948/.923/.876/.847 & .595/.653/.626/.615 \\
 Eq.-fam recall at $\tau$ & .88/.51/.35/.49 & .88/.74/.66/.66 & .13/.06/.02/.02 \\
 JointCBM vs.\ bottleneck AUROC & $0.823$ vs.\ $0.561$ & $0.826$ vs.\ $0.561$ & $0.650$ vs.\ $0.544$ \\
+\midrule
+F1 on the other corpus & -- & .32/.25/.25/.25 & .72/.57/.72/.33 \\
+\quad after 50 local labels & -- & .64/.27/.68/.31 & .76/.72/.89/.33 \\
+Pattern lookup F1, own / other & -- & $0.95$ / $0.26$ & $0.92$ / $0.33$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\textbf{Transfer between the two corpora.}\label{sec:cross_corpus} We trained each model on the benign and DDoS flows of one corpus and tested it on the other, using only the 28 connection fields both record (\texttt{round2/cross\_corpus.py}, three seeds). An RF on the same inputs scored $0.25$ and $0.27$ across corpora. NeSy-NIDS is excluded because its rules read features that TON\_IoT lacks.
 
 \section{NeSy-NIDS Branch Contributions and Rule Interventions}
 \label{sec:influence}
@@ -1255,24 +1261,6 @@ TON & 0    & 0.07 & 0.490 & 1.1 & 0.1 & 3517 & 0.02 & 0.00 & 79.2 & 0.03 \\
 \end{tabular}}
 \end{table}
 
-\begin{table}[!t]
-\centering\footnotesize
-\caption{Feature swaps (five seeds, concept medians). Follows: concept follows a defining-feature swap. Other: concept changes under an other-input swap. $n$: concepts that follow in most swaps.}
-\label{tab:swap}
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lccccccccc@{}}
-\toprule
-& \multicolumn{3}{c}{CTU (6 concepts)} & \multicolumn{3}{c}{CIC (8)} & \multicolumn{3}{c}{TON\_IoT (8)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-Model & Follows & Other & $n$ & Follows & Other & $n$ & Follows & Other & $n$ \\
-\midrule
-SequentialCBM         & $0.02$ & $0.77$ & 1 & $0.38$ & $0.44$ & 2 & $0.24$ & $0.17$ & 3 \\
-JointCBM $\gamma{=}0$ & $0.01$ & $0.76$ & 0 & $0.14$ & $0.58$ & 2 & $0.17$ & $0.23$ & 3 \\
-HybridCBM             & $0.00$ & $0.76$ & 1 & $0.19$ & $0.63$ & 3 & $0.16$ & $0.21$ & 3 \\
-\bottomrule
-\end{tabular}}
-\end{table}
 
 \section{Per-Flow Explanations and Concept Inputs}
 \label{sec:explain}
@@ -1281,12 +1269,10 @@ HybridCBM             & $0.00$ & $0.76$ & 1 & $0.19$ & $0.63$ & 3 & $0.16$ & $0.
 NeSy-NIDS's margin splits into one term per rule, a rule bias and one neural term. The Mahalanobis terms of main Section~\ref{M-sec:fidelity} sum to the score but include
 covariance cross-products, so a term can be negative or exceed the score. For each flow, we report the predicted and declared concepts and the smallest set of concept flips that changes the class (all 256 patterns). We also report the terms that carry the distance past $\tau$.
 
-\textbf{Two rejected CTU flows (seed 0).} SequentialCBM predicts Benign for an \emph{Attack} flow, with margin $1.21$ over Okiru, almost all from \textit{is\_persistent} ($+1.29$, predicted $0.65$, declared 1). Setting it to 0 changes the class to Okiru. Its distance to the Benign mean ($57$, $\tau{=}29.8$) comes mostly from \textit{is\_persistent} ($78\%$, Benign mean $0.13$), so the rejection reads ``persistent, unlike known Benign traffic''. NeSy-NIDS predicts C\&C-HeartBeat for the \emph{C\&C-HeartBeat-Attack} flow of main Section~\ref{M-sec:fidelity} with margin $0.79$, of which the rules contribute only $-0.07$. The rules thus state its rejection in feature terms, not the class decision.
-
+\textbf{A rejected CTU flow (seed 0).} SequentialCBM predicts Benign for an \emph{Attack} flow, with margin $1.21$ over Okiru, almost all from \textit{is\_persistent} ($+1.29$, predicted $0.65$, declared 1). Setting it to 0 changes the class to Okiru. Its distance to the Benign mean ($57$, $\tau{=}29.8$) comes mostly from \textit{is\_persistent} ($78\%$, Benign mean $0.13$), so the rejection reads ``persistent, unlike known Benign traffic''. 
 \textbf{Aggregate checks.} Over all rejected unknown flows (main Section~\ref{M-sec:fidelity}), the largest term is true of the flow for $89$--$93\%$ of flows. For NeSy-NIDS, it carries $62\%$ (CTU) and $88\%$ (CIC) of the distance.
 
-\textbf{Feature swaps.} For each concept and 3{,}000 known test flows, we copy from an opposite-concept training flow either (a) its defining features or (b) every input that defines no concept. Table~\ref{tab:swap} reports how often the predicted concept follows (a) and
-changes under (b). Two CTU concepts lose their inputs to feature selection and are excluded.
+\textbf{Feature swaps.} For each concept and 3{,}000 known test flows, we copy from an opposite-concept training flow either (a) its defining features or (b) every input that defines no concept. Over concepts (medians, five seeds), the predicted concept followed (a) for $0.00$--$0.02$ of CTU flows and changed under (b) for $0.76$--$0.77$. On CIC-IoT-2023 these rates were $0.14$--$0.38$ and $0.44$--$0.63$, and on TON\_IoT $0.16$--$0.24$ and $0.17$--$0.23$. Two CTU concepts lose their inputs to feature selection and are excluded.
 
 
 
