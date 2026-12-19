@@ -26,6 +26,8 @@ CTU_DIRS.update({n: f"data/{n}" for n in ("ctud_h198", "ctud_o_h198", "ctud_h111
 CTU_DIRS.update({f"ctud{o}_h{h}": f"data/ctud{o}_h{h}" for h in (195, 196, 197) for o in ("", "_o")})
 # ctup_<period> - capture-period holdout, 06_make_kfs_splits.py --split period --holdout-period <period>
 CTU_DIRS.update({f"ctup{o}_{p}": f"data/ctup{o}_{p}" for p in ("jul18", "sep18", "dec18") for o in ("", "_o")})
+# ctup{o}_s_<period> - the same holdout with train/val only from the two other named periods (--strict-periods)
+CTU_DIRS.update({f"ctup{o}_s_{p}": f"data/ctup{o}_s_{p}" for p in ("jul18", "sep18", "dec18") for o in ("", "_o")})
 # ctup{o}_b_<held-out>_<training> - training breadth (round 3, reviewer 2 question 8): test on one period,
 # train on one other period or on both (equal flows per class in all three; 06_make_kfs_splits.py
 # --split period --train-periods ... --class-n N)

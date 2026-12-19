@@ -169,6 +169,14 @@ $PY -m round2.period_recalibrate --device cpu                                  #
 $PY -m round2.period_adapt --device cuda:0                                     # Table VIII refit recall, Own column
 $PY -m round2.period_breadth --device cpu                                      # training on two periods
 $PY -m round2.group_summary                                                    # six hosts, three periods
+# the same folds trained only on the two other periods (Section IV-D, strict check); writes *_strict.json
+for p in jul18 sep18 dec18; do $PY 06_make_kfs_splits.py --split period --holdout-period $p --strict-periods --tag _s_$p; done
+PYTHON=$PY bash round2/run_resample_queue.sh cuda:0 ctup_s_jul18 ctup_s_sep18 ctup_s_dec18 ctup_o_s_jul18 ctup_o_s_sep18 ctup_o_s_dec18
+$PY -m round2.table1_tie --datasets ctup_s_jul18 ctup_s_sep18 ctup_s_dec18 --device cpu --lenient PostHocCBM
+$PY -m round2.period_holdout --strict --device cpu
+$PY -m round2.period_recalibrate --strict --device cpu
+$PY -m round2.period_adapt --strict --device cuda:0
+$PY -m round2.group_summary --strict
 # capture overlap of the main CTU split (Section IV-B)
 $PY round2/capture_overlap.py && $PY round2/capture_auroc_resample.py cpu
 # why unknown attacks are missed (Section IV-C, Table VII) and the alignment test

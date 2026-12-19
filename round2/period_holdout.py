@@ -3,7 +3,9 @@
 # The merged CTU table has no capture name; each IoT-23 recording period is a contiguous block of
 # timestamps with its own infected devices, and three periods hold all four known classes (jul18,
 # sep18, dec18; 06_make_kfs_splits.py --split period). Each fold tests on one period's known flows and
-# trains on the other periods, so no capture of the test period contributes training flows.
+# trains on all flows outside it, so no capture of the test period contributes training flows. These include
+# recordings outside the three periods, for dec18 mostly from the same devices; --strict scores the folds
+# ctup_s_<p>, trained on the two other periods only (06_make_kfs_splits.py --strict-periods).
 #
 # Per fold (ctup_<p>: features re-selected on the fold's training rows; ctup_o_<p>: the main split's
 # 31-feature list), from results/round2/openset_all_<ds>.json (round2/run_resamples.sh post):
@@ -88,15 +90,17 @@ def period_unknown(ds, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--strict", action="store_true", help="folds ctup_s_<p>, ctup_o_s_<p>; writes period_holdout_strict.json")
     args = ap.parse_args()
+    st = "_s" if args.strict else ""
     device = torch.device(args.device)
     out = {"overlap": {}, "folds": {}}
-    for ds in ["ctuk", "ctud_h108", "ctud_h111", "ctud_h198"] + [f"ctup{o}_{p}" for o in ("", "_o") for p in PERIODS]:
+    for ds in ["ctuk", "ctud_h108", "ctud_h111", "ctud_h198"] + [f"ctup{o}{st}_{p}" for o in ("", "_o") for p in PERIODS]:
         if not (data_dir(ds) / "vocab.json").exists():
             continue
         out["overlap"][ds] = overlap(ds)
         print(f"[{ds}] known test flows whose vector occurs in same-class training: {out['overlap'][ds]['all']:.3f}")
-    for ds in [f"ctup{o}_{p}" for o in ("", "_o") for p in PERIODS]:
+    for ds in [f"ctup{o}{st}_{p}" for o in ("", "_o") for p in PERIODS]:
         f = OUT / f"openset_all_{ds}.json"
         if not f.exists():
             print(f"  missing {f.name}"); continue
@@ -115,10 +119,10 @@ def main():
             continue
         cells = []
         for p in PERIODS:
-            o = out["folds"].get(f"ctup_{p}", {}).get("models", {}).get(m)
+            o = out["folds"].get(f"ctup{st}_{p}", {}).get("models", {}).get(m)
             cells.append(f"{o['w_f1'][0]:.3f} {100 * o['known_rej'][0]:5.1f}% {o['eqfam_auroc'][0]:.3f}" if o else "-")
         print(f"{m:14s} {main_d[m]['w_f1'][0]:6.3f} " + " ".join(f"{c:>22s}" for c in cells))
-    dump("period_holdout.json", out)
+    dump(f"period_holdout{'_strict' * args.strict}.json", out)
 
 
 if __name__ == "__main__":

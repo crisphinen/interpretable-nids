@@ -1,0 +1,64 @@
+  Train: (58574, 31), Val: (12552, 31)
+  Features: 31, Classes: 4, Concepts: 8
+[ctup_o_s_dec18] DT depth=5 F1=0.4126 AUROC=0.727 TPR=0.264
+[ctup_o_s_dec18] RF s0 F1=0.4094 AUROC=0.651 TPR=0.376
+[ctup_o_s_dec18] RF s1 F1=0.4126 AUROC=0.649 TPR=0.377
+[ctup_o_s_dec18] RF s2 F1=0.4094 AUROC=0.646 TPR=0.362
+[ctup_o_s_dec18] RF s3 F1=0.4094 AUROC=0.647 TPR=0.376
+[ctup_o_s_dec18] RF s4 F1=0.4126 AUROC=0.649 TPR=0.376
+[ctup_o_s_dec18] PostHocCBM s0 F1=0.1825 AUROC=0.508 TPR=0.090
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctup_o_s_dec18] PostHocCBM s1 F1=0.1869 AUROC=0.641 TPR=0.329
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctup_o_s_dec18] PostHocCBM s2 F1=0.1873 AUROC=0.625 TPR=0.073
+[ctup_o_s_dec18] PostHocCBM s3 F1=0.1896 AUROC=0.625 TPR=0.082
+[ctup_o_s_dec18] PostHocCBM s4 F1=0.1685 AUROC=0.547 TPR=0.044
+  ctup_o_s_dec18 DT         F1=0.4126 AUROC=0.727±0.000 TPR=0.264±0.000
+  ctup_o_s_dec18 RF         F1=0.4106 AUROC=0.648±0.002 TPR=0.373±0.006
+  ctup_o_s_dec18 PostHocCBM F1=0.1830 AUROC=0.589±0.052 TPR=0.124±0.104
+  [ctup_o_s_dec18] nesy main s0: AUROC 0.6439 TPR 0.0387 energy 0.3136
+  [ctup_o_s_dec18] nesy a0.1 s0: AUROC 0.7044 TPR 0.4874 energy 0.3461
+  [ctup_o_s_dec18] nesy main s1: AUROC 0.6059 TPR 0.0266 energy 0.4945
+  [ctup_o_s_dec18] nesy a0.1 s1: AUROC 0.5962 TPR 0.0267 energy 0.4548
+  [ctup_o_s_dec18] nesy main s2: AUROC 0.5980 TPR 0.0373 energy 0.4276
+  [ctup_o_s_dec18] nesy a0.1 s2: AUROC 0.7655 TPR 0.0500 energy 0.3509
+  [ctup_o_s_dec18] nesy main s3: AUROC 0.6572 TPR 0.0420 energy 0.4280
+  [ctup_o_s_dec18] nesy a0.1 s3: AUROC 0.6634 TPR 0.0388 energy 0.5335
+  [ctup_o_s_dec18] nesy main s4: AUROC 0.5855 TPR 0.0224 energy 0.6328
+  [ctup_o_s_dec18] nesy a0.1 s4: AUROC 0.5811 TPR 0.0255 energy 0.5028
+  [ctup_o_s_dec18] rule_only main s0: AUROC 0.6128 TPR 0.1989 energy 0.3803
+  [ctup_o_s_dec18] rule_only main s1: AUROC 0.6143 TPR 0.0030 energy 0.5834
+  [ctup_o_s_dec18] rule_only main s2: AUROC 0.5964 TPR 0.0434 energy 0.4648
+  [ctup_o_s_dec18] rule_only main s3: AUROC 0.5859 TPR 0.0030 energy 0.6004
+  [ctup_o_s_dec18] rule_only main s4: AUROC 0.5941 TPR 0.0029 energy 0.4435
+[ctup_o_s_dec18] MLPBaseline    n=5 | wF1=0.4089 mP=0.354 mR=0.500 mF1=0.409 acc=0.500 | rej=32.2% unk recall pooled=0.766 eqfam=0.914 (1%: 0.774) unk prec=0.768 macroF1(C+1)=0.426 eqfam AUROC=0.737 | paper rule: rej=32.2% pooled=0.766 eqfam=0.914
+[ctup_o_s_dec18] JointCBM_g0    n=5 | wF1=0.4048 mP=0.444 mR=0.490 mF1=0.405 acc=0.490 | rej=32.5% unk recall pooled=0.557 eqfam=0.549 (1%: 0.383) unk prec=0.703 macroF1(C+1)=0.371 eqfam AUROC=0.664 | paper rule: rej=32.5% pooled=0.557 eqfam=0.549
+[ctup_o_s_dec18] JointCBM_g0.1  n=5 | wF1=0.4143 mP=0.502 mR=0.498 mF1=0.414 acc=0.498 | rej=30.1% unk recall pooled=0.485 eqfam=0.445 (1%: 0.262) unk prec=0.710 macroF1(C+1)=0.357 eqfam AUROC=0.627 | paper rule: rej=30.1% pooled=0.485 eqfam=0.445
+[ctup_o_s_dec18] JointCBM_g0.5  n=5 | wF1=0.4101 mP=0.543 mR=0.496 mF1=0.410 acc=0.496 | rej=34.3% unk recall pooled=0.528 eqfam=0.483 (1%: 0.233) unk prec=0.683 macroF1(C+1)=0.361 eqfam AUROC=0.577 | paper rule: rej=34.3% pooled=0.528 eqfam=0.483
+[ctup_o_s_dec18] JointCBM_g1.0  n=5 | wF1=0.4046 mP=0.398 mR=0.491 mF1=0.405 acc=0.491 | rej=38.1% unk recall pooled=0.518 eqfam=0.460 (1%: 0.218) unk prec=0.658 macroF1(C+1)=0.356 eqfam AUROC=0.588 | paper rule: rej=38.1% pooled=0.518 eqfam=0.460
+[ctup_o_s_dec18] SequentialCBM  n=5 | wF1=0.1858 mP=0.193 mR=0.265 mF1=0.186 acc=0.265 | rej=56.6% unk recall pooled=0.552 eqfam=0.438 (1%: 0.102) unk prec=0.576 macroF1(C+1)=0.173 eqfam AUROC=0.432 | paper rule: rej=53.1% pooled=0.534 eqfam=0.434
+[ctup_o_s_dec18] HybridCBM      n=5 | wF1=0.4092 mP=0.355 mR=0.500 mF1=0.409 acc=0.500 | rej=52.1% unk recall pooled=0.584 eqfam=0.465 (1%: 0.052) unk prec=0.609 macroF1(C+1)=0.355 eqfam AUROC=0.518 | paper rule: rej=52.1% pooled=0.585 eqfam=0.465
+[ctup_o_s_dec18] PostHocCBM     n=5 | wF1=0.1838 mP=0.290 mR=0.269 mF1=0.184 acc=0.269 | rej=57.1% unk recall pooled=0.635 eqfam=0.602 (1%: 0.112) unk prec=0.601 macroF1(C+1)=0.186 eqfam AUROC=0.591 | paper rule: rej=56.9% pooled=0.634 eqfam=0.602
+[ctup_o_s_dec18] NeSy           n=5 | wF1=0.4118 mP=0.400 mR=0.502 mF1=0.412 acc=0.502 | rej=23.2% unk recall pooled=0.673 eqfam=0.839 (1%: 0.427) unk prec=0.801 macroF1(C+1)=0.418 eqfam AUROC=0.755 | paper rule: rej=21.9% pooled=0.671 eqfam=0.838
+[ctup_o_s_dec18] NeSy_a0.1      n=5 | wF1=0.4117 mP=0.403 mR=0.502 mF1=0.412 acc=0.502 | rej=23.9% unk recall pooled=0.705 eqfam=0.829 (1%: 0.533) unk prec=0.803 macroF1(C+1)=0.424 eqfam AUROC=0.798 | paper rule: rej=23.0% pooled=0.703 eqfam=0.822
+[ctup_o_s_dec18] RuleOnly       n=5 | wF1=0.3625 mP=0.304 mR=0.467 mF1=0.362 acc=0.467 | rej=25.7% unk recall pooled=0.635 eqfam=0.783 (1%: 0.241) unk prec=0.775 macroF1(C+1)=0.361 eqfam AUROC=0.756 | paper rule: rej=25.7% pooled=0.634 eqfam=0.781
+[ctup_o_s_dec18] DT             n=1 | wF1=0.4126 mP=0.605 mR=0.502 mF1=0.413 acc=0.502 | rej=25.5% unk recall pooled=0.513 eqfam=0.674 (1%: 0.622) unk prec=0.736 macroF1(C+1)=0.380 eqfam AUROC=0.844 | paper rule: rej=25.5% pooled=0.513 eqfam=0.674
+[ctup_o_s_dec18] RF             n=5 | wF1=0.4106 mP=0.455 mR=0.501 mF1=0.411 acc=0.501 | rej=1.8% unk recall pooled=0.102 eqfam=0.400 (1%: 0.387) unk prec=0.891 macroF1(C+1)=0.289 eqfam AUROC=0.766 | paper rule: rej=1.8% pooled=0.102 eqfam=0.400
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_all_ctup_o_s_dec18.json
+[ctup_o_s_dec18] post COMPLETE

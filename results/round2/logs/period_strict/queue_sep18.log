@@ -1,0 +1,5 @@
+2026-12-18_21:22:38 [ctup_s_sep18] start on cuda:1
+2026-12-18_21:40:47 [ctup_s_sep18] trained; post
+2026-12-18_21:40:47 [ctup_o_s_sep18] start on cuda:1
+2026-12-18_22:01:05 [ctup_o_s_sep18] trained; post
+2026-12-18_22:02:24 QUEUE cuda:1 COMPLETE

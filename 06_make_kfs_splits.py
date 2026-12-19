@@ -28,13 +28,17 @@
 #            -> data/ctup_dec18, data/ctup_o_dec18: capture-period holdout. The merged table has no
 #               capture name, but each IoT-23 recording period is a contiguous block of timestamps
 #               (gaps of days between blocks) with its own infected devices. Every known-class test
-#               flow comes from the held-out period, train/val from all other periods, so no capture
+#               flow comes from the held-out period, train/val from every flow outside it, so no capture
 #               of the test period contributes training flows. test_unknown_period.parquet keeps the
 #               held-out period's own unknown-family flows.
 #        python 06_make_kfs_splits.py --split period --holdout-period dec18 --train-periods jul18 \
 #                --class-n 5778 --tag _b_dec18_jul18
 #            -> data/ctup_b_dec18_jul18, data/ctup_o_b_dec18_jul18: training breadth. Train/val only from
 #               the listed periods, class-n flows per class split equally over them.
+#        python 06_make_kfs_splits.py --split period --holdout-period dec18 --strict-periods --tag _s_dec18
+#            -> data/ctup_s_dec18, data/ctup_o_s_dec18: as the capture-period holdout, but train/val only from
+#               the two other named periods (pooled draw, same class sizes). The default fold also draws from
+#               the recording blocks outside the three periods, some of which hold devices of dec18.
 
 import argparse
 import json
@@ -90,7 +94,8 @@ PERIODS = {"jul18": (1532044800, 1532260800),    # 2018-07-20 00:00 to 2018-07-2
            "dec18": (1545264000, 1545523200)}    # 2018-12-20 00:00 to 2018-12-23 00:00 UTC
 
 
-def pull(con, cols, label, limit, seed, extra=(), host=None, exclude_host=None, period=None, exclude_period=None):
+def pull(con, cols, label, limit, seed, extra=(), host=None, exclude_host=None, period=None, exclude_period=None,
+         only_periods=()):
     sel = ", ".join(f'"{c}"' for c in cols + CAT_FEATURES + ["detailed_label", *extra])
     order = f"hash(rowid, {seed})"
     lim = f"limit {limit}" if limit else ""
@@ -103,6 +108,9 @@ def pull(con, cols, label, limit, seed, extra=(), host=None, exclude_host=None, 
         where += " and ts >= ? and ts < ?"; params += list(PERIODS[period])
     if exclude_period:
         where += " and (ts is null or ts < ? or ts >= ?)"; params += list(PERIODS[exclude_period])
+    if only_periods:
+        where += " and (" + " or ".join("(ts >= ? and ts < ?)" for _ in only_periods) + ")"
+        params += [b for q in only_periods for b in PERIODS[q]]
     q = f"select {sel} from preprocessed_sorted where {where} order by {order} {lim}"
     return con.execute(q, params).df()
 
@@ -119,6 +127,8 @@ def main():
     ap.add_argument("--holdout-period", choices=sorted(PERIODS), help="period split: recording period held out")
     ap.add_argument("--train-periods", nargs="+", choices=sorted(PERIODS),
                     help="period split: draw train/val only from these periods (default: every other period)")
+    ap.add_argument("--strict-periods", action="store_true",
+                    help="period split: draw train/val only from the other named periods, pooled")
     ap.add_argument("--class-n", type=int, help="with --train-periods: train/val flows per class, split equally "
                                                  "over the training periods")
     ap.add_argument("--split", choices=["random", "alt", "temporal", "device", "period"], default="random",
@@ -153,7 +163,9 @@ def main():
                 assert len(tv) == k * len(args.train_periods), (cls, len(tv))
             else:
                 tv = pull(con, cands, cls, SAMPLES_PER_CLASS - n_test, args.sample_seed, ts,
-                          exclude_period=args.holdout_period).assign(_part="trainval")
+                          exclude_period=args.holdout_period,
+                          only_periods=[q for q in sorted(PERIODS) if q != args.holdout_period]
+                          if args.strict_periods else ()).assign(_part="trainval")
             part = pd.concat([tv, te], ignore_index=True)
         else:
             part = pull(con, cands, cls, SAMPLES_PER_CLASS, args.sample_seed, ts)

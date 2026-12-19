@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Round-3 analysis H (reviewer 2 question 8): remedies beyond re-setting the threshold on the CTU-IoT-23
-# capture-period folds (ctup_<p>, round2/period_holdout.py; trained and validated on the other periods).
+# capture-period folds (ctup_<p>, round2/period_holdout.py; trained and validated on flows outside the period).
 # An operator labels a small random slice of the new period's known traffic (10%, or 2%; five draws, every
 # class represented). Half of the slice fits, the other half sets tau; all rates are measured on the
 # period's remaining known flows, the main unknown pool of the open-set frames and, on dec18, the period's
@@ -35,6 +35,7 @@ from round2.openset_all import full_train
 PERIODS = ["jul18", "sep18", "dec18"]
 FRACS = [0.10, 0.02]
 N_DRAWS = 5
+PREFIX = "ctup"     # --strict: ctup_s, the folds trained on the two other named periods only
 NEURAL = ["MLPBaseline", "JointCBM_g0", "SequentialCBM", "HybridCBM", "NeSy"]
 CBM_MS, NESY_RES = ROOT / "results" / "cbm" / "ms", ROOT / "results" / "nesy"
 
@@ -97,7 +98,7 @@ def mean_dicts(ds_):
 
 @torch.no_grad()
 def run_fold(p, device):
-    ds = f"ctup_{p}"
+    ds = f"{PREFIX}_{p}"
     fr, _, _ = frames(ds)
     te = known_df(ds, "test_known").reset_index(drop=True)
     pu_f = data_dir(ds) / "test_unknown_period.parquet"
@@ -197,10 +198,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="cuda:1")
     ap.add_argument("--periods", nargs="+", default=PERIODS)
+    ap.add_argument("--strict", action="store_true", help="folds ctup_s_<p>; writes period_adapt_strict.json")
     args = ap.parse_args()
+    global PREFIX
+    PREFIX = "ctup_s" if args.strict else "ctup"
     torch.set_grad_enabled(False)
-    out = {f"ctup_{p}": run_fold(p, torch.device(args.device)) for p in args.periods}
-    dump("period_adapt.json", out)
+    out = {f"{PREFIX}_{p}": run_fold(p, torch.device(args.device)) for p in args.periods}
+    dump(f"period_adapt{'_strict' * args.strict}.json", out)
 
 
 if __name__ == "__main__":

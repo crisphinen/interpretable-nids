@@ -27,7 +27,11 @@ GROUPS = {"ctu_device": DEVICE, "ctu_period": PERIOD, "ctu_groups": DEVICE + PER
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=10000)
+    ap.add_argument("--strict", action="store_true", help="periods ctup_s_<p>; writes group_summary_strict.json")
     args = ap.parse_args()
+    if args.strict:
+        GROUPS["ctu_period"] = [f"ctup_s_{p}" for p in ("jul18", "sep18", "dec18")]
+        GROUPS["ctu_groups"] = DEVICE + GROUPS["ctu_period"]
     rs.CORPORA = GROUPS
     out = {}
     for g in GROUPS:
@@ -35,7 +39,7 @@ def main():
         if res:
             out[g] = res
             rs.show(g, res)
-    dump("group_summary.json", out)
+    dump(f"group_summary{'_strict' * args.strict}.json", out)
 
 
 if __name__ == "__main__":

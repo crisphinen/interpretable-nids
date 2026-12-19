@@ -1,0 +1,50 @@
+{
+  "ddos_high_rate": {
+    "Benign": 0.0,
+    "C&C-HeartBeat": 0.0,
+    "DDoS": 0.0,
+    "Okiru": 0.0
+  },
+  "cc_heartbeat_beaconing": {
+    "Benign": 0.8539130687713623,
+    "C&C-HeartBeat": 0.8275362253189087,
+    "DDoS": 0.9733333587646484,
+    "Okiru": 0.0
+  },
+  "benign_single_probe": {
+    "Benign": 0.571884036064148,
+    "C&C-HeartBeat": 0.5594202876091003,
+    "DDoS": 0.14260870218276978,
+    "Okiru": 0.9997101426124573
+  },
+  "okiru_low_rate": {
+    "Benign": 0.5730434656143188,
+    "C&C-HeartBeat": 0.5869565010070801,
+    "DDoS": 0.24869565665721893,
+    "Okiru": 1.0
+  },
+  "asymmetric_flood": {
+    "Benign": 0.9988405704498291,
+    "C&C-HeartBeat": 0.8733333349227905,
+    "DDoS": 0.9933333396911621,
+    "Okiru": 0.9997101426124573
+  },
+  "persistent_connection": {
+    "Benign": 0.42927536368370056,
+    "C&C-HeartBeat": 0.5423188209533691,
+    "DDoS": 0.8507246375083923,
+    "Okiru": 0.00028985505923628807
+  },
+  "incomplete_handshake": {
+    "Benign": 0.8547825813293457,
+    "C&C-HeartBeat": 0.8553622961044312,
+    "DDoS": 0.006666666828095913,
+    "Okiru": 0.005797101650387049
+  },
+  "ddos_short_burst": {
+    "Benign": 0.0,
+    "C&C-HeartBeat": 0.0,
+    "DDoS": 0.0,
+    "Okiru": 0.0
+  }
+}

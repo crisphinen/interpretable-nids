@@ -1143,8 +1143,8 @@ $0.880$--$0.898/0.884$--$0.900/0.879$--$0.898$, SequentialCBM $0.717/0.715/0.704
 \label{sec:period_supp}
 
 \textbf{Construction.} Main Section~\ref{M-sec:datasets} defines the three recording periods.
-Each fold draws its class-balanced known sample from two periods for training and validation and
-tests on the known flows of the third. With Dec 2018 held out, only $12.6$k C\&C-HeartBeat flows
+Each fold draws its class-balanced training and validation sample from all known flows outside the
+held-out period. Recordings outside all three periods supply $26\%$, $37\%$ and $40\%$ of it (Jul, Sep, Dec 2018). With Dec 2018 held out, only $12.6$k C\&C-HeartBeat flows
 remain for training and validation. Features are re-selected on each fold's training rows (34, 33 and 35 features). A control uses the main split's 31-feature list on the same samples.
 
 \textbf{Results.} Table~\ref{tab:period_full} gives every model (main Section~\ref{M-sec:period}).

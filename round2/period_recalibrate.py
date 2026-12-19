@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Round-2 analysis G2 (reviewer 2 question 8, reviewer 1 comment 5): does re-setting the rejection
 # threshold on a little known traffic from the new collection period restore the operating point?
-# Checkpoints of the capture-period folds ctup_<p> (round2/period_holdout.py): trained and validated on the
-# other periods. The original tau is the 95th percentile of known-validation scores from the training
+# Checkpoints of the capture-period folds ctup_<p> (round2/period_holdout.py): trained and validated on
+# flows from outside the period. The original tau is the 95th percentile of known-validation scores from the training
 # periods. The recalibrated tau' is the 95th percentile of scores on a calibration slice of the held-out
 # period's known flows (labels not needed: only "no unknown attack in the slice" is assumed):
 #   random  a random 2% / 10% of the period's known test flows (five draws; every class represented).
@@ -31,6 +31,7 @@ from round2.openset_all import MODELS, adapter
 PERIODS = ["jul18", "sep18", "dec18"]
 FRACS = [0.02, 0.10]
 N_RANDOM = 5
+PREFIX = "ctup"     # --strict: ctup_s, the folds trained on the two other named periods only
 
 
 def scores(ad, fr, parts):
@@ -51,7 +52,7 @@ def evaluate(sc, cal, keep, fam):
 
 
 def run_fold(p, device):
-    ds = f"ctup_{p}"
+    ds = f"{PREFIX}_{p}"
     fr, _, _ = frames(ds)
     te = known_df(ds, "test_known").reset_index(drop=True)
     parts = {"val": fr["val"], "known": te, "unk": fr["unknown"]}
@@ -95,12 +96,15 @@ def run_fold(p, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--strict", action="store_true", help="folds ctup_s_<p>; writes period_recalibrate_strict.json")
     args = ap.parse_args()
+    global PREFIX
+    PREFIX = "ctup_s" if args.strict else "ctup"
     torch.set_grad_enabled(False)
     out = {}
     for p in PERIODS:
-        out[f"ctup_{p}"] = run_fold(p, torch.device(args.device))
-    dump("period_recalibrate.json", out)
+        out[f"{PREFIX}_{p}"] = run_fold(p, torch.device(args.device))
+    dump(f"period_recalibrate{'_strict' * args.strict}.json", out)
 
 
 if __name__ == "__main__":
