@@ -1,4 +1,4 @@
-# Towards Trustworthy IoT Network Security: Interpretable Open-Set Intrusion Detection
+# Evaluating Interpretable Open-Set Intrusion Detection in IoT Networks
 
 **Under review, 2026**  
 Crisphine Macharia Ngari and Ning Weng, Southern Illinois University Carbondale
@@ -265,8 +265,8 @@ Paths inside the project resolve from the repo root. Machine-specific settings c
 ```bibtex
 @unpublished{ngari2026interpretable,
   author = {Ngari, Crisphine Macharia and Weng, Ning},
-  title  = {Towards Trustworthy IoT Network Security: Interpretable Open-Set
-            Intrusion Detection},
+  title  = {Evaluating Interpretable Open-Set Intrusion Detection in
+            {IoT} Networks},
   note   = {Under review},
   year   = {2026},
 }
