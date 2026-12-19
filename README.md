@@ -14,7 +14,7 @@ This repository contains the code, data splits, trained models, results and manu
 - **Concept Bottleneck Models (CBMs)**: predictions routed through human-defined traffic concepts; supports test-time intervention
 - **Neuro-Symbolic NIDS (NeSy-NIDS)**: domain-expert threshold rules learned through *k*-annealed sigmoid gates; activations binarised for audit and OOD scoring
 
-Both are scored for OOD detection by per-class Mahalanobis distance in their own representation space, on **CTU-IoT-23** (4 known / 9 unknown families), **CIC-IoT-2023** (5 known / 29 unknown) and, for the concept-space geometry analysis, **TON_IoT** (5 known / 5 unknown).
+Both are scored for OOD detection by per-class Mahalanobis distance in their own representation space, on **CTU-IoT-23** (4 known / 9 unknown families), **CIC-IoT-2023** (5 known / 29 unknown) and **TON_IoT** (5 known / 5 unknown).
 
 Every result in the paper comes from this code, on splits the scripts draw deterministically, with every training run seeded. [`REPRODUCE.md`](REPRODUCE.md) lists the commands in run order, and `checks/paper_values.py` prints every table value from the files in `results/`.
 
@@ -161,32 +161,36 @@ nesy, _ = load_model("results/nesy/ctuk_nesy_s0.pt", torch.device("cpu"))
 
 ## Key Results
 
-Weighted F1 on the known-class test split; OOD AUROC for known-class test flows against held-out unknown-class flows, with per-class Mahalanobis scores fitted on training activations (DT: raw features; RF: 1 − max p). Mean ± std over five seeds (manuscript Table III).
+Weighted F1 on the known-class test split, with OOD AUROC and TPR at exactly 5% FPR for known-class test flows against held-out unknown-class flows. Scores are per-class Mahalanobis fitted on training activations (DT: raw features; RF: 1 − max p). AUROC and TPR are mean ± std over five seeds (manuscript Table III). Bold marks the highest mean in each OOD column, not an established ranking.
 
-| Model | CTU F1 | CTU AUROC | CIC F1 | CIC AUROC |
-|---|---|---|---|---|
-| MLP Baseline | 0.9331 | 0.874±.002 | 0.8186 | **0.807±.007** |
-| JointCBM (γ=0) | 0.9330 | 0.823±.044 | 0.8183 | 0.717±.017 |
-| JointCBM (γ=0.1) | 0.9331 | 0.805±.035 | 0.8188 | 0.700±.009 |
-| JointCBM (γ=0.5) | 0.9330 | 0.844±.036 | 0.8184 | 0.702±.007 |
-| JointCBM (γ=1.0) | 0.9331 | 0.834±.050 | 0.8182 | 0.699±.013 |
-| SequentialCBM | 0.5673 | 0.872±.026 | 0.7321 | 0.667±.005 |
-| HybridCBM | 0.9331 | 0.822±.055 | 0.8188 | 0.669±.015 |
-| Post-hoc CBM | 0.5758 | 0.871±.024 | 0.7457 | 0.652±.018 |
-| NeSy-NIDS | 0.9331 | 0.904±.014 | 0.8186 | 0.657±.028 |
-| NeSy + α-reg (λα=0.1) | 0.9330 | **0.909±.014** | 0.8198 | 0.691±.018 |
-| Rule-only | 0.5660 | 0.870±.011 | 0.7498 | 0.668±.038 |
-| Decision Tree | 0.9337 | 0.679 | 0.8145 | 0.802 |
-| Random Forest | 0.9338 | 0.657±.034 | 0.8057 | 0.704±.006 |
+| Model | CTU F1 | CTU AUROC | CTU TPR@5% | CIC F1 | CIC AUROC | CIC TPR@5% |
+|---|---|---|---|---|---|---|
+| MLP Baseline | 0.933 | 0.874±.002 | 0.519±.001 | 0.819 | 0.807±.007 | 0.516±.044 |
+| 1D-CNN | 0.934 | 0.808±.004 | 0.482±<.001 | 0.820 | **0.811±.005** | **0.555±.006** |
+| LSTM | 0.933 | 0.810±.035 | 0.475±.005 | 0.813 | 0.806±.006 | 0.501±.025 |
+| JointCBM (γ=0) | 0.933 | 0.823±.044 | 0.376±.199 | 0.818 | 0.717±.017 | 0.361±.029 |
+| JointCBM (γ=0.1) | 0.933 | 0.805±.035 | 0.335±.116 | 0.819 | 0.700±.009 | 0.344±.035 |
+| JointCBM (γ=0.5) | 0.933 | 0.844±.036 | 0.475±.152 | 0.818 | 0.702±.007 | 0.333±.031 |
+| JointCBM (γ=1.0) | 0.933 | 0.834±.050 | 0.520±.088 | 0.818 | 0.699±.013 | 0.352±.028 |
+| SequentialCBM | 0.567 | 0.872±.026 | **0.552±.049** | 0.732 | 0.667±.005 | 0.177±.015 |
+| HybridCBM | 0.933 | 0.822±.055 | 0.461±.049 | 0.819 | 0.669±.015 | 0.173±.031 |
+| Post-hoc CBM | 0.576 | 0.871±.024 | 0.462±.100 | 0.746 | 0.652±.018 | 0.234±.029 |
+| NeSy-NIDS | 0.933 | 0.904±.014 | 0.535±.070 | 0.819 | 0.647±.027 | 0.234±.060 |
+| NeSy + α-reg (λα=0.1) | 0.933 | **0.909±.014** | 0.546±.070 | 0.820 | 0.672±.016 | 0.201±.051 |
+| Rule-only | 0.566 | 0.870±.011 | 0.427±.023 | 0.750 | 0.660±.029 | 0.167±.031 |
+| Decision Tree | 0.934 | 0.679 | 0.251 | 0.815 | 0.802 | 0.549 |
+| Random Forest | 0.934 | 0.657±.034 | 0.446±.003 | 0.806 | 0.704±.006 | 0.181±.005 |
 
 **Main findings**
 
-- **Accuracy without full fidelity.** JointCBM and NeSy-NIDS match the MLP on known-class F1 (within 0.002), but their declared concepts and rules only partly explain the predictions: replacing a CBM's concepts with the declared predicates drops CTU F1 from 0.933 to 0.46–0.49, and NeSy-NIDS agrees with its rule head on only 32–55% of flows.
-- **A sequential bottleneck gives up accuracy, not CTU detection.** SequentialCBM detects unknown CTU families as well as the MLP (0.872 vs 0.874) despite F1 0.567.
-- **Concept-fidelity regularisation (γ) is not a lever.** Its effect on AUROC changes sign across five dataset/split combinations (|Δ| ≤ 0.06) and, in a joint (λ, γ) grid, across λ.
-- **The best scorer depends on dataset and architecture.** Mahalanobis wins on CTU for every architecture; on CIC the logit-energy score wins for JointCBM and NeSy-NIDS; on TON_IoT energy wins for every architecture. Neither selection rule we tested from known traffic (leave-family-out, feature-permuted synthetic outliers) picks the better scorer on every corpus.
-- **Known-class geometry is associated with detectability on CIC and TON_IoT, not predictive.** All seven statistics agree in direction there; on CTU the signs reverse and a leave-one-configuration-out check shows a single configuration (SequentialCBM) sets them. Fitted on two corpora, no statistic identifies the best configuration on the third (1 of 21 cases).
-- **On later traffic every model loses CTU DDoS**, whose two capture regimes split across the timestamp boundary, while the interpretable models still track the MLP on the other classes.
+- **Accuracy without full fidelity.** JointCBM, HybridCBM and NeSy-NIDS match the MLP on known classes, but their declared concepts and rules do not account for their class predictions. Replacing JointCBM's concepts with the declared predicates drops CTU F1 from 0.933 to 0.46–0.49. Removing all NeSy-NIDS rules changes 0.01% of CTU predictions, while removing its neural branch changes 68%. Its rules drive rejection instead.
+- **SequentialCBM decides from its concepts, and its vocabulary caps its accuracy.** Its CTU F1 is 0.567, against a ceiling of 0.578 for any classifier on the eight declared predicates.
+- **The NeSy-NIDS detection gain is specific to CTU-IoT-23.** Its AUROC is 0.027 above the MLP's across five training samples (95% CI [0.018, 0.035]) and higher on all six held-out hosts, but clearly higher on only one of three capture periods. Its TPR at 5% FPR is comparable. On CIC-IoT-2023, every concept and rule model detects fewer unknown attacks than the MLP. On TON_IoT, the NeSy-NIDS rule score is at chance.
+- **Unknown attacks are missed where they look like known traffic.** Every model rejects unknown flows on concept patterns common in known traffic less often than the rest.
+- **No neural model keeps its accuracy on an unseen CTU capture period.** Weighted F1 falls to 0.18–0.65. Local recalibration restores the rejection rate but detects at most 29% of that period's unknown flows.
+- **Concept-fidelity regularisation (γ) is not a lever.** Its effect on AUROC changes sign across five dataset/split combinations (|Δ| ≤ 0.06) and its size changes with λ.
+- **The best scorer depends on dataset and architecture.** Mahalanobis wins on CTU for every architecture and energy on TON_IoT for every architecture. On CIC, energy wins for JointCBM and NeSy-NIDS. Neither selection rule we tested from known traffic (leave-family-out, feature-permuted synthetic outliers) picks the better scorer on every corpus.
+- **Known-class geometry is associated with detectability on CIC and TON_IoT, not predictive.** On CTU the signs reverse, and a leave-one-configuration-out check shows that a single configuration (SequentialCBM) sets them. Fitted on two corpora, no statistic identifies the best configuration on the third consistently (1 of 21 cases).
 
 ---
 
