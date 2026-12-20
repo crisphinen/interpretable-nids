@@ -176,10 +176,10 @@ is\_incomplete\_handshake & syn\_count${>}2$ $\wedge$ fin\_count${=}0$ \\
 is\_high\_rate        & rate ${>}0.15$ (${>}2.4{\times}10^{4}$\,pps) \\
 is\_syn\_flood        & syn\_count ${>}1.5$ (${>}79$) \\
 is\_udp\_dominant     & tcp ${<}{-}1.0$ (${<}0.26$) \\
-is\_short\_connection & iat ${<}{-}0.00316$ (${<}4.7{\times}10^{-4}$\,s) \\
-is\_large\_payload    & avg ${>}0.4$ (${>}529$\,B) \\
+is\_short\_connection & iat ${<}{-}0.00316$ (${<}3.75{\times}10^{-3}$\,s) \\
+is\_large\_payload    & avg ${>}0.4$ (${>}528$\,B) \\
 is\_port\_scan        & rst\_count ${>}1.5$ (${>}4.8$) \\
-is\_high\_variance    & variance ${>}0.5$ (${>}8.2{\times}10^{5}$) \\
+is\_high\_variance    & variance ${>}0.5$ (${>}8.07{\times}10^{5}$) \\
 is\_persistent        & fin\_count ${>}1.0$ (${>}0.78$) \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{TON\_IoT} (raw Zeek conn-log units)} \\
