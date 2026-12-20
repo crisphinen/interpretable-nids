@@ -1,6 +1,6 @@
 """Print every number the manuscript and supplement tables take from results/.
 
-Values are printed table by table as mean and seed std. CTU = ctuk (known-class-only features),
+Values are printed table by table as mean and seed std, under the LaTeX label of the table. CTU = ctuk (known-class-only features),
 CTU ablation = ctuko (submitted feature list, same rows), CIC = cicr, TON = ton.
 
 usage: python checks/paper_values.py
@@ -13,6 +13,7 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parent.parent
 CBM, NESY, DATA = ROOT / "results" / "cbm", ROOT / "results" / "nesy", ROOT / "data"
+R2 = ROOT / "results" / "round2"
 LOAD = lambda p: json.loads(Path(p).read_text())
 GAMMAS = ["JointCBM_g0", "JointCBM_g0.1", "JointCBM_g0.5", "JointCBM_g1.0"]
 COH3 = [0, 1, 3]  # Benign, C&C-HeartBeat, Okiru (the temporally coherent families; DDoS excluded)
@@ -66,6 +67,7 @@ def split_rows(ds):
 MAIN_ROWS = ["MLPBaseline", "JointCBM_g0", "JointCBM_g0.1", "JointCBM_g0.5", "JointCBM_g1.0", "SequentialCBM",
              "HybridCBM", "PostHocCBM", "NeSy", "NeSy_a0.1", "RuleOnly", "DT", "RF"]
 ARCH = ["MLPBaseline", "JointCBM_g0", "JointCBM_g0.1", "JointCBM_g0.5", "JointCBM_g1.0", "SequentialCBM", "HybridCBM"]
+CONV = ["CNN1D", "LSTM"]
 LA = ["0", "0.05", "0.1", "0.2", "0.5", "1.0"]
 ms = lambda a: f"{np.mean(a):.3f} ({np.std(a):.3f})"
 
@@ -85,13 +87,22 @@ def protocol():
 
 
 def table_main():
-    head("tab:main: F1 | AUROC mean±std | TPR@5% mean±std   (CTU ctuk, CIC cicr)")
+    head("tab:main: F1  Acc  P | AUROC mean±std | TPR at exactly 5% FPR mean±std   (CTU ctuk, CIC cicr)")
     res = {ds: with_baselines(ds) for ds in ("ctuk", "cicr")}
-    for m in MAIN_ROWS:
+    tie = LOAD(R2 / "table1_tie.json")
+    conv = {ds: LOAD(R2 / f"conventional_{ds}.json")["models"] for ds in ("ctuk", "cicr")}
+    full = {ds: LOAD(R2 / f"openset_all_{ds}.json")["models"] for ds in ("ctuk", "cicr")}
+    for m in MAIN_ROWS[:1] + CONV + MAIN_ROWS[1:]:
         cells = []
         for ds in ("ctuk", "cicr"):
-            r = res[ds].get(m)
-            cells.append("-" if r is None else f"{r[0]:.4f}  {r[1]:.3f}±{r[2]:.3f}  {r[3]:.3f}±{r[4]:.3f}")
+            if m in CONV:
+                c = conv[ds][m]
+                f1, au, tp, q = c["w_f1"][0], c["auroc"], c["tpr5_tie"], c
+            else:
+                r = res[ds][m]
+                f1, au, tp, q = r[0], r[1:3], tie[ds][m]["tpr5_tie"], full[ds][m]
+            cells.append(f"{f1:.3f}  {q['accuracy'][0]:.3f}  {q['m_precision'][0]:.3f}  {au[0]:.3f}±{au[1]:.3f}  "
+                         f"{tp[0]:.3f}±{tp[1]:.3f}")
         print(f"   {m:14s} " + "   |   ".join(cells))
     head("tab:kfs: F1 | AUROC mean±std, ctuko then ctuk")
     res["ctuko"] = with_baselines("ctuko")
@@ -129,7 +140,7 @@ def splits():
 
 def scorers():
     head("tab:scorer: NeSy AUROC by scorer on the main-table flows, mean (std); combined uses validation normalisation")
-    for ds in ("ctuk", "cicr"):
+    for ds in ("ctuk", "cicr", "ton"):
         rs = [r for r in LOAD(NESY / f"shared_eval_{ds}.json") if r["model"] == "nesy" and r["variant"] == "main"]
         print(f"   {ds:5s} " + "  ".join(f"{k[6:]} {ms([r[k] for r in rs])}" for k in
               ("auroc_mahal", "auroc_hamming", "auroc_jaccard", "auroc_energy", "auroc_comb")))
@@ -151,19 +162,25 @@ def scorers():
 
 
 def openset():
-    for ds in ("ctuk", "cicr"):
-        d = LOAD(CBM / f"openset_{ds}.json")
-        head(f"tab:openset_agg {ds}: known rej % (std) | macro-F1 (std) | eq-fam AUROC | eq-fam recall | tau CV")
-        for m, r in d["models"].items():
+    for ds in ("ctuk", "cicr", "ton"):
+        models = dict(LOAD(R2 / f"openset_all_{ds}.json")["models"])
+        models.update({m: LOAD(R2 / f"conventional_{ds}.json")["models"][m] for m in CONV})
+        head(f"tab:openset_agg / tab:openset_all {ds} (tie-aware): known rej % (std) | macro-F1 (std) | eq-fam AUROC | "
+             "pooled recall | eq-fam recall")
+        for m, r in models.items():
             print(f"   {m:14s} {100 * r['known_rej'][0]:.1f} ({100 * r['known_rej'][1]:.1f}) | {r['macro_f1'][0]:.3f} "
-                  f"({r['macro_f1'][1]:.3f}) | {r['eqfam_auroc'][0]:.3f} | {r['eqfam_recall'][0]:.2f} | {r['tau_cv']:.2f}")
-        head(f"tab:openset_perfam {ds}: JointCBM AUROC rec | NeSy AUROC rec")
-        j, n = d["models"]["JointCBM_g0"]["per_family"], d["models"]["NeSy"]["per_family"]
+                  f"({r['macro_f1'][1]:.3f}) | {r['eqfam_auroc'][0]:.3f} | {r['pooled_recall'][0]:.2f} | "
+                  f"{r['eqfam_recall'][0]:.2f}")
+        if ds == "ton":
+            continue
+        head(f"tab:openset_perfam {ds} (tie-aware): JointCBM AUROC rec | NeSy AUROC rec")
+        j, n = models["JointCBM_g0"]["per_family"], models["NeSy"]["per_family"]
         for fam in j:
             print(f"   {fam:28s} {j[fam]['auroc']:.3f} {j[fam]['recall']:.3f} | {n[fam]['auroc']:.3f} {n[fam]['recall']:.3f}")
+        d = LOAD(CBM / f"openset_{ds}.json")             # strict rule s > tau, as the confusion matrix
         if ds == "cicr":
             c = np.array(d["models"]["NeSy"]["rows"][0]["confusion"])
-            head("tab:confusion (NeSy cicr seed 0), rows true; last row unknown")
+            head("tab:confusion (NeSy cicr seed 0, strict rule), rows true; last row unknown")
             for name, row in zip(d["classes"], c):
                 print(f"   {name[:16]:16s} " + " ".join(f"{x:6d}" for x in row))
             u = c[-1]
@@ -178,7 +195,22 @@ def openset():
             print(f"   reweighted to equal known/unknown totals: macro-F1 {np.mean(2 * prec * rec / (prec + rec)):.3f}")
 
 
+def rule_quality(ds, n):
+    init = LOAD(NESY / f"rule_init_{ds}.json")
+    head(f"tab:rulequality {ds}: cov | dominant | prec | target | target prec (std) | init | thr rel std")
+    for name, r in n["rule_quality"].items():
+        print(f"   {name:24s} {r['coverage']:.2f} | {r['dominant'][:14]:14s} | {r['precision']:.2f} | {r['target'][:14]:14s} | "
+              f"{r['target_precision']:.2f} ({r['target_precision_std']:.2f}) | {init[name]['target_precision']:.2f} | "
+              f"{r['threshold_rel_std']:.2f}")
+
+
 def fidelity():
+    rule_quality("ton", LOAD(NESY / "fidelity_ton.json"))
+    head("tab:cbm_concepts: concept accuracy on the known test split (%), CTU | CIC")
+    acc = {ds: LOAD(CBM / f"multiseed_{ds}_v2_seeds.json") for ds in ("ctuk", "cicr")}
+    for m in ARCH[1:]:
+        print(f"   {m:14s} " + " | ".join(f"{100 * np.mean([r['concept_acc'] for r in acc[ds] if r['variant'] == m]):.1f}"
+                                         for ds in ("ctuk", "cicr")))
     for ds in ("ctuk", "cicr"):
         d = LOAD(CBM / f"fidelity_{ds}.json")
         head(f"tab:cintervene / tab:fidelity CBM {ds}: F1_pred (std) | F1_gt (std) | gap (std) | probe gap (std); LR {d['f1_lr']:.3f}")
@@ -194,10 +226,7 @@ def fidelity():
             print(f"   {la:5s} {s['alpha']:.2f} ({np.std([r['alpha'] for r in rs]):.2f}) | {s['dep_neural']:.3f} | "
                   f"{s['dep_rule']:.2f} ({np.std([r['dep_rule'] for r in rs]):.2f}) | {s['hard_soft']:.4f} | "
                   f"{s['crisp']:.3f} | {a['auroc']:.3f} ({a['auroc_std']:.3f})")
-        head(f"tab:rulequality {ds}: cov | dominant | prec | target | target prec (std) | thr rel std")
-        for name, r in n["rule_quality"].items():
-            print(f"   {name:24s} {r['coverage']:.2f} | {r['dominant'][:14]:14s} | {r['precision']:.2f} | {r['target'][:14]:14s} | "
-                  f"{r['target_precision']:.2f} ({r['target_precision_std']:.2f}) | {r['threshold_rel_std']:.2f}")
+        rule_quality(ds, n)
         td = n["threshold_drift"]
         drift0 = np.array(td["drift_per_seed"][0])
         i = int(np.argmin(drift0))
@@ -291,7 +320,7 @@ def revision_controls():
                "tond_a30", "tond_a31"):
         res = with_baselines(ds)
         if res:
-            print(f"   {ds:12s} " + "  ".join(f"{m} {v[0]:.3f}/{v[1]:.3f}" for m, v in res.items()))
+            print(f"   {ds:12s} " + "  ".join(f"{m} {v[0]:.3f}/{v[1]:.3f}±{v[2]:.3f}" for m, v in res.items()))
 
 
 def device_followup():
@@ -321,7 +350,109 @@ def device_followup():
             print(f"   {c['comparison']:44s} {c['diff']:+.3f}  [{c['ci95'][0]:+.3f}, {c['ci95'][1]:+.3f}]")
 
 
+PERIODS = ("jul18", "sep18", "dec18")
+
+
+def resamples():
+    d = LOAD(R2 / "resample_summary.json")
+    ci = lambda c: f"[{c['ci_hier'][0]:+.3f},{c['ci_hier'][1]:+.3f}]"
+    for ds in ("ctu", "cic"):
+        head(f"tab:resample {ds}: AUROC (seed std / sample std) [95% interval] | TPR at exactly 5% FPR")
+        for m, r in d[ds]["models"].items():
+            a = r["t1_auroc"]
+            print(f"   {m:14s} {a['mean']:.3f} ({a['sd_seed']:.3f}/{a['sd_sample']:.3f}) {ci(a)} | {r['t1_tpr5_tie']['mean']:.3f}")
+        head(f"tab:resample_ci {ds}: difference (samples of the same sign) [95% interval]: AUROC | TPR | eq-fam recall")
+        for k, r in d[ds]["contrasts"].items():
+            print(f"   {k:28s} " + " | ".join(f"{r[q]['mean']:+.3f} ({r[q]['same_sign']}) {ci(r[q])}"
+                                             for q in ("t1_auroc", "t1_tpr5_tie", "eqfam_recall")))
+
+
+def groups():
+    d = LOAD(R2 / "group_summary.json")
+    host, per = d["ctu_device"], d["ctu_period"]
+    head("tab:groups: AUROC per host " + " ".join(x[6:] for x in host["samples"]) + " | per period "
+         + " ".join(x[5:] for x in per["samples"]) + " | host mean | difference from the MLP [95% CI] | hosts above the MLP")
+    for m, r in host["models"].items():
+        c = host["contrasts"].get(f"{m} - MLPBaseline")
+        c = c and c["t1_auroc"]
+        print(f"   {m:14s} " + " ".join(f"{v:.2f}" for v in r["t1_auroc"]["per_sample"]) + " | "
+              + " ".join(f"{v:.2f}" for v in per["models"][m]["t1_auroc"]["per_sample"]) + f" | {r['t1_auroc']['mean']:.2f}"
+              + (f" | {c['mean']:+.3f} [{c['ci_hier'][0]:+.3f},{c['ci_hier'][1]:+.3f}] | {sum(v > 0 for v in c['per_sample'])}"
+                 if c else ""))
+
+
+def period():
+    for strict in ("", "_strict"):
+        pre = "ctup_s_" if strict else "ctup_"
+        fold = LOAD(R2 / f"period_holdout{strict}.json")["folds"]
+        reset, refit = LOAD(R2 / f"period_recalibrate{strict}.json"), LOAD(R2 / f"period_adapt{strict}.json")
+        note = ", trained on the two other periods only" if strict else ""
+        head(f"tab:period / tab:period_full (Jul | Sep | Dec 2018{note}): F1, known rej %, eq-fam AUROC, eq-fam recall; "
+             "reset recall; refit recall | Own (in-period unknown flows, Dec)")
+        for m in fold[pre + PERIODS[0]]["models"]:
+            main = [fold[pre + p]["models"][m] for p in PERIODS]
+            line = " | ".join(f"{r['w_f1'][0]:.2f} {100 * r['known_rej'][0]:.0f} {r['eqfam_auroc'][0]:.2f} {r['eqfam_recall'][0]:.2f}"
+                              for r in main)
+            rs = [reset[pre + p]["models"].get(m) for p in PERIODS]
+            if all(rs):
+                line += " ; reset " + " ".join(f"{r['random_0.1']['eqfam_recall']:.2f}" for r in rs)
+            ad = [refit[pre + p]["models"].get(m, {}).get("S_pred_0.1") for p in PERIODS]
+            if all(ad):
+                line += " ; refit " + " ".join(f"{r['eqfam_recall']:.2f}" for r in ad) + f" | {ad[2]['period_recall']:.2f}"
+            print(f"   {m:14s} {line}")
+
+
+def patterns():
+    head("tab:patterns: unknown recall on common | rare declared-predicate patterns, CTU, CIC, TON")
+    d = {ds: LOAD(R2 / f"concept_fidelity_{ds}.json")["seen_patterns"] for ds in ("ctuk", "cicr", "ton")}
+    for m in d["ctuk"]["models"]:
+        print(f"   {m:14s} " + "   ".join(" | ".join(f"{np.mean([r[k] for r in d[ds]['models'][m]['rows']]):.2f}"
+              for k in ("recall_common", "recall_rare")) for ds in d))
+    print("   share common   " + "   ".join(f"{v['pooled_share_common']:.2f}" for v in d.values()))
+
+
+def concept_replacement():
+    head("tab:fidelity / tab:shared_vocab, CBM rows: F1 predicted | declared predicates | only wrong corrected | "
+         "% changed by declared predicates (ctuk_zv: CTU with the shared vocabulary)")
+    for ds in ("ctuk", "ctuk_zv", "cicr", "ton"):
+        d = LOAD(R2 / f"concept_fidelity_{ds}.json")
+        print(f"   {ds}: vocabulary ceiling F1 {d['completeness']['optimum']['weighted_f1']:.3f}")
+        for m, r in d["interventions"].items():
+            print(f"      {m:14s} {r['pred'][0]:.3f} | {r['declared'][0]:.3f} | {r['correct'][0]:.3f} | "
+                  f"{100 * r['changed_declared'][0]:.1f}")
+
+
+def influence():
+    head("tab:influence / tab:fidelity, NeSy-NIDS rows: alpha | rule share % | rule part larger % | neural/rule scale | "
+         "% changed: rules zero, rules mean, no neural branch, one rule flipped")
+    for ds in ("ctuk", "cicr", "ton"):
+        for la, r in LOAD(R2 / f"nesy_influence_{ds}.json")["lambda_alpha"].items():
+            pc = lambda k: 100 * r[k][0]
+            print(f"   {ds:5s} {la:5s} {r['alpha'][0]:.2f} | {pc('rule_share_of_margin'):.1f} | {pc('rule_part_larger'):.1f} | "
+                  f"{r['scale_neural'][0] / r['scale_rule'][0]:.0f} | {pc('rule_zero_changed'):.2f} "
+                  f"{pc('rule_mean_changed'):.2f} {pc('neural_zero_changed'):.1f} {pc('any_single_flip_changed'):.2f}")
+
+
+def shared_vocabulary():
+    head("tab:shared_vocab: F1 | eq-fam AUROC | eq-fam recall at tau, per corpus")
+    for ds in ("ctuk", "ctuk_zv", "ton"):
+        d = LOAD(R2 / f"openset_all_{ds}.json")["models"]
+        print(f"   {ds:8s}" + "  ".join(f"{m} {d[m]['w_f1'][0]:.3f}/{d[m]['eqfam_auroc'][0]:.3f}/{d[m]['eqfam_recall'][0]:.2f}"
+              for m in ("MLPBaseline", "JointCBM_g0", "HybridCBM", "SequentialCBM", "PostHocCBM") if m in d))
+    jc = [r["auroc"] for r in LOAD(CBM / "multiseed_ctuk_zv_v2_seeds.json") if r["variant"] == "JointCBM_g0"]
+    print(f"   ctuk_zv JointCBM AUROC, main-table flows {np.mean(jc):.3f}")
+    head("tab:shared_vocab, cross-corpus rows: F1 in-corpus | on the other corpus | after 50 local labels per class")
+    for k, runs in LOAD(R2 / "cross_corpus.json")["runs"].items():
+        for m, rs in runs.items():
+            if isinstance(rs, dict):
+                print(f"   {k:9s} {m:14s} {rs['f1_in']:.2f} | {rs['f1_cross']:.2f}"); continue
+            f = lambda q: np.mean([r[q] for r in rs])
+            ad = f" | {np.mean([x['f1_cross'] for r in rs for x in r['adapt']['50']]):.2f}" if "adapt" in rs[0] else ""
+            print(f"   {k:9s} {m:14s} {f('f1_in'):.2f} | {f('f1_cross'):.2f}{ad}")
+
+
 if __name__ == "__main__":
     for f in (protocol, table_main, splits, scorers, openset, fidelity, selectivity, geometry, transfer_and_selection,
-              revision_controls, device_followup):
+              revision_controls, device_followup, resamples, groups, period, patterns, concept_replacement, influence,
+              shared_vocabulary):
         f()

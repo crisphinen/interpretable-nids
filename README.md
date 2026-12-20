@@ -35,18 +35,21 @@ interpretable-nids/
 │   ├── run_*.py               # multi-seed runs, splits, scorers, fidelity, open-set, LOFO, geometry, sweeps
 │   └── make_*figure*.py       # paper figures
 ├── nesy/                      # NeSy-NIDS: rule bank, training with k-annealing, evaluation, fidelity
+├── round2/                    # second-round analyses: resampling, held-out hosts and periods, conventional detectors, transfer
 ├── checks/                    # paper_values.py: prints every table value from results/
 ├── data/                      # deterministic splits, one folder per experiment (see Data)
 ├── results/
 │   ├── cbm/                   # CBM/MLP checkpoints (ms/*.pt) and result JSONs
 │   ├── nesy/                  # NeSy-NIDS checkpoints and per-seed eval JSONs
+│   ├── round2/                # result files of the round2/ analyses
 │   └── figures/               # figures written by the analysis drivers
 ├── paper/                     # manuscript, supplement and figures (LaTeX)
 ├── preprocess/                # raw-data download and DuckDB build scripts
 ├── 02_make_splits.py          # original-feature CTU split (data/*.parquet, used by the λ ablations)
 ├── 04_make_splits_ciciot23.py # CIC-IoT-2023 splits (data/cicr, data/cicr_alt)
-├── 06_make_kfs_splits.py      # CTU splits: known-only features, submitted features, alternative, temporal
-├── 07_make_splits_ton.py      # TON_IoT splits (data/ton)
+├── 06_make_kfs_splits.py      # CTU splits: main, submitted features, alternative, temporal, resampled, host, period
+├── 07_make_splits_ton.py      # TON_IoT splits (data/ton, data/tond_*)
+├── 08_make_ctuk_n.py          # ctuk rows with the 33 NeSy-NIDS input columns (data/ctuk_n)
 ├── config.py, cic_config.py, ton_config.py
 ├── REPRODUCE.md               # every command, in run order
 └── requirements.txt
@@ -75,8 +78,12 @@ Each split folder holds `train`, `val`, `test_known` and `test_unknown` parquet 
 | `data/ctuko` | CTU-IoT-23, same rows, originally submitted feature list (ablation) | yes |
 | `data/ctualt`, `data/ctut` (+ `_o` controls) | CTU alternative known set and timestamp-ordered split | yes |
 | `data/ctuk_lofo_*` | CTU leave-one-family-out folds | yes |
-| `data/ton` | TON_IoT | yes |
-| `data/cicr`, `data/cicr_alt`, `data/cicr_lofo_*` | CIC-IoT-2023 | `vocab.json` only; regenerate (below) |
+| `data/ctuk_r1`–`ctuk_r4` | CTU resampled training sets | yes |
+| `data/ctud_h*` (+ `ctud_o_h*` controls) | CTU folds that hold out one infected host | yes |
+| `data/ctup_*` | CTU capture-period folds (Jul, Sep, Dec 2018). `_s_`: trained on the other two periods only; `_b_`: one or two training periods of fixed size; `_o_`: main feature list | yes |
+| `data/ctuk_n` | `ctuk` rows with the 33 NeSy-NIDS input columns (control) | yes |
+| `data/ton`, `data/tond_a30`, `data/tond_a31` | TON_IoT main split and held-out source addresses | yes |
+| `data/cicr`, `data/cicr_alt`, `data/cicr_r1`–`cicr_r4`, `data/cicr_lofo_*` | CIC-IoT-2023: main, alternative, resampled and leave-one-family-out | `vocab.json` only; regenerate (below) |
 | `data/*.parquet`, `data/ctu`, `data/cic` | original-feature CTU split and vocabularies, used by the λ and (λ, γ) ablations | parquet and vocab files |
 
 **CTU-IoT-23**: [Stratosphere Laboratory](https://www.stratosphereips.org/datasets-iot23). To regenerate the splits, build `data/iot23_3.duckdb` with the scripts in `preprocess/` and run `python 06_make_kfs_splits.py` (see `REPRODUCE.md` for the alternative, temporal and control splits).
@@ -85,7 +92,7 @@ Each split folder holds `train`, `val`, `test_known` and `test_unknown` parquet 
 
 1. `python preprocess/download_cciot23_csv.py` saves one folder per class under `downloads/csv/` and renames the server's `DDoS-PSHACK_FLOOD` / `DDoS-RSTFINFLOOD` folders to the names the config expects.
 2. `python preprocess/merge_ciciot23.py` builds `data/ciciot23.duckdb` (`--csv-dir` / `--out` to change paths).
-3. `python 04_make_splits_ciciot23.py --name cicr --order-by-rowid` writes `data/cicr` (about 60 GB RAM, 2 minutes); add `--alt` with `--name cicr_alt` for the alternative known set.
+3. `python 04_make_splits_ciciot23.py --name cicr --order-by-rowid` writes `data/cicr` (about 60 GB RAM, 2 minutes); add `--alt` with `--name cicr_alt` for the alternative known set, or `--sample-seed N` with `--name cicr_rN` (N = 1–4) for the resampled training sets. The parquet files in `data/cicr_lofo_*` are links into `data/cicr` and resolve once it exists.
 
 **TON_IoT**: [UNSW](https://research.unsw.edu.au/projects/toniot-datasets). `python 07_make_splits_ton.py` builds `data/ton` from the `Processed_Network_dataset` CSVs under `downloads/TON_IoT/` (or the glob in `TON_CSV_GLOB`).
 
@@ -93,13 +100,13 @@ Each split folder holds `train`, `val`, `test_known` and `test_unknown` parquet 
 
 ## Reproducing Results
 
-[`REPRODUCE.md`](REPRODUCE.md) gives every command in run order (splits, main runs, baselines, robustness splits, TON_IoT, fidelity, open-set, leave-family-out, geometry, sweeps), followed by the commands that regenerate the manuscript figures, and
+[`REPRODUCE.md`](REPRODUCE.md) gives every command in run order (splits, main runs, baselines, robustness splits, TON_IoT, fidelity, open-set, leave-family-out, geometry, sweeps), the commands that regenerate the manuscript figures and the second-round analyses in `round2/`, and
 
 ```bash
 python checks/paper_values.py
 ```
 
-prints every value in the manuscript and supplement tables from `results/`.
+prints every result in the manuscript and supplement tables from `results/`, under the table's LaTeX label.
 
 ---
 
@@ -109,22 +116,32 @@ prints every value in the manuscript and supplement tables from `results/`.
 
 | Manuscript table or figure | Split(s) | Results file(s) | Driver |
 |---|---|---|---|
-| Main results (F1, AUROC, TPR; submitted-list AUROC column) | `ctuk`, `ctuko`, `cicr` | `results/cbm/multiseed_{ds}_v2.json`, `results/cbm/baselines_{ds}.json`, `results/nesy/{ds}_{nesy,rule_only}_s*_eval.json` (F1), `results/nesy/shared_eval_{ds}.json` (AUROC, TPR) | `cbm/run_kfs_control.py`, `cbm/run_multiseed.py`, `nesy/run_kfs_control.sh`, `cbm/run_baselines.py` |
+| Main results (F1, AUROC; submitted-list AUROC column) | `ctuk`, `ctuko`, `cicr` | `results/cbm/multiseed_{ds}_v2.json`, `results/cbm/baselines_{ds}.json`, `results/nesy/{ds}_{nesy,rule_only}_s*_eval.json` (F1), `results/nesy/shared_eval_{ds}.json` (AUROC) | `cbm/run_kfs_control.py`, `cbm/run_multiseed.py`, `nesy/run_kfs_control.sh`, `cbm/run_baselines.py` |
+| Main results: TPR at exactly 5% FPR; accuracy and precision; 1D-CNN and LSTM rows | `ctuk`, `cicr` | `results/round2/table1_tie.json`; `openset_all_{ds}.json`; `conventional_{ds}.json` | `round2/table1_tie.py`, `round2/openset_all.py`, `round2/conventional_nids.py` |
 | Temporal split; JointCBM AUROC vs γ on every split | `ctut`, `ctut_o`, `ctualt`, `ctualt_o`, `cicr_alt` | `results/cbm/multiseed_{ds}_v2_seeds.json`, `results/nesy/ctut*_eval.json` | `cbm/run_multiseed.py` |
-| NeSy-NIDS scorer ablation | `ctuk`, `cicr` | `results/nesy/shared_eval_{ds}.json` | `nesy/run_shared_eval.py` |
+| NeSy-NIDS scorer ablation | `ctuk`, `cicr`, `ton` | `results/nesy/shared_eval_{ds}.json` | `nesy/run_shared_eval.py` |
 | Mahalanobis vs. energy by architecture | `ctuk`, `cicr`, `ton` | `results/cbm/scorer_factorial_{ctuk_ctuko,cicr,ton}.json` | `cbm/run_scorer_factorial.py` |
 | Leave-family-out scorer selection | `{ctuk,cicr}_lofo_*` | `results/cbm/lofo.json` | `cbm/run_lofo.py` |
 | Synthetic-outlier scorer selection | `ctuk`, `cicr`, `ton` | `results/cbm/scorer_selection_ctuk_cicr_ton.json` | `cbm/run_scorer_selection.py` |
-| Open-set (C+1), per-family, confusion matrix | `ctuk`, `cicr` | `results/cbm/openset_{ctuk,cicr}.json` | `cbm/run_openset.py` |
+| Open-set (C+1) and per-family results at τ (tied scores split) | `ctuk`, `cicr`, `ton` | `results/round2/openset_all_{ds}.json`, `results/round2/conventional_{ds}.json` | `round2/openset_all.py`, `round2/conventional_nids.py` |
+| Confusion matrix (strict rule, score > τ) | `cicr` | `results/cbm/openset_cicr.json` | `cbm/run_openset.py` |
+| Recall on common and rare concept patterns; vocabulary ceiling and concept replacement | `ctuk`, `cicr`, `ton` | `results/round2/concept_fidelity_{ds}.json` | `round2/concept_fidelity.py` |
+| Alignment test | `ctuk`, `cicr` | `results/round2/alignment_mechanism_{ds}.json` | `round2/alignment_mechanism.py` |
+| Resampled training sets and their intervals | `ctuk`, `cicr` and `_r1`–`_r4` | `results/round2/resample_summary.json` | `round2/run_resample_queue.sh`, `round2/resample_summary.py` |
+| Held-out hosts and capture periods | `ctud_h*`, `ctup_*` | `results/round2/group_summary.json` | `round2/group_summary.py` |
+| Capture-period holdout: F1 and rejection; threshold reset; refit; training on two periods | `ctup_*`; `_strict` files: `ctup_s_*` | `results/round2/period_{holdout,recalibrate,adapt,breadth}.json` | `round2/period_{holdout,recalibrate,adapt,breadth}.py` |
+| Shared concept vocabulary; transfer between CTU-IoT-23 and TON_IoT | `ctuk_zv` (`ctuk` flows, TON_IoT concepts), `ton` | `results/round2/{openset_all,concept_fidelity}_ctuk_zv.json`; `results/round2/cross_corpus.json` | `round2/cross_corpus.py` |
+| NeSy-NIDS branch contributions and rule interventions | `ctuk`, `cicr`, `ton` | `results/round2/nesy_influence_{ds}.json` | `round2/nesy_influence.py` |
+| Per-flow explanations; label conflicts; latency | `ctuk`, `cicr`, `ton` | `results/round2/{explain_flows,label_conflicts}_{ds}.json`; `latency.json` | `round2/{explain_flows,label_conflicts,latency}.py` |
 | Post-hoc detectors on the MLP | `ctuk`, `cicr` | `results/cbm/ood_baselines_{ds}_seeds.json` | `cbm/run_ood_baselines.py --seeds 5` |
-| Device-disjoint splits | CTU `ctud_h198`, `ctud_h111`, `ctud_h108` and the `ctud_o_*` controls; TON_IoT `tond_a30`, `tond_a31` | `results/cbm/multiseed_{ds}_v2.json`, `results/nesy/shared_eval_{ds}.json`, `results/nesy/{ds}_*_eval.json` | `06_make_kfs_splits.py --split device`, `07_make_splits_ton.py --holdout-attacker`, `cbm/run_multiseed.py`, `nesy/run_kfs_control.sh` |
+| Source-IP holdout (strict rule) | CTU `ctud_h198`, `ctud_h111`, `ctud_h108` and the `ctud_o_*` controls; TON_IoT `tond_a30`, `tond_a31` | `results/cbm/multiseed_{ds}_v2.json`, `results/nesy/shared_eval_{ds}.json`, `results/nesy/{ds}_*_eval.json` | `06_make_kfs_splits.py --split device`, `07_make_splits_ton.py --holdout-attacker`, `cbm/run_multiseed.py`, `nesy/run_kfs_control.sh` |
 | Open-set test with the held-out address's own unknown flows (AUROC, diagnostic TPR, validation-threshold rejection and recall); seen-address baselines | `ctud_h198`, `ctud_o_h198`, `tond_a30`, `tond_a31`; `ctuk`, `ton` | `results/cbm/device_openset.json` | `cbm/run_device_openset.py` |
 | CTU retained labels and flows without a DPKT match | `iot23_3.duckdb` | `results/cbm/ctu_label_counts.json` | `checks/ctu_label_counts.py` |
 | Same-class train/test duplicate shares | `ctuk`, `ctud_*`, `ton`, `tond_*` | `results/cbm/split_overlap.json` | `cbm/run_split_overlap.py` |
 | 95% confidence intervals of AUROC comparisons | `ctuk`, `cicr`, `ton` | `results/cbm/bootstrap_ci.json` | `cbm/run_bootstrap_ci.py` |
 | 8-unit bottleneck control | `ctuk`, `cicr`, `ton` | `results/cbm/bottleneck8_{ds}.json` | `cbm/run_bottleneck_control.py` |
 | Restored-features control | `ctuk_n` | `results/cbm/multiseed_ctuk_n_v2.json` | `08_make_ctuk_n.py`, `cbm/run_multiseed.py` |
-| Fidelity, branch agreement, α sweep, rule quality, threshold drift | `ctuk`, `cicr` | `results/cbm/fidelity_{ds}.json`, `results/nesy/fidelity_{ds}.json`, `results/nesy/rule_init_{ds}.json` | `cbm/run_fidelity.py`, `nesy/run_fidelity.py`, `nesy/run_rule_init.py` |
+| Fidelity, branch agreement, α sweep, rule quality (also `ton`), threshold drift | `ctuk`, `cicr` | `results/cbm/fidelity_{ds}.json`, `results/nesy/fidelity_{ds}.json`, `results/nesy/rule_init_{ds}.json` | `cbm/run_fidelity.py`, `nesy/run_fidelity.py`, `nesy/run_rule_init.py` |
 | Known-class geometry, LOCO, confounding figure, k_T sweep | `ctuk`, `cicr`, `ton` | `results/cbm/geometry.json` | `cbm/run_geometry.py` |
 | Leave-one-corpus-out geometry transfer | `ctuk`, `cicr`, `ton` | `results/cbm/geometry_transfer.json` | `cbm/run_geometry_transfer.py` |
 | λ sensitivity and (λ, γ) grid | `ctuk`, `cicr` | `results/cbm/lambdagrid_{ds}_seeds.json` | `cbm/run_lambda_grid.py` |
