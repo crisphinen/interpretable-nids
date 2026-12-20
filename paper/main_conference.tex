@@ -150,7 +150,7 @@ A CBM~\cite{koh2020concept} factors the classifier into two stages,
   \hat{\mathbf{c}} = g(\mathbf{x}),
   \quad\hat{y} = h(\hat{\mathbf{c}}),
 \end{equation}
-where $g:\mathbb{R}^d\to[0,1]^K$ is the concept encoder (an MLP $d{\to}256{\to}256{\to}64{\to}K$ with LayerNorm and ReLU) and $h:[0,1]^K\to\mathbb{R}^C$ is a linear classifier over the $C$ known classes. We define $K{=}8$ concepts per dataset (e.g.\ \textit{is\_high\_rate}: Rate${>}1000$\,pps; \textit{is\_beaconing}: $1.5{<}$IAT${<}5$\,s $\wedge$ $0.1{<}$Rate${<}5$; \textit{is\_incomplete\_handshake}: syn\_count${>}2$ $\wedge$ fin\_count${=}0$), each a binary label produced by a threshold rule on the raw features (Table~\ref{tab:concepts}). Because the labels are deterministic functions of the input, \emph{concept accuracy} measures how faithfully the bottleneck reproduces these declared predicates, not whether the predicates are semantically correct. $K{=}8$ balances vocabulary against the sample size the shared-covariance Mahalanobis fit needs.
+where $g:\mathbb{R}^d\to[0,1]^K$ is the concept encoder (an MLP $d{\to}256{\to}256{\to}64{\to}K$ with LayerNorm and ReLU) and $h:[0,1]^K\to\mathbb{R}^C$ is a linear classifier over the $C$ known classes. We define $K{=}8$ concepts per dataset (e.g.\ \textit{is\_high\_rate}: Rate${>}1000$\,pps; \textit{is\_beaconing}: $1.5{<}$IAT${<}5$\,s $\wedge$ $0.1{<}$Rate${<}5$; \textit{is\_incomplete\_handshake}: syn\_count${>}2$ $\wedge$ fin\_count${=}0$), each a binary label produced by a threshold rule on the raw features (Table~\ref{tab:concepts}). Because the labels are deterministic functions of these features, \emph{concept accuracy} measures how faithfully the bottleneck reproduces these declared predicates, not whether the predicates are semantically correct. $K{=}8$ balances vocabulary against the sample size the shared-covariance Mahalanobis fit needs.
 
 \begin{table}[t]
 \centering\small
@@ -162,7 +162,7 @@ where $g:\mathbb{R}^d\to[0,1]^K$ is the concept encoder (an MLP $d{\to}256{\to}2
 \toprule
 Concept & Definition \\
 \midrule
-\multicolumn{2}{@{}l}{\textbf{CTU-IoT-23} (raw units)} \\
+\multicolumn{2}{@{}l}{\textbf{CTU-IoT-23} (raw units; the 31 encoder inputs omit resp\_pkts and fin\_count)} \\
 is\_beaconing            & $1.5{<}$IAT${<}5.0$s $\wedge$ $0.1{<}$Rate${<}5.0$ \\
 is\_high\_rate           & Rate ${>}1000$\,pps \\
 is\_syn\_heavy           & syn\_count ${>}8$ \\
@@ -183,7 +183,7 @@ is\_high\_variance    & variance ${>}0.5$ (${>}8.07{\times}10^{5}$) \\
 is\_persistent        & fin\_count ${>}1.0$ (${>}0.78$) \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{TON\_IoT} (raw Zeek conn-log units)} \\
-is\_high\_rate           & (src\_pkts${+}$dst\_pkts)$/$duration ${>}1000$ \\
+is\_high\_rate           & (src\_pkts${+}$dst\_pkts)$/$duration (0 if duration${=}0$) ${>}1000$ \\
 is\_short\_connection    & $0{\le}$duration${<}0.01$s \\
 is\_persistent           & duration ${>}2.5$s \\
 is\_asymmetric           & dst\_pkts${=}0$ $\wedge$ src\_pkts${>}1$ \\
