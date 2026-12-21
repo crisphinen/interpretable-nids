@@ -207,7 +207,7 @@ Rule-only                  & $0.416$ & $0.770{\pm}.032$ & $0.770{\pm}.032$ & $0.
 \end{table}
 
 Known-class classification fails for every model. The held-out addresses' class traffic differs
-from the other addresses': no Benign or DDoS test flow of .198, and no test flow of .111, has an
+from the other addresses': two Benign and no DDoS test flows of .198, and one test flow of .111, have an
 exact same-class duplicate in training (Section~\ref{sec:device2}), and .198's $3{,}450$ Benign test
 flows are three distinct feature vectors. With the re-selected features every MLP, CBM and NeSy-NIDS
 run scores F1 $0.00$ on .198's Benign (which the MLP labels Okiru) and on one more class, fixing
@@ -373,7 +373,7 @@ the main text describes those comparisons as similar observed AUROC or as no con
 improvement. The TON\_IoT difference between JointCBM and
 the 8-unit bottleneck barely excludes zero, because the bottleneck varies widely across seeds.
 
-\textbf{Resampled training sets.} The intervals above hold the training sample fixed. To include sampling variation, we drew four further class-balanced known samples for CTU-IoT-23 and CIC-IoT-2023 with the main split's protocol and feature list. Every model was trained on each sample with five seeds and scored on that sample's own Table~\ref{M-tab:main} evaluation flows. Intervals resample the samples, then the seeds, then the unknown families (re-weighted), with $10{,}000$ replicates each. Table~\ref{tab:resample} gives each model, and Table~\ref{tab:resample_ci} the main differences. For most models the spread across samples is no larger than across seeds. The exception is SequentialCBM on CTU ($0.74$--$0.90$). Ten redraws of the unknown evaluation flows change AUROC by a standard deviation of $0.0003$--$0.0024$, and no difference in Table~\ref{tab:resample_ci} changes sign.
+\textbf{Resampled training sets.} The intervals above hold the training sample fixed. To include sampling variation, we drew four further class-balanced known samples for CTU-IoT-23 and CIC-IoT-2023 with the main split's protocol and feature list. Every model was trained on each sample with five seeds and scored on that sample's own Table~\ref{M-tab:main} evaluation flows. Intervals resample the samples, then the seeds, then the unknown families (re-weighted), with $10{,}000$ replicates each. Table~\ref{tab:resample} gives each model, and Table~\ref{tab:resample_ci} the main differences. For most models the spread across samples is no larger than across seeds. The exception is SequentialCBM on CTU ($0.74$--$0.90$). Ten redraws of the unknown evaluation flows change AUROC by a standard deviation of $0.0004$--$0.0033$, and no difference in Table~\ref{tab:resample_ci} changes sign.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -944,7 +944,7 @@ $1.7$--$2.6\%$ on CTU. Only differences below $0.025$ change direction. It is ev
 up to $3{,}000$ flows per held-out family, all families merged into one unknown class (9 on CTU, 29
 on CIC; main Table~\ref{M-tab:openset_agg}).
 
-The known rejection rate is close to target ($4.6$--$5.8\%$), and the coefficient of variation of $\tau$ across seeds is at most $0.11$. Table~\ref{tab:openset_all} gives every model on the three corpora. Open-set macro-F1 is $0.46$--$0.81$ on CTU-IoT-23 and $0.13$--$0.29$ on CIC-IoT-2023, largely a prevalence effect. For NeSy-NIDS on CIC-IoT-2023 (Table~\ref{tab:confusion}, seed 0), $18.5\%$ of the $84{,}514$ unknown flows exceed $\tau$ under the strict rule ($19.3\%$ with tied flows counted at their rejection probability). The rest are absorbed into known classes, which they outnumber about $17{:}1$, so known-class precision collapses (Benign $\approx0.07$). Reweighting the same matrix to equal known and unknown totals, with all conditional rates unchanged, raises macro-F1 from $\approx0.14$ to $\approx0.51$, an arithmetic check rather than a better model. We therefore base the detection claim on the prevalence-free per-family AUROC (Table~\ref{tab:openset_perfam}).
+The known rejection rate is close to target ($4.6$--$5.8\%$), and the coefficient of variation of $\tau$ across seeds is at most $0.11$ (CTU), $0.22$ (CIC) and $0.51$ (TON\_IoT). Table~\ref{tab:openset_all} gives every model on the three corpora. Open-set macro-F1 is $0.46$--$0.81$ on CTU-IoT-23 and $0.13$--$0.29$ on CIC-IoT-2023, largely a prevalence effect. For NeSy-NIDS on CIC-IoT-2023 (Table~\ref{tab:confusion}, seed 0), $18.5\%$ of the $84{,}514$ unknown flows exceed $\tau$ under the strict rule ($19.3\%$ with tied flows counted at their rejection probability). The rest are absorbed into known classes, which they outnumber about $17{:}1$, so known-class precision collapses (Benign $\approx0.07$). Reweighting the same matrix to equal known and unknown totals, with all conditional rates unchanged, raises macro-F1 from $\approx0.14$ to $\approx0.51$, an arithmetic check rather than a better model. We therefore base the detection claim on the prevalence-free per-family AUROC (Table~\ref{tab:openset_perfam}).
 
 \begin{table}[!htb]
 \centering\footnotesize
