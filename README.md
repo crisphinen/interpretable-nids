@@ -201,7 +201,7 @@ Weighted F1 on the known-class test split, with OOD AUROC and TPR at exactly 5% 
 **Main findings**
 
 - **Accuracy without full fidelity.** JointCBM, HybridCBM and NeSy-NIDS match the MLP on known classes, but their declared concepts and rules do not account for their class predictions. Replacing JointCBM's concepts with the declared predicates drops CTU F1 from 0.933 to 0.46–0.49. Removing all NeSy-NIDS rules changes 0.01% of CTU predictions, while removing its neural branch changes 68%. Its rules drive rejection instead.
-- **SequentialCBM decides from its concepts, and its vocabulary caps its accuracy.** Its CTU F1 is 0.567, against a ceiling of 0.578 for any classifier on the eight declared predicates.
+- **SequentialCBM decides from its concepts, and its vocabulary caps its accuracy.** Its CTU F1 is 0.567, against a ceiling of 0.578, the F1 of the most accurate classifier on the eight declared predicates.
 - **The NeSy-NIDS detection gain is specific to CTU-IoT-23.** Its AUROC is 0.027 above the MLP's across five training samples (95% CI [0.018, 0.035]) and higher on all six held-out hosts, but clearly higher on only one of three capture periods. Its TPR at 5% FPR is comparable. On CIC-IoT-2023, every concept and rule model detects fewer unknown attacks than the MLP. On TON_IoT, the NeSy-NIDS rule score is at chance.
 - **Unknown attacks are missed where they look like known traffic.** Every model rejects unknown flows on concept patterns common in known traffic less often than the rest.
 - **No neural model keeps its accuracy on an unseen CTU capture period.** Weighted F1 falls to 0.18–0.65. Local recalibration restores the rejection rate but detects at most 29% of that period's unknown flows.
