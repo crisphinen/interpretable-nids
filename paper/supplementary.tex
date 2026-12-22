@@ -373,12 +373,12 @@ the main text describes those comparisons as similar observed AUROC or as no con
 improvement. The TON\_IoT difference between JointCBM and
 the 8-unit bottleneck barely excludes zero, because the bottleneck varies widely across seeds.
 
-\textbf{Resampled training sets.} The intervals above hold the training sample fixed. To include sampling variation, we drew four further class-balanced known samples for CTU-IoT-23 and CIC-IoT-2023 with the main split's protocol and feature list. Every model was trained on each sample with five seeds and scored on that sample's own Table~\ref{M-tab:main} evaluation flows. Intervals resample the samples, then the seeds, then the unknown families (re-weighted), with $10{,}000$ replicates each. Table~\ref{tab:resample} gives each model, and Table~\ref{tab:resample_ci} the main differences. For most models the spread across samples is no larger than across seeds. The exception is SequentialCBM on CTU ($0.74$--$0.90$). Ten redraws of the unknown evaluation flows change AUROC by a standard deviation of $0.0004$--$0.0033$, and no difference in Table~\ref{tab:resample_ci} changes sign.
+\textbf{Resampled training sets.} The intervals above hold the training sample fixed. To include sampling variation, we drew four further class-balanced known samples for CTU-IoT-23 and CIC-IoT-2023 with the main split's protocol and feature list. Every model was trained on each sample with five seeds and scored on that sample's own Table~\ref{M-tab:main} evaluation flows. Intervals resample the samples, then the seeds, with $10{,}000$ replicates each. Those for recall also resample the unknown families. With families resampled, the CTU gain of NeSy-NIDS over the MLP is $+0.051$ ($[-0.004, 0.182]$) in AUROC on the open-set flows, and $+0.005$ ($[-0.049, 0.066]$) with families weighted equally. Table~\ref{tab:resample} gives each model, and Table~\ref{tab:resample_ci} the main differences. For most models the spread across samples is no larger than across seeds. The exception is SequentialCBM on CTU ($0.74$--$0.90$). Ten redraws of the unknown evaluation flows change AUROC by a standard deviation of $0.0004$--$0.0033$, and no difference in Table~\ref{tab:resample_ci} changes sign.
 
 \begin{table}[!htb]
 \centering\footnotesize
 \caption{Five class-balanced training samples $\times$ five seeds. AUROC: mean (seed std / sample
-std) [95\% interval over samples, seeds and unknown families]. TPR is at exactly 5\% FPR.}
+std) [95\% interval over samples and seeds]. TPR is at exactly 5\% FPR.}
 \label{tab:resample}
 \setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{%
@@ -408,7 +408,7 @@ RF                      & .648 (.030/.012) [.634,.663] & .438 & .703 (.009/.002)
 \begin{table}[!htb]
 \centering\footnotesize
 \caption{Differences across the five training samples: mean, samples with the same sign (of 5), and
-95\% interval over samples, seeds and unknown families. TPR is at exactly 5\% FPR, and recall is at $\tau$ with families weighted equally.}
+95\% interval over samples and seeds, and for recall also over unknown families. TPR is at exactly 5\% FPR, and recall is at $\tau$ with families weighted equally.}
 \label{tab:resample_ci}
 \setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{%
@@ -1192,14 +1192,14 @@ RF                      & .67 & 11 & .83 & .74 & .60 & 92 & .44 & .77 & .65 & 24
 The eight TON\_IoT concepts (main Table~\ref{M-tab:concepts}) read only Zeek connection fields:
 duration, packets in each direction, connection state and service. CTU-IoT-23 flows are Zeek
 connection records with the same fields, so the same definitions and thresholds apply. A missing duration counts as 0 on both, as in the TON\_IoT release. CIC-IoT-2023 computes same-named features over packet windows (the median inter-arrival time is $1.8$\,s for CTU C\&C-HeartBeat flows but about $1$\,ms across CIC-IoT-2023), so it is excluded. We retrained every CBM on CTU-IoT-23 with the shared vocabulary (five seeds). Three shared concepts barely vary on CTU,
-whose known flows are almost all unanswered SYNs (\textit{is\_incomplete\_handshake} ${\approx}1$,
+where $89\%$ of known test flows are unanswered SYNs (\textit{is\_incomplete\_handshake} ${\approx}1$,
 \textit{is\_responsive} and \textit{is\_web\_service} ${\approx}0$).
 
 \begin{table}[!htb]
 \centering\footnotesize
 \caption{CTU-IoT-23 with its own and with the shared vocabulary, and TON\_IoT (five seeds).
 Eq.-fam AUROC and recall at $\tau$ for MLP / JointCBM $\gamma{=}0$ / HybridCBM / SequentialCBM.
-Bottleneck: JointCBM against the same 8 units trained without concept labels (paper protocol). Lower rows (Section~\ref{sec:cross_corpus}): F1 in the same model order, trained on the column's corpus and tested on the other.}
+Bottleneck: JointCBM against the same 8 units trained without concept labels (paper protocol). Lower rows (Section~\ref{sec:cross_corpus}, three seeds): F1 in the same model order, trained on the column's corpus and tested on the other.}
 \label{tab:shared_vocab}
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\columnwidth}{!}{%
@@ -1217,7 +1217,7 @@ Eq.-fam recall at $\tau$ & .88/.51/.35/.49 & .88/.74/.66/.66 & .13/.06/.02/.02 \
 JointCBM vs.\ bottleneck AUROC & $0.823$ vs.\ $0.561$ & $0.826$ vs.\ $0.561$ & $0.650$ vs.\ $0.544$ \\
 \midrule
 F1 on the other corpus & -- & .32/.25/.25/.25 & .72/.57/.72/.33 \\
-\quad after 50 local labels & -- & .64/.27/.68/.31 & .76/.72/.89/.33 \\
+\quad after 50 labels per class & -- & .64/.27/.68/.31 & .76/.72/.89/.33 \\
 Pattern lookup F1, own / other & -- & $0.95$ / $0.26$ & $0.92$ / $0.33$ \\
 \bottomrule
 \end{tabular}}
