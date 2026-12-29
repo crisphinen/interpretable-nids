@@ -1,0 +1,32 @@
+[cicr_r4] train nesy la=0 seed=0
+[cicr_r4] done  nesy la=0 seed=0
+[cicr_r4] train nesy la=0.1 seed=0
+[cicr_r4] done  nesy la=0.1 seed=0
+[cicr_r4] train rule_only la=0 seed=0
+[cicr_r4] done  rule_only la=0 seed=0
+[cicr_r4] train nesy la=0 seed=1
+[cicr_r4] done  nesy la=0 seed=1
+[cicr_r4] train nesy la=0.1 seed=1
+[cicr_r4] done  nesy la=0.1 seed=1
+[cicr_r4] train rule_only la=0 seed=1
+[cicr_r4] done  rule_only la=0 seed=1
+[cicr_r4] train nesy la=0 seed=2
+[cicr_r4] done  nesy la=0 seed=2
+[cicr_r4] train nesy la=0.1 seed=2
+[cicr_r4] done  nesy la=0.1 seed=2
+[cicr_r4] train rule_only la=0 seed=2
+[cicr_r4] done  rule_only la=0 seed=2
+[cicr_r4] train nesy la=0 seed=3
+[cicr_r4] done  nesy la=0 seed=3
+[cicr_r4] train nesy la=0.1 seed=3
+[cicr_r4] done  nesy la=0.1 seed=3
+[cicr_r4] train rule_only la=0 seed=3
+[cicr_r4] done  rule_only la=0 seed=3
+[cicr_r4] train nesy la=0 seed=4
+[cicr_r4] done  nesy la=0 seed=4
+[cicr_r4] train nesy la=0.1 seed=4
+[cicr_r4] done  nesy la=0.1 seed=4
+[cicr_r4] train rule_only la=0 seed=4
+[cicr_r4] done  rule_only la=0 seed=4
+KFS CONTROL (NeSy) COMPLETE
+[cicr_r4] nesy COMPLETE

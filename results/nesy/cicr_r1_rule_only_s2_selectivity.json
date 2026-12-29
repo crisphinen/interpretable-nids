@@ -1,0 +1,58 @@
+{
+  "syn_flood_ddos": {
+    "Benign_Final": 0.0,
+    "DDoS-SYN_Flood": 0.9987999796867371,
+    "Mirai-greeth_flood": 0.00013333333481568843,
+    "Recon-PortScan": 0.0,
+    "VulnerabilityScan": 0.0
+  },
+  "udp_mirai_flood": {
+    "Benign_Final": 0.20200000703334808,
+    "DDoS-SYN_Flood": 0.0007999999797903001,
+    "Mirai-greeth_flood": 0.9983999729156494,
+    "Recon-PortScan": 0.23240000009536743,
+    "VulnerabilityScan": 0.46373334527015686
+  },
+  "recon_port_scan": {
+    "Benign_Final": 0.00013333333481568843,
+    "DDoS-SYN_Flood": 0.03266666829586029,
+    "Mirai-greeth_flood": 0.0006666666595265269,
+    "Recon-PortScan": 0.165066659450531,
+    "VulnerabilityScan": 0.021199999377131462
+  },
+  "vuln_scan": {
+    "Benign_Final": 0.01600000075995922,
+    "DDoS-SYN_Flood": 0.0018666667165234685,
+    "Mirai-greeth_flood": 0.0034666666761040688,
+    "Recon-PortScan": 0.11346666514873505,
+    "VulnerabilityScan": 0.12626667320728302
+  },
+  "benign_low_rate": {
+    "Benign_Final": 0.9801333546638489,
+    "DDoS-SYN_Flood": 0.00039999998989515007,
+    "Mirai-greeth_flood": 0.9713333249092102,
+    "Recon-PortScan": 0.6434666514396667,
+    "VulnerabilityScan": 0.8354666829109192
+  },
+  "large_payload_flood": {
+    "Benign_Final": 0.44200000166893005,
+    "DDoS-SYN_Flood": 0.0005333333392627537,
+    "Mirai-greeth_flood": 0.996399998664856,
+    "Recon-PortScan": 0.12573333084583282,
+    "VulnerabilityScan": 0.1305333375930786
+  },
+  "high_entropy_scan": {
+    "Benign_Final": 0.51746666431427,
+    "DDoS-SYN_Flood": 0.002400000113993883,
+    "Mirai-greeth_flood": 0.005866666790097952,
+    "Recon-PortScan": 0.1648000031709671,
+    "VulnerabilityScan": 0.23666666448116302
+  },
+  "short_connection_flood": {
+    "Benign_Final": 1.0,
+    "DDoS-SYN_Flood": 1.0,
+    "Mirai-greeth_flood": 1.0,
+    "Recon-PortScan": 1.0,
+    "VulnerabilityScan": 1.0
+  }
+}

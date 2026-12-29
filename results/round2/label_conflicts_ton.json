@@ -1,0 +1,39 @@
+{
+  "dataset": "ton",
+  "model_inputs": {
+    "features": "feature_cols",
+    "n_features": 23,
+    "n_distinct_test_vectors": 25353,
+    "optimum_accuracy": 0.9887466666666667,
+    "optimum_weighted_f1": 0.988735576699718,
+    "share_test_conflicting": 0.13176,
+    "share_test_conflicting_by_class": {
+      "normal": 0.13973333333333332,
+      "scanning": 0.3394666666666667,
+      "ddos": 0.0784,
+      "password": 0.096,
+      "injection": 0.0052
+    },
+    "conflict_class_sets_test_flows": {
+      "normal | scanning | ddos": 1897,
+      "normal | scanning": 635,
+      "normal | scanning | ddos | password | injection": 523,
+      "normal | scanning | ddos | injection": 346,
+      "normal | scanning | ddos | password": 316,
+      "ddos | injection": 282,
+      "normal | injection": 246,
+      "normal | password | injection": 189,
+      "normal | ddos | password | injection": 187,
+      "ddos | password": 176
+    },
+    "models": {
+      "MLPBaseline_s0": {
+        "accuracy": 0.90664,
+        "n_errors": 3501,
+        "share_errors_on_conflicting": 0.36732362182233647,
+        "error_rate_on_conflicting": 0.2602712001619105,
+        "error_rate_elsewhere": 0.06803034491231304
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "initial": {
+    "scan_single_probe": {
+      "coverage": 0.24845333333333333,
+      "n_fire": 9317,
+      "target_precision": 0.5687453042824944
+    },
+    "scan_no_payload": {
+      "coverage": 0.39525333333333335,
+      "n_fire": 14822,
+      "target_precision": 0.4705167993523141
+    },
+    "ddos_slow_persistent": {
+      "coverage": 0.10442666666666667,
+      "n_fire": 3916,
+      "target_precision": 0.8628702757916241
+    },
+    "password_short_login": {
+      "coverage": 0.26144,
+      "n_fire": 9804,
+      "target_precision": 0.6187270501835985
+    },
+    "injection_large_exchange": {
+      "coverage": 0.20570666666666668,
+      "n_fire": 7714,
+      "target_precision": 0.7739175525019445
+    },
+    "request_response": {
+      "coverage": 0.34541333333333335,
+      "n_fire": 12953,
+      "target_precision": 0.5224272369335289
+    },
+    "normal_dns_query": {
+      "coverage": 0.06624,
+      "n_fire": 2484,
+      "target_precision": 0.5821256038647343
+    },
+    "normal_no_orig_pkts": {
+      "coverage": 0.05869333333333333,
+      "n_fire": 2201,
+      "target_precision": 0.8800545206724216
+    }
+  },
+  "nesy": {
+    "scan_single_probe": {
+      "coverage_mean": 0.0,
+      "coverage_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scan_no_payload": {
+      "coverage_mean": 0.0,
+      "coverage_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ddos_slow_persistent": {
+      "coverage_mean": 0.4416053333333333,
+      "coverage_per_seed": [
+        0.9980533333333333,
+        0.11053333333333333,
+        0.0,
+        0.10138666666666667,
+        0.9980533333333333
+      ]
+    },
+    "password_short_login": {
+      "coverage_mean": 0.34143999999999997,
+      "coverage_per_seed": [
+        0.0,
+        0.8175466666666666,
+        0.0,
+        0.0,
+        0.8896533333333333
+      ]
+    },
+    "injection_large_exchange": {
+      "coverage_mean": 0.00176,
+      "coverage_per_seed": [
+        0.00176,
+        0.00176,
+        0.00176,
+        0.00176,
+        0.00176
+      ]
+    },
+    "request_response": {
+      "coverage_mean": 0.0007306666666666666,
+      "coverage_per_seed": [
+        2.6666666666666667e-05,
+        0.0035466666666666667,
+        2.6666666666666667e-05,
+        2.6666666666666667e-05,
+        2.6666666666666667e-05
+      ]
+    },
+    "normal_dns_query": {
+      "coverage_mean": 0.04888533333333333,
+      "coverage_per_seed": [
+        0.06624,
+        0.023253333333333334,
+        0.022453333333333332,
+        0.06624,
+        0.06624
+      ]
+    },
+    "normal_no_orig_pkts": {
+      "coverage_mean": 0.7917173333333334,
+      "coverage_per_seed": [
+        0.9992533333333333,
+        0.98008,
+        0.0,
+        0.9992266666666667,
+        0.9800266666666667
+      ]
+    }
+  },
+  "rule_only": {
+    "scan_single_probe": {
+      "coverage_mean": 0.9913546666666667,
+      "coverage_per_seed": [
+        0.9994133333333334,
+        0.97968,
+        0.9990933333333334,
+        0.9792533333333333,
+        0.9993333333333333
+      ]
+    },
+    "scan_no_payload": {
+      "coverage_mean": 0.8952053333333334,
+      "coverage_per_seed": [
+        0.9035733333333333,
+        0.8916266666666667,
+        0.8927733333333333,
+        0.8894133333333333,
+        0.89864
+      ]
+    },
+    "ddos_slow_persistent": {
+      "coverage_mean": 0.10618133333333332,
+      "coverage_per_seed": [
+        0.0948,
+        0.10877333333333333,
+        0.10874666666666667,
+        0.11186666666666667,
+        0.10672
+      ]
+    },
+    "password_short_login": {
+      "coverage_mean": 0.897344,
+      "coverage_per_seed": [
+        0.9038666666666667,
+        0.8912266666666666,
+        0.89,
+        0.9014933333333334,
+        0.9001333333333333
+      ]
+    },
+    "injection_large_exchange": {
+      "coverage_mean": 0.800352,
+      "coverage_per_seed": [
+        1.0,
+        1.0,
+        0.00176,
+        1.0,
+        1.0
+      ]
+    },
+    "request_response": {
+      "coverage_mean": 0.488576,
+      "coverage_per_seed": [
+        1.0,
+        0.36730666666666667,
+        0.0019466666666666666,
+        0.07362666666666667,
+        1.0
+      ]
+    },
+    "normal_dns_query": {
+      "coverage_mean": 0.031530666666666665,
+      "coverage_per_seed": [
+        0.022453333333333332,
+        0.023253333333333334,
+        0.023253333333333334,
+        0.06624,
+        0.022453333333333332
+      ]
+    },
+    "normal_no_orig_pkts": {
+      "coverage_mean": 0.9875999999999999,
+      "coverage_per_seed": [
+        0.9995733333333333,
+        0.97984,
+        0.98008,
+        0.9790933333333334,
+        0.9994133333333334
+      ]
+    }
+  },
+  "nesy_summary": {
+    "rules_at_most_0.2pct": 4,
+    "rules_at_least_80pct": 0
+  },
+  "rule_only_summary": {
+    "rules_at_most_0.2pct": 0,
+    "rules_at_least_80pct": 5
+  }
+}

@@ -1,0 +1,231 @@
+[ctud_h195] MLPBaseline    s0: TPR paper 0.0289 (stored 0.0289) tie-aware 0.0289; realised FPR 0.0050; distinct known scores 3086
+[ctud_h195] MLPBaseline    s1: TPR paper 0.2219 (stored 0.2219) tie-aware 0.2219; realised FPR 0.0067; distinct known scores 3090
+[ctud_h195] MLPBaseline    s2: TPR paper 0.2068 (stored 0.2068) tie-aware 0.2068; realised FPR 0.0052; distinct known scores 3086
+[ctud_h195] MLPBaseline    s3: TPR paper 0.0000 (stored 0.0000) tie-aware 0.0000; realised FPR 0.0000; distinct known scores 3088
+[ctud_h195] MLPBaseline    s4: TPR paper 0.0000 (stored 0.0000) tie-aware 0.0000; realised FPR 0.0000; distinct known scores 3087
+[ctud_h195] JointCBM_g0    s0: TPR paper 0.1171 (stored 0.1171) tie-aware 0.1171; realised FPR 0.0501; distinct known scores 3068
+[ctud_h195] JointCBM_g0    s1: TPR paper 0.1253 (stored 0.1253) tie-aware 0.1253; realised FPR 0.0501; distinct known scores 3084
+[ctud_h195] JointCBM_g0    s2: TPR paper 0.0529 (stored 0.0529) tie-aware 0.0529; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] JointCBM_g0    s3: TPR paper 0.1082 (stored 0.1082) tie-aware 0.1082; realised FPR 0.0501; distinct known scores 3066
+[ctud_h195] JointCBM_g0    s4: TPR paper 0.1663 (stored 0.1663) tie-aware 0.1663; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] JointCBM_g0.1  s0: TPR paper 0.1024 (stored 0.1024) tie-aware 0.1024; realised FPR 0.0501; distinct known scores 3071
+[ctud_h195] JointCBM_g0.1  s1: TPR paper 0.1780 (stored 0.1780) tie-aware 0.1780; realised FPR 0.0501; distinct known scores 3083
+[ctud_h195] JointCBM_g0.1  s2: TPR paper 0.1370 (stored 0.1370) tie-aware 0.1370; realised FPR 0.0491; distinct known scores 3066
+[ctud_h195] JointCBM_g0.1  s3: TPR paper 0.0806 (stored 0.0806) tie-aware 0.0806; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] JointCBM_g0.1  s4: TPR paper 0.1488 (stored 0.1488) tie-aware 0.1488; realised FPR 0.0501; distinct known scores 3068
+[ctud_h195] JointCBM_g0.5  s0: TPR paper 0.2788 (stored 0.2788) tie-aware 0.2788; realised FPR 0.0501; distinct known scores 3065
+[ctud_h195] JointCBM_g0.5  s1: TPR paper 0.2444 (stored 0.2444) tie-aware 0.2444; realised FPR 0.0501; distinct known scores 3074
+[ctud_h195] JointCBM_g0.5  s2: TPR paper 0.1755 (stored 0.1755) tie-aware 0.1755; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] JointCBM_g0.5  s3: TPR paper 0.1185 (stored 0.1185) tie-aware 0.1185; realised FPR 0.0501; distinct known scores 3063
+[ctud_h195] JointCBM_g0.5  s4: TPR paper 0.3678 (stored 0.3678) tie-aware 0.3678; realised FPR 0.0501; distinct known scores 3071
+[ctud_h195] JointCBM_g1.0  s0: TPR paper 0.3112 (stored 0.3112) tie-aware 0.3112; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] JointCBM_g1.0  s1: TPR paper 0.2458 (stored 0.2458) tie-aware 0.2458; realised FPR 0.0499; distinct known scores 3065
+[ctud_h195] JointCBM_g1.0  s2: TPR paper 0.0584 (stored 0.0584) tie-aware 0.0584; realised FPR 0.0501; distinct known scores 3071
+[ctud_h195] JointCBM_g1.0  s3: TPR paper 0.1061 (stored 0.1061) tie-aware 0.1061; realised FPR 0.0501; distinct known scores 3078
+[ctud_h195] JointCBM_g1.0  s4: TPR paper 0.1537 (stored 0.1537) tie-aware 0.1537; realised FPR 0.0501; distinct known scores 3067
+[ctud_h195] SequentialCBM  s0: TPR paper 0.3290 (stored 0.3290) tie-aware 0.3290; realised FPR 0.0451; distinct known scores 3049
+[ctud_h195] SequentialCBM  s1: TPR paper 0.4165 (stored 0.4165) tie-aware 0.4165; realised FPR 0.0501; distinct known scores 3022
+[ctud_h195] SequentialCBM  s2: TPR paper 0.2343 (stored 0.2343) tie-aware 0.2343; realised FPR 0.0496; distinct known scores 3041
+[ctud_h195] SequentialCBM  s3: TPR paper 0.3737 (stored 0.3737) tie-aware 0.3737; realised FPR 0.0501; distinct known scores 3039
+[ctud_h195] SequentialCBM  s4: TPR paper 0.4144 (stored 0.4144) tie-aware 0.4144; realised FPR 0.0501; distinct known scores 3039
+[ctud_h195] HybridCBM      s0: TPR paper 0.1559 (stored 0.1559) tie-aware 0.1559; realised FPR 0.0290; distinct known scores 3064
+[ctud_h195] HybridCBM      s1: TPR paper 0.1726 (stored 0.1726) tie-aware 0.1726; realised FPR 0.0501; distinct known scores 3058
+[ctud_h195] HybridCBM      s2: TPR paper 0.3935 (stored 0.3935) tie-aware 0.3935; realised FPR 0.0501; distinct known scores 3068
+[ctud_h195] HybridCBM      s3: TPR paper 0.3309 (stored 0.3309) tie-aware 0.3309; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] HybridCBM      s4: TPR paper 0.2259 (stored 0.2259) tie-aware 0.2259; realised FPR 0.0462; distinct known scores 3069
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h195] PostHocCBM     s0: TPR paper 0.3790 (stored 0.1779) tie-aware 0.3790; realised FPR 0.0501; distinct known scores 3069
+[ctud_h195] PostHocCBM     s1: TPR paper 0.4206 (stored 0.4150) tie-aware 0.4206; realised FPR 0.0501; distinct known scores 3075
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h195] PostHocCBM     s2: TPR paper 0.1301 (stored 0.1328) tie-aware 0.1301; realised FPR 0.0501; distinct known scores 3081
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h195] PostHocCBM     s3: TPR paper 0.1954 (stored 0.2084) tie-aware 0.1954; realised FPR 0.0491; distinct known scores 3078
+[ctud_h195] PostHocCBM     s4: TPR paper 0.6244 (stored 0.4322) tie-aware 0.6244; realised FPR 0.0501; distinct known scores 3075
+[ctud_h195] NeSy           s0: TPR paper 0.0611 (stored 0.0611) tie-aware 0.1137; realised FPR 0.0134; distinct known scores 19
+[ctud_h195] NeSy           s1: TPR paper 0.0527 (stored 0.0527) tie-aware 0.1124; realised FPR 0.0109; distinct known scores 19
+[ctud_h195] NeSy           s2: TPR paper 0.1736 (stored 0.1736) tie-aware 0.1736; realised FPR 0.0389; distinct known scores 19
+[ctud_h195] NeSy           s3: TPR paper 0.3252 (stored 0.3252) tie-aware 0.3702; realised FPR 0.0186; distinct known scores 18
+[ctud_h195] NeSy           s4: TPR paper 0.0526 (stored 0.0526) tie-aware 0.1073; realised FPR 0.0134; distinct known scores 20
+[ctud_h195] NeSy_a0.1      s0: TPR paper 0.0625 (stored 0.0625) tie-aware 0.1167; realised FPR 0.0134; distinct known scores 18
+[ctud_h195] NeSy_a0.1      s1: TPR paper 0.0627 (stored 0.0627) tie-aware 0.1306; realised FPR 0.0042; distinct known scores 18
+[ctud_h195] NeSy_a0.1      s2: TPR paper 0.1046 (stored 0.1046) tie-aware 0.1046; realised FPR 0.0084; distinct known scores 18
+[ctud_h195] NeSy_a0.1      s3: TPR paper 0.3251 (stored 0.3251) tie-aware 0.3704; realised FPR 0.0186; distinct known scores 18
+[ctud_h195] NeSy_a0.1      s4: TPR paper 0.0673 (stored 0.0673) tie-aware 0.1172; realised FPR 0.0136; distinct known scores 19
+[ctud_h195] RuleOnly       s0: TPR paper 0.2994 (stored 0.2994) tie-aware 0.3299; realised FPR 0.0201; distinct known scores 24
+[ctud_h195] RuleOnly       s1: TPR paper 0.2993 (stored 0.2993) tie-aware 0.3298; realised FPR 0.0201; distinct known scores 24
+[ctud_h195] RuleOnly       s2: TPR paper 0.2517 (stored 0.2517) tie-aware 0.2833; realised FPR 0.0178; distinct known scores 25
+[ctud_h195] RuleOnly       s3: TPR paper 0.2805 (stored 0.2805) tie-aware 0.3257; realised FPR 0.0114; distinct known scores 24
+[ctud_h195] RuleOnly       s4: TPR paper 0.1716 (stored 0.1716) tie-aware 0.2042; realised FPR 0.0174; distinct known scores 24
+[ctud_h195] DT             s0: TPR paper 0.0167 (stored 0.0167) tie-aware 0.0167; realised FPR 0.0501; distinct known scores 3082
+[ctud_h195] RF             s0: TPR paper 0.4174 (stored 0.4174) tie-aware 0.4192; realised FPR 0.0318; distinct known scores 83
+[ctud_h195] RF             s1: TPR paper 0.4695 (stored 0.4695) tie-aware 0.4696; realised FPR 0.0432; distinct known scores 86
+[ctud_h195] RF             s2: TPR paper 0.4486 (stored 0.4486) tie-aware 0.4488; realised FPR 0.0347; distinct known scores 83
+[ctud_h195] RF             s3: TPR paper 0.4456 (stored 0.4456) tie-aware 0.4459; realised FPR 0.0312; distinct known scores 95
+[ctud_h195] RF             s4: TPR paper 0.4629 (stored 0.4629) tie-aware 0.4632; realised FPR 0.0308; distinct known scores 85
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[ctud_h196] MLPBaseline    s0: TPR paper 0.2835 (stored 0.2835) tie-aware 0.2835; realised FPR 0.0500; distinct known scores 6834
+[ctud_h196] MLPBaseline    s1: TPR paper 0.3001 (stored 0.3001) tie-aware 0.3001; realised FPR 0.0500; distinct known scores 6826
+[ctud_h196] MLPBaseline    s2: TPR paper 0.2974 (stored 0.2974) tie-aware 0.2974; realised FPR 0.0500; distinct known scores 6828
+[ctud_h196] MLPBaseline    s3: TPR paper 0.3090 (stored 0.3090) tie-aware 0.3090; realised FPR 0.0500; distinct known scores 6804
+[ctud_h196] MLPBaseline    s4: TPR paper 0.2791 (stored 0.2791) tie-aware 0.2791; realised FPR 0.0500; distinct known scores 6826
+[ctud_h196] JointCBM_g0    s0: TPR paper 0.1049 (stored 0.1049) tie-aware 0.1049; realised FPR 0.0500; distinct known scores 6534
+[ctud_h196] JointCBM_g0    s1: TPR paper 0.2717 (stored 0.2717) tie-aware 0.2717; realised FPR 0.0500; distinct known scores 6595
+[ctud_h196] JointCBM_g0    s2: TPR paper 0.0534 (stored 0.0534) tie-aware 0.0534; realised FPR 0.0500; distinct known scores 6785
+[ctud_h196] JointCBM_g0    s3: TPR paper 0.1766 (stored 0.1766) tie-aware 0.1766; realised FPR 0.0500; distinct known scores 5764
+[ctud_h196] JointCBM_g0    s4: TPR paper 0.0565 (stored 0.0565) tie-aware 0.0565; realised FPR 0.0500; distinct known scores 6185
+[ctud_h196] JointCBM_g0.1  s0: TPR paper 0.0919 (stored 0.0919) tie-aware 0.0919; realised FPR 0.0500; distinct known scores 6298
+[ctud_h196] JointCBM_g0.1  s1: TPR paper 0.2548 (stored 0.2548) tie-aware 0.2548; realised FPR 0.0500; distinct known scores 6650
+[ctud_h196] JointCBM_g0.1  s2: TPR paper 0.0587 (stored 0.0587) tie-aware 0.0587; realised FPR 0.0500; distinct known scores 6774
+[ctud_h196] JointCBM_g0.1  s3: TPR paper 0.1422 (stored 0.1422) tie-aware 0.1422; realised FPR 0.0500; distinct known scores 6360
+[ctud_h196] JointCBM_g0.1  s4: TPR paper 0.0406 (stored 0.0406) tie-aware 0.0406; realised FPR 0.0500; distinct known scores 6066
+[ctud_h196] JointCBM_g0.5  s0: TPR paper 0.1262 (stored 0.1262) tie-aware 0.1262; realised FPR 0.0500; distinct known scores 6417
+[ctud_h196] JointCBM_g0.5  s1: TPR paper 0.3613 (stored 0.3613) tie-aware 0.3613; realised FPR 0.0500; distinct known scores 6611
+[ctud_h196] JointCBM_g0.5  s2: TPR paper 0.1705 (stored 0.1705) tie-aware 0.1705; realised FPR 0.0500; distinct known scores 6763
+[ctud_h196] JointCBM_g0.5  s3: TPR paper 0.1641 (stored 0.1641) tie-aware 0.1641; realised FPR 0.0500; distinct known scores 5557
+[ctud_h196] JointCBM_g0.5  s4: TPR paper 0.1651 (stored 0.1651) tie-aware 0.1651; realised FPR 0.0500; distinct known scores 6268
+[ctud_h196] JointCBM_g1.0  s0: TPR paper 0.2326 (stored 0.2326) tie-aware 0.2326; realised FPR 0.0500; distinct known scores 6529
+[ctud_h196] JointCBM_g1.0  s1: TPR paper 0.3076 (stored 0.3076) tie-aware 0.3076; realised FPR 0.0500; distinct known scores 6114
+[ctud_h196] JointCBM_g1.0  s2: TPR paper 0.2075 (stored 0.2075) tie-aware 0.2075; realised FPR 0.0500; distinct known scores 6741
+[ctud_h196] JointCBM_g1.0  s3: TPR paper 0.2817 (stored 0.2817) tie-aware 0.2817; realised FPR 0.0500; distinct known scores 5878
+[ctud_h196] JointCBM_g1.0  s4: TPR paper 0.2630 (stored 0.2630) tie-aware 0.2630; realised FPR 0.0500; distinct known scores 6047
+[ctud_h196] SequentialCBM  s0: TPR paper 0.6640 (stored 0.6640) tie-aware 0.6640; realised FPR 0.0500; distinct known scores 3540
+[ctud_h196] SequentialCBM  s1: TPR paper 0.6788 (stored 0.6788) tie-aware 0.6788; realised FPR 0.0500; distinct known scores 3575
+[ctud_h196] SequentialCBM  s2: TPR paper 0.5873 (stored 0.5873) tie-aware 0.5873; realised FPR 0.0500; distinct known scores 4316
+[ctud_h196] SequentialCBM  s3: TPR paper 0.6088 (stored 0.6088) tie-aware 0.6088; realised FPR 0.0500; distinct known scores 3545
+[ctud_h196] SequentialCBM  s4: TPR paper 0.6523 (stored 0.6523) tie-aware 0.6523; realised FPR 0.0500; distinct known scores 3494
+[ctud_h196] HybridCBM      s0: TPR paper 0.3446 (stored 0.3446) tie-aware 0.3446; realised FPR 0.0500; distinct known scores 5471
+[ctud_h196] HybridCBM      s1: TPR paper 0.4362 (stored 0.4362) tie-aware 0.4362; realised FPR 0.0500; distinct known scores 5448
+[ctud_h196] HybridCBM      s2: TPR paper 0.3878 (stored 0.3878) tie-aware 0.3878; realised FPR 0.0500; distinct known scores 5143
+[ctud_h196] HybridCBM      s3: TPR paper 0.5800 (stored 0.5800) tie-aware 0.5800; realised FPR 0.0500; distinct known scores 4133
+[ctud_h196] HybridCBM      s4: TPR paper 0.3306 (stored 0.3306) tie-aware 0.3306; realised FPR 0.0500; distinct known scores 5416
+[ctud_h196] PostHocCBM     s0: TPR paper 0.2750 (stored 0.2766) tie-aware 0.2750; realised FPR 0.0500; distinct known scores 6506
+[ctud_h196] PostHocCBM     s1: TPR paper 0.2667 (stored 0.2414) tie-aware 0.2667; realised FPR 0.0500; distinct known scores 6248
+[ctud_h196] PostHocCBM     s2: TPR paper 0.0600 (stored 0.0464) tie-aware 0.0600; realised FPR 0.0500; distinct known scores 6436
+[ctud_h196] PostHocCBM     s3: TPR paper 0.2949 (stored 0.2918) tie-aware 0.2949; realised FPR 0.0500; distinct known scores 5813
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h196] PostHocCBM     s4: TPR paper 0.2930 (stored 0.2783) tie-aware 0.2930; realised FPR 0.0500; distinct known scores 6591
+[ctud_h196] NeSy           s0: TPR paper 0.0145 (stored 0.0145) tie-aware 0.0145; realised FPR 0.0459; distinct known scores 18
+[ctud_h196] NeSy           s1: TPR paper 0.4365 (stored 0.4365) tie-aware 0.4365; realised FPR 0.0103; distinct known scores 13
+[ctud_h196] NeSy           s2: TPR paper 0.0514 (stored 0.0514) tie-aware 0.0514; realised FPR 0.0409; distinct known scores 17
+[ctud_h196] NeSy           s3: TPR paper 0.4371 (stored 0.4371) tie-aware 0.4371; realised FPR 0.0112; distinct known scores 11
+[ctud_h196] NeSy           s4: TPR paper 0.4366 (stored 0.4366) tie-aware 0.4366; realised FPR 0.0029; distinct known scores 11
+[ctud_h196] NeSy_a0.1      s0: TPR paper 0.0087 (stored 0.0087) tie-aware 0.0087; realised FPR 0.0468; distinct known scores 15
+[ctud_h196] NeSy_a0.1      s1: TPR paper 0.4365 (stored 0.4365) tie-aware 0.4365; realised FPR 0.0106; distinct known scores 12
+[ctud_h196] NeSy_a0.1      s2: TPR paper 0.1114 (stored 0.1114) tie-aware 0.1114; realised FPR 0.0128; distinct known scores 12
+[ctud_h196] NeSy_a0.1      s3: TPR paper 0.4372 (stored 0.4372) tie-aware 0.4372; realised FPR 0.0141; distinct known scores 10
+[ctud_h196] NeSy_a0.1      s4: TPR paper 0.4366 (stored 0.4366) tie-aware 0.4366; realised FPR 0.0026; distinct known scores 11
+[ctud_h196] RuleOnly       s0: TPR paper 0.0200 (stored 0.0200) tie-aware 0.0200; realised FPR 0.0304; distinct known scores 15
+[ctud_h196] RuleOnly       s1: TPR paper 0.0388 (stored 0.0388) tie-aware 0.0388; realised FPR 0.0464; distinct known scores 14
+[ctud_h196] RuleOnly       s2: TPR paper 0.0455 (stored 0.0455) tie-aware 0.0455; realised FPR 0.0335; distinct known scores 13
+[ctud_h196] RuleOnly       s3: TPR paper 0.4365 (stored 0.4365) tie-aware 0.4367; realised FPR 0.0000; distinct known scores 10
+[ctud_h196] RuleOnly       s4: TPR paper 0.0106 (stored 0.0106) tie-aware 0.0106; realised FPR 0.0338; distinct known scores 15
+[ctud_h196] DT             s0: TPR paper 0.3719 (stored 0.3719) tie-aware 0.3719; realised FPR 0.0500; distinct known scores 6539
+[ctud_h196] RF             s0: TPR paper 0.2793 (stored 0.2793) tie-aware 0.2798; realised FPR 0.0454; distinct known scores 48
+[ctud_h196] RF             s1: TPR paper 0.2604 (stored 0.2604) tie-aware 0.2643; realised FPR 0.0436; distinct known scores 65
+[ctud_h196] RF             s2: TPR paper 0.2502 (stored 0.2502) tie-aware 0.2502; realised FPR 0.0083; distinct known scores 52
+[ctud_h196] RF             s3: TPR paper 0.0392 (stored 0.0392) tie-aware 0.0392; realised FPR 0.0328; distinct known scores 60
+[ctud_h196] RF             s4: TPR paper 0.2351 (stored 0.2351) tie-aware 0.2351; realised FPR 0.0439; distinct known scores 64
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json
+[ctud_h197] MLPBaseline    s0: TPR paper 0.2826 (stored 0.2826) tie-aware 0.2826; realised FPR 0.0008; distinct known scores 2100
+[ctud_h197] MLPBaseline    s1: TPR paper 0.3287 (stored 0.3287) tie-aware 0.3287; realised FPR 0.0027; distinct known scores 2101
+[ctud_h197] MLPBaseline    s2: TPR paper 0.2818 (stored 0.2818) tie-aware 0.2818; realised FPR 0.0013; distinct known scores 2100
+[ctud_h197] MLPBaseline    s3: TPR paper 0.2972 (stored 0.2972) tie-aware 0.2972; realised FPR 0.0011; distinct known scores 2102
+[ctud_h197] MLPBaseline    s4: TPR paper 0.2969 (stored 0.2969) tie-aware 0.2969; realised FPR 0.0014; distinct known scores 2103
+[ctud_h197] JointCBM_g0    s0: TPR paper 0.1020 (stored 0.1020) tie-aware 0.1020; realised FPR 0.0500; distinct known scores 2103
+[ctud_h197] JointCBM_g0    s1: TPR paper 0.1098 (stored 0.1098) tie-aware 0.1098; realised FPR 0.0413; distinct known scores 2098
+[ctud_h197] JointCBM_g0    s2: TPR paper 0.1705 (stored 0.1709) tie-aware 0.1707; realised FPR 0.0499; distinct known scores 2098
+[ctud_h197] JointCBM_g0    s3: TPR paper 0.1168 (stored 0.1168) tie-aware 0.1168; realised FPR 0.0056; distinct known scores 2100
+[ctud_h197] JointCBM_g0    s4: TPR paper 0.0957 (stored 0.0957) tie-aware 0.0957; realised FPR 0.0500; distinct known scores 2098
+[ctud_h197] JointCBM_g0.1  s0: TPR paper 0.2081 (stored 0.2081) tie-aware 0.2081; realised FPR 0.0500; distinct known scores 2105
+[ctud_h197] JointCBM_g0.1  s1: TPR paper 0.4609 (stored 0.4609) tie-aware 0.4609; realised FPR 0.0314; distinct known scores 2095
+[ctud_h197] JointCBM_g0.1  s2: TPR paper 0.1368 (stored 0.1368) tie-aware 0.1368; realised FPR 0.0056; distinct known scores 2097
+[ctud_h197] JointCBM_g0.1  s3: TPR paper 0.1573 (stored 0.1573) tie-aware 0.1573; realised FPR 0.0500; distinct known scores 2101
+[ctud_h197] JointCBM_g0.1  s4: TPR paper 0.0952 (stored 0.0952) tie-aware 0.0952; realised FPR 0.0000; distinct known scores 2098
+[ctud_h197] JointCBM_g0.5  s0: TPR paper 0.1845 (stored 0.1845) tie-aware 0.1844; realised FPR 0.0500; distinct known scores 2103
+[ctud_h197] JointCBM_g0.5  s1: TPR paper 0.1809 (stored 0.1809) tie-aware 0.1809; realised FPR 0.0500; distinct known scores 2101
+[ctud_h197] JointCBM_g0.5  s2: TPR paper 0.1847 (stored 0.1847) tie-aware 0.1847; realised FPR 0.0009; distinct known scores 2096
+[ctud_h197] JointCBM_g0.5  s3: TPR paper 0.3749 (stored 0.3749) tie-aware 0.3749; realised FPR 0.0500; distinct known scores 2098
+[ctud_h197] JointCBM_g0.5  s4: TPR paper 0.1903 (stored 0.1903) tie-aware 0.1903; realised FPR 0.0461; distinct known scores 2097
+[ctud_h197] JointCBM_g1.0  s0: TPR paper 0.1582 (stored 0.1582) tie-aware 0.1582; realised FPR 0.0500; distinct known scores 2099
+[ctud_h197] JointCBM_g1.0  s1: TPR paper 0.1179 (stored 0.1179) tie-aware 0.1179; realised FPR 0.0257; distinct known scores 2101
+[ctud_h197] JointCBM_g1.0  s2: TPR paper 0.3744 (stored 0.3744) tie-aware 0.3744; realised FPR 0.0362; distinct known scores 2099
+[ctud_h197] JointCBM_g1.0  s3: TPR paper 0.3889 (stored 0.3889) tie-aware 0.3889; realised FPR 0.0500; distinct known scores 2100
+[ctud_h197] JointCBM_g1.0  s4: TPR paper 0.1479 (stored 0.1479) tie-aware 0.1479; realised FPR 0.0461; distinct known scores 2095
+[ctud_h197] SequentialCBM  s0: TPR paper 0.2033 (stored 0.2033) tie-aware 0.2033; realised FPR 0.0498; distinct known scores 1524
+[ctud_h197] SequentialCBM  s1: TPR paper 0.1430 (stored 0.1430) tie-aware 0.1431; realised FPR 0.0498; distinct known scores 1656
+[ctud_h197] SequentialCBM  s2: TPR paper 0.2081 (stored 0.2081) tie-aware 0.2081; realised FPR 0.0500; distinct known scores 1657
+[ctud_h197] SequentialCBM  s3: TPR paper 0.2179 (stored 0.2179) tie-aware 0.2179; realised FPR 0.0500; distinct known scores 1918
+[ctud_h197] SequentialCBM  s4: TPR paper 0.1222 (stored 0.1222) tie-aware 0.1222; realised FPR 0.0500; distinct known scores 1574
+[ctud_h197] HybridCBM      s0: TPR paper 0.3808 (stored 0.3808) tie-aware 0.3808; realised FPR 0.0500; distinct known scores 1953
+[ctud_h197] HybridCBM      s1: TPR paper 0.1594 (stored 0.1594) tie-aware 0.1594; realised FPR 0.0500; distinct known scores 1986
+[ctud_h197] HybridCBM      s2: TPR paper 0.1931 (stored 0.1931) tie-aware 0.1931; realised FPR 0.0500; distinct known scores 1974
+[ctud_h197] HybridCBM      s3: TPR paper 0.1441 (stored 0.1441) tie-aware 0.1441; realised FPR 0.0500; distinct known scores 1729
+[ctud_h197] HybridCBM      s4: TPR paper 0.2601 (stored 0.2601) tie-aware 0.2601; realised FPR 0.0500; distinct known scores 2001
+[ctud_h197] PostHocCBM     s0: TPR paper 0.1616 (stored 0.1601) tie-aware 0.1616; realised FPR 0.0500; distinct known scores 2081
+[ctud_h197] PostHocCBM     s1: TPR paper 0.1934 (stored 0.1876) tie-aware 0.1934; realised FPR 0.0500; distinct known scores 2058
+[ctud_h197] PostHocCBM     s2: TPR paper 0.1884 (stored 0.1920) tie-aware 0.1884; realised FPR 0.0500; distinct known scores 2021
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h197] PostHocCBM     s3: TPR paper 0.1685 (stored 0.2325) tie-aware 0.1685; realised FPR 0.0500; distinct known scores 2097
+[ctud_h197] PostHocCBM     s4: TPR paper 0.1757 (stored 0.1648) tie-aware 0.1757; realised FPR 0.0500; distinct known scores 2085
+[ctud_h197] NeSy           s0: TPR paper 0.4372 (stored 0.4372) tie-aware 0.4838; realised FPR 0.0008; distinct known scores 9
+[ctud_h197] NeSy           s1: TPR paper 0.4366 (stored 0.4366) tie-aware 0.4613; realised FPR 0.0240; distinct known scores 11
+[ctud_h197] NeSy           s2: TPR paper 0.1129 (stored 0.1129) tie-aware 0.1603; realised FPR 0.0001; distinct known scores 10
+[ctud_h197] NeSy           s3: TPR paper 0.2140 (stored 0.2140) tie-aware 0.2379; realised FPR 0.0243; distinct known scores 12
+[ctud_h197] NeSy           s4: TPR paper 0.4367 (stored 0.4367) tie-aware 0.4613; realised FPR 0.0240; distinct known scores 11
+[ctud_h197] NeSy_a0.1      s0: TPR paper 0.4372 (stored 0.4372) tie-aware 0.4834; realised FPR 0.0008; distinct known scores 9
+[ctud_h197] NeSy_a0.1      s1: TPR paper 0.4366 (stored 0.4366) tie-aware 0.4613; realised FPR 0.0240; distinct known scores 11
+[ctud_h197] NeSy_a0.1      s2: TPR paper 0.2279 (stored 0.2279) tie-aware 0.2757; realised FPR 0.0006; distinct known scores 8
+[ctud_h197] NeSy_a0.1      s3: TPR paper 0.4372 (stored 0.4372) tie-aware 0.4831; realised FPR 0.0008; distinct known scores 9
+[ctud_h197] NeSy_a0.1      s4: TPR paper 0.4367 (stored 0.4367) tie-aware 0.4836; realised FPR 0.0005; distinct known scores 9
+[ctud_h197] RuleOnly       s0: TPR paper 0.4627 (stored 0.4627) tie-aware 0.5251; realised FPR 0.0245; distinct known scores 7
+[ctud_h197] RuleOnly       s1: TPR paper 0.4306 (stored 0.4306) tie-aware 0.4930; realised FPR 0.0245; distinct known scores 7
+[ctud_h197] RuleOnly       s2: TPR paper 0.4633 (stored 0.4633) tie-aware 0.5166; realised FPR 0.0282; distinct known scores 9
+[ctud_h197] RuleOnly       s3: TPR paper 0.4624 (stored 0.4624) tie-aware 0.5248; realised FPR 0.0245; distinct known scores 8
+[ctud_h197] RuleOnly       s4: TPR paper 0.4624 (stored 0.4624) tie-aware 0.5248; realised FPR 0.0245; distinct known scores 8
+[ctud_h197] DT             s0: TPR paper 0.5293 (stored 0.5293) tie-aware 0.5293; realised FPR 0.0500; distinct known scores 2082
+[ctud_h197] RF             s0: TPR paper 0.2761 (stored 0.2761) tie-aware 0.3126; realised FPR 0.0324; distinct known scores 110
+[ctud_h197] RF             s1: TPR paper 0.3771 (stored 0.3771) tie-aware 0.4124; realised FPR 0.0329; distinct known scores 119
+[ctud_h197] RF             s2: TPR paper 0.3346 (stored 0.3346) tie-aware 0.3925; realised FPR 0.0220; distinct known scores 118
+[ctud_h197] RF             s3: TPR paper 0.2291 (stored 0.2291) tie-aware 0.2660; realised FPR 0.0322; distinct known scores 133
+[ctud_h197] RF             s4: TPR paper 0.1402 (stored 0.1402) tie-aware 0.1783; realised FPR 0.0316; distinct known scores 102
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/table1_tie.json

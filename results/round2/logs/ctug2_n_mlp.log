@@ -1,0 +1,27 @@
+  Train: (64400, 32), Val: (13800, 32)
+  Features: 32, Classes: 4, Concepts: 8
+    [MLPBaseline-s0] Epoch   1/50  loss=0.5343  val_f1=0.3379  patience=0/10
+    [MLPBaseline-s0] Epoch  10/50  loss=0.1556  val_f1=0.6299  patience=0/10
+    [MLPBaseline-s0] Epoch  20/50  loss=0.1420  val_f1=0.5961  patience=9/10
+    [MLPBaseline-s0] Early stop at epoch 21 (best epoch 11)
+  MLPBaseline    s0: valF1=0.6303 testF1=0.6680 AUROC=0.807 TPR=0.400
+    [MLPBaseline-s1] Epoch   1/50  loss=0.5414  val_f1=0.3364  patience=0/10
+    [MLPBaseline-s1] Epoch  10/50  loss=0.1457  val_f1=0.5846  patience=6/10
+    [MLPBaseline-s1] Early stop at epoch 14 (best epoch 4)
+  MLPBaseline    s1: valF1=0.6490 testF1=0.6427 AUROC=0.809 TPR=0.374
+    [MLPBaseline-s2] Epoch   1/50  loss=0.5414  val_f1=0.4151  patience=0/10
+    [MLPBaseline-s2] Epoch  10/50  loss=0.1434  val_f1=0.6156  patience=1/10
+    [MLPBaseline-s2] Epoch  20/50  loss=0.1419  val_f1=0.6159  patience=8/10
+    [MLPBaseline-s2] Early stop at epoch 22 (best epoch 12)
+  MLPBaseline    s2: valF1=0.6161 testF1=0.6456 AUROC=0.815 TPR=0.361
+    [MLPBaseline-s3] Epoch   1/50  loss=0.5193  val_f1=0.3372  patience=0/10
+    [MLPBaseline-s3] Epoch  10/50  loss=0.1469  val_f1=0.6158  patience=0/10
+    [MLPBaseline-s3] Epoch  20/50  loss=0.1422  val_f1=0.6161  patience=4/10
+    [MLPBaseline-s3] Early stop at epoch 26 (best epoch 16)
+  MLPBaseline    s3: valF1=0.6161 testF1=0.6257 AUROC=0.798 TPR=0.357
+    [MLPBaseline-s4] Epoch   1/50  loss=0.5386  val_f1=0.4185  patience=0/10
+    [MLPBaseline-s4] Epoch  10/50  loss=0.1435  val_f1=0.6155  patience=1/10
+    [MLPBaseline-s4] Epoch  20/50  loss=0.1428  val_f1=0.6160  patience=5/10
+    [MLPBaseline-s4] Early stop at epoch 25 (best epoch 15)
+  MLPBaseline    s4: valF1=0.6161 testF1=0.6454 AUROC=0.806 TPR=0.380
+[ctug2_n] wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/cbm/multiseed_ctug2_n_v2_seeds.json

@@ -1,0 +1,13 @@
+[ctuk_zv] A: 22 train patterns; lookup wF1=0.480 optimum wF1=0.480 acc=0.559; LR (paper) None; test flows in impure patterns (<0.9) 0.93
+[ctuk_zv] I: JointCBM_g0    pred=0.933 hard=0.915 correct-wrong-only=0.412 declared=0.365 (changed 0.52); all 8 concepts agree on 0.40 of flows
+[ctuk_zv] I: JointCBM_g0.1  pred=0.933 hard=0.905 correct-wrong-only=0.441 declared=0.327 (changed 0.56); all 8 concepts agree on 0.32 of flows
+[ctuk_zv] I: JointCBM_g0.5  pred=0.933 hard=0.912 correct-wrong-only=0.467 declared=0.414 (changed 0.47); all 8 concepts agree on 0.50 of flows
+[ctuk_zv] I: JointCBM_g1.0  pred=0.933 hard=0.919 correct-wrong-only=0.517 declared=0.429 (changed 0.45); all 8 concepts agree on 0.47 of flows
+[ctuk_zv] I: SequentialCBM  pred=0.476 hard=0.476 correct-wrong-only=0.477 declared=0.477 (changed 0.00); all 8 concepts agree on 1.00 of flows
+[ctuk_zv] I: HybridCBM      pred=0.933 hard=0.933 correct-wrong-only=0.933 declared=0.933 (changed 0.00); all 8 concepts agree on 0.99 of flows
+[ctuk_zv] A': held-out flows whose declared pattern occurs in known training: pooled 1.00, equal-family 0.95; in a common pattern (>=1% of known training, 5 patterns): pooled 0.36, equal-family 0.21
+[ctuk_zv] A': MLPBaseline    recall at tau: common pattern 0.204, rare 0.884; seen 0.640, unseen 1.000 (all 0.641)
+[ctuk_zv] A': JointCBM_g0    recall at tau: common pattern 0.053, rare 0.842; seen 0.559, unseen 1.000 (all 0.560)
+[ctuk_zv] A': SequentialCBM  recall at tau: common pattern 0.023, rare 0.852; seen 0.555, unseen 1.000 (all 0.556)
+[ctuk_zv] A': HybridCBM      recall at tau: common pattern 0.040, rare 0.831; seen 0.547, unseen 1.000 (all 0.548)
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/concept_fidelity_ctuk_zv.json

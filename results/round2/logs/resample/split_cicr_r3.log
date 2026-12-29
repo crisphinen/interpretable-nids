@@ -1,0 +1,52 @@
+Querying /mnt/4tbnvme/Ngari/projects/interpretable-nids/data/ciciot23.duckdb ...
+Loaded 46,771,423 rows across 34 classes
+label
+DDoS-ICMP_Flood            7200501
+DDoS-UDP_Flood             5412231
+DDoS-TCP_Flood             4497649
+DDoS-PSHACK_Flood          4094772
+DDoS-SYN_Flood             4059179
+DDoS-RSTFINFlood           4045279
+DDoS-SynonymousIP_Flood    3598133
+DoS-UDP_Flood              3072990
+DoS-TCP_Flood              2666156
+DoS-SYN_Flood              2028836
+Benign_Final               1098191
+Mirai-greeth_flood          991834
+Mirai-udpplain              890574
+Mirai-greip_flood           751646
+DDoS-ICMP_Fragmentation     452490
+VulnerabilityScan           373351
+MITM-ArpSpoofing            307560
+DDoS-UDP_Fragmentation      286925
+DDoS-ACK_Fragmentation      285075
+DNS_Spoofing                178898
+Recon-HostDiscovery         134378
+Recon-OSScan                 98259
+Recon-PortScan               82284
+DoS-HTTP_Flood               71861
+DDoS-HTTP_Flood              28790
+DDoS-SlowLoris               23426
+DictionaryBruteForce         13064
+BrowserHijacking              5859
+CommandInjection              5409
+SqlInjection                  5245
+XSS                           3846
+Backdoor_Malware              3218
+Recon-PingSweep               2262
+Uploading_Attack              1252
+
+Dropped 1,037 rows with NaN/Inf
+
+Undersampling known classes:
+  Benign_Final                         1,098,126 -> 50,000
+  DDoS-SYN_Flood                       4,059,097 -> 50,000
+  Mirai-greeth_flood                   991,774 -> 50,000
+  Recon-PortScan                        82,283 -> 50,000
+  VulnerabilityScan                    373,344 -> 50,000
+
+Split sizes: train=175,000  val=37,500  test_known=37,500  test_unknown=40,165,762
+Fitting StandardScaler on training features ...
+
+Saved splits + vocab.json to: /mnt/4tbnvme/Ngari/projects/interpretable-nids/data/cicr_r3
+n_features = 39

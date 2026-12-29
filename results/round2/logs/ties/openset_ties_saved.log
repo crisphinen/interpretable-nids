@@ -1,0 +1,193 @@
+[cicr_r1] DT             known rej   5.0 ->   5.0% | recall pooled 0.554 -> 0.554, eq-fam 0.542 -> 0.542 | q 0.00
+[cicr_r1] HybridCBM      known rej   5.2 ->   5.2% | recall pooled 0.205 -> 0.205, eq-fam 0.204 -> 0.204 | q 0.00
+[cicr_r1] JointCBM_g0    known rej   4.9 ->   4.9% | recall pooled 0.379 -> 0.379, eq-fam 0.371 -> 0.371 | q 0.00
+[cicr_r1] JointCBM_g0.1  known rej   5.2 ->   5.2% | recall pooled 0.375 -> 0.375, eq-fam 0.367 -> 0.367 | q 0.00
+[cicr_r1] JointCBM_g0.5  known rej   5.0 ->   5.0% | recall pooled 0.387 -> 0.387, eq-fam 0.379 -> 0.379 | q 0.00
+[cicr_r1] JointCBM_g1.0  known rej   4.9 ->   4.9% | recall pooled 0.385 -> 0.385, eq-fam 0.378 -> 0.378 | q 0.00
+[cicr_r1] MLPBaseline    known rej   5.0 ->   5.0% | recall pooled 0.524 -> 0.524, eq-fam 0.511 -> 0.511 | q 0.02
+[cicr_r1] NeSy           known rej   4.4 ->   5.3% | recall pooled 0.194 -> 0.206, eq-fam 0.189 -> 0.200 | q 0.45  <==
+[cicr_r1] NeSy_a0.1      known rej   4.6 ->   5.4% | recall pooled 0.175 -> 0.183, eq-fam 0.170 -> 0.178 | q 0.28
+[cicr_r1] PostHocCBM     known rej   5.3 ->   5.3% | recall pooled 0.257 -> 0.257, eq-fam 0.252 -> 0.252 | q 0.00
+[cicr_r1] RF             known rej   5.0 ->   5.0% | recall pooled 0.162 -> 0.162, eq-fam 0.160 -> 0.160 | q 0.00
+[cicr_r1] RuleOnly       known rej   4.0 ->   5.4% | recall pooled 0.183 -> 0.221, eq-fam 0.179 -> 0.217 | q 0.79  <==
+[cicr_r1] SequentialCBM  known rej   4.8 ->   4.8% | recall pooled 0.200 -> 0.200, eq-fam 0.199 -> 0.199 | q 0.00
+[cicr_r2] DT             known rej   5.2 ->   5.2% | recall pooled 0.555 -> 0.555, eq-fam 0.543 -> 0.543 | q 0.00
+[cicr_r2] HybridCBM      known rej   4.7 ->   4.7% | recall pooled 0.162 -> 0.162, eq-fam 0.162 -> 0.162 | q 0.00
+[cicr_r2] JointCBM_g0    known rej   4.8 ->   4.8% | recall pooled 0.388 -> 0.388, eq-fam 0.381 -> 0.381 | q 0.00
+[cicr_r2] JointCBM_g0.1  known rej   4.8 ->   4.8% | recall pooled 0.361 -> 0.361, eq-fam 0.354 -> 0.354 | q 0.00
+[cicr_r2] JointCBM_g0.5  known rej   4.9 ->   4.9% | recall pooled 0.367 -> 0.367, eq-fam 0.360 -> 0.360 | q 0.14
+[cicr_r2] JointCBM_g1.0  known rej   4.9 ->   4.9% | recall pooled 0.355 -> 0.355, eq-fam 0.349 -> 0.349 | q 0.00
+[cicr_r2] MLPBaseline    known rej   4.8 ->   4.8% | recall pooled 0.556 -> 0.556, eq-fam 0.542 -> 0.542 | q 0.00
+[cicr_r2] NeSy           known rej   4.4 ->   4.9% | recall pooled 0.196 -> 0.203, eq-fam 0.191 -> 0.198 | q 0.39
+[cicr_r2] NeSy_a0.1      known rej   4.3 ->   5.0% | recall pooled 0.198 -> 0.210, eq-fam 0.193 -> 0.205 | q 0.48  <==
+[cicr_r2] PostHocCBM     known rej   4.9 ->   4.9% | recall pooled 0.240 -> 0.240, eq-fam 0.236 -> 0.236 | q 0.00
+[cicr_r2] RF             known rej   4.8 ->   4.8% | recall pooled 0.146 -> 0.146, eq-fam 0.145 -> 0.145 | q 0.00
+[cicr_r2] RuleOnly       known rej   4.3 ->   5.2% | recall pooled 0.144 -> 0.150, eq-fam 0.140 -> 0.147 | q 0.35
+[cicr_r2] SequentialCBM  known rej   4.9 ->   4.9% | recall pooled 0.173 -> 0.173, eq-fam 0.172 -> 0.172 | q 0.00
+[cicr_r3] DT             known rej   4.9 ->   4.9% | recall pooled 0.555 -> 0.555, eq-fam 0.543 -> 0.543 | q 0.00
+[cicr_r3] HybridCBM      known rej   4.8 ->   4.8% | recall pooled 0.197 -> 0.197, eq-fam 0.196 -> 0.196 | q 0.10
+[cicr_r3] JointCBM_g0    known rej   4.8 ->   4.8% | recall pooled 0.405 -> 0.405, eq-fam 0.396 -> 0.396 | q 0.00
+[cicr_r3] JointCBM_g0.1  known rej   4.9 ->   4.9% | recall pooled 0.361 -> 0.361, eq-fam 0.354 -> 0.354 | q 0.15
+[cicr_r3] JointCBM_g0.5  known rej   4.8 ->   4.8% | recall pooled 0.371 -> 0.371, eq-fam 0.363 -> 0.363 | q 0.18
+[cicr_r3] JointCBM_g1.0  known rej   4.8 ->   4.8% | recall pooled 0.344 -> 0.344, eq-fam 0.339 -> 0.339 | q 0.00
+[cicr_r3] MLPBaseline    known rej   5.1 ->   5.1% | recall pooled 0.542 -> 0.542, eq-fam 0.529 -> 0.529 | q 0.11
+[cicr_r3] NeSy           known rej   4.0 ->   4.9% | recall pooled 0.161 -> 0.181, eq-fam 0.157 -> 0.176 | q 0.65  <==
+[cicr_r3] NeSy_a0.1      known rej   4.0 ->   4.9% | recall pooled 0.184 -> 0.206, eq-fam 0.179 -> 0.201 | q 0.41  <==
+[cicr_r3] PostHocCBM     known rej   4.4 ->   4.4% | recall pooled 0.227 -> 0.227, eq-fam 0.222 -> 0.222 | q 0.00
+[cicr_r3] RF             known rej   4.8 ->   4.8% | recall pooled 0.172 -> 0.172, eq-fam 0.170 -> 0.170 | q 0.00
+[cicr_r3] RuleOnly       known rej   3.9 ->   4.8% | recall pooled 0.173 -> 0.195, eq-fam 0.168 -> 0.191 | q 0.57  <==
+[cicr_r3] SequentialCBM  known rej   4.9 ->   4.9% | recall pooled 0.176 -> 0.176, eq-fam 0.172 -> 0.172 | q 0.10
+[cicr_r4] DT             known rej   5.1 ->   5.1% | recall pooled 0.557 -> 0.557, eq-fam 0.546 -> 0.546 | q 0.00
+[cicr_r4] HybridCBM      known rej   4.9 ->   4.9% | recall pooled 0.146 -> 0.146, eq-fam 0.146 -> 0.146 | q 0.00
+[cicr_r4] JointCBM_g0    known rej   5.2 ->   5.2% | recall pooled 0.361 -> 0.361, eq-fam 0.354 -> 0.354 | q 0.00
+[cicr_r4] JointCBM_g0.1  known rej   5.1 ->   5.1% | recall pooled 0.339 -> 0.339, eq-fam 0.333 -> 0.333 | q 0.00
+[cicr_r4] JointCBM_g0.5  known rej   5.2 ->   5.2% | recall pooled 0.327 -> 0.327, eq-fam 0.321 -> 0.321 | q 0.00
+[cicr_r4] JointCBM_g1.0  known rej   5.1 ->   5.1% | recall pooled 0.315 -> 0.315, eq-fam 0.310 -> 0.310 | q 0.00
+[cicr_r4] MLPBaseline    known rej   5.1 ->   5.1% | recall pooled 0.530 -> 0.530, eq-fam 0.517 -> 0.517 | q 0.00
+[cicr_r4] NeSy           known rej   4.0 ->   4.8% | recall pooled 0.201 -> 0.211, eq-fam 0.195 -> 0.206 | q 0.51  <==
+[cicr_r4] NeSy_a0.1      known rej   3.6 ->   4.9% | recall pooled 0.189 -> 0.206, eq-fam 0.184 -> 0.200 | q 0.63  <==
+[cicr_r4] PostHocCBM     known rej   4.9 ->   4.9% | recall pooled 0.221 -> 0.221, eq-fam 0.217 -> 0.217 | q 0.00
+[cicr_r4] RF             known rej   4.9 ->   4.9% | recall pooled 0.176 -> 0.176, eq-fam 0.174 -> 0.174 | q 0.00
+[cicr_r4] RuleOnly       known rej   3.9 ->   5.2% | recall pooled 0.152 -> 0.171, eq-fam 0.148 -> 0.168 | q 0.68  <==
+[cicr_r4] SequentialCBM  known rej   4.8 ->   4.8% | recall pooled 0.188 -> 0.188, eq-fam 0.187 -> 0.187 | q 0.00
+[ctuk_r1] DT             known rej   2.5 ->   5.3% | recall pooled 0.368 -> 0.368, eq-fam 0.600 -> 0.600 | q 0.29  <==
+[ctuk_r1] HybridCBM      known rej   4.5 ->   4.5% | recall pooled 0.425 -> 0.425, eq-fam 0.308 -> 0.308 | q 0.25
+[ctuk_r1] JointCBM_g0    known rej   4.7 ->   4.7% | recall pooled 0.309 -> 0.309, eq-fam 0.427 -> 0.427 | q 0.03
+[ctuk_r1] JointCBM_g0.1  known rej   4.6 ->   4.9% | recall pooled 0.373 -> 0.373, eq-fam 0.441 -> 0.441 | q 0.24
+[ctuk_r1] JointCBM_g0.5  known rej   4.6 ->   4.6% | recall pooled 0.426 -> 0.426, eq-fam 0.504 -> 0.504 | q 0.00
+[ctuk_r1] JointCBM_g1.0  known rej   4.7 ->   4.7% | recall pooled 0.450 -> 0.450, eq-fam 0.472 -> 0.472 | q 0.10
+[ctuk_r1] MLPBaseline    known rej   4.2 ->   4.6% | recall pooled 0.630 -> 0.630, eq-fam 0.865 -> 0.865 | q 0.51
+[ctuk_r1] NeSy           known rej   3.9 ->   4.7% | recall pooled 0.636 -> 0.674, eq-fam 0.785 -> 0.802 | q 0.58  <==
+[ctuk_r1] NeSy_a0.1      known rej   3.9 ->   4.8% | recall pooled 0.652 -> 0.657, eq-fam 0.802 -> 0.803 | q 0.44
+[ctuk_r1] PostHocCBM     known rej   4.5 ->   4.7% | recall pooled 0.466 -> 0.466, eq-fam 0.433 -> 0.433 | q 0.19
+[ctuk_r1] RF             known rej   3.6 ->   5.3% | recall pooled 0.637 -> 0.637, eq-fam 0.743 -> 0.743 | q 0.62  <==
+[ctuk_r1] RuleOnly       known rej   3.3 ->   4.7% | recall pooled 0.616 -> 0.617, eq-fam 0.775 -> 0.775 | q 0.42  <==
+[ctuk_r1] SequentialCBM  known rej   4.6 ->   4.6% | recall pooled 0.679 -> 0.679, eq-fam 0.448 -> 0.448 | q 0.27
+[ctuk_r2] DT             known rej   2.6 ->   4.9% | recall pooled 0.382 -> 0.382, eq-fam 0.602 -> 0.602 | q 0.27  <==
+[ctuk_r2] HybridCBM      known rej   4.4 ->   4.6% | recall pooled 0.383 -> 0.383, eq-fam 0.379 -> 0.379 | q 0.10
+[ctuk_r2] JointCBM_g0    known rej   5.2 ->   5.2% | recall pooled 0.404 -> 0.404, eq-fam 0.518 -> 0.518 | q 0.25
+[ctuk_r2] JointCBM_g0.1  known rej   5.1 ->   5.1% | recall pooled 0.446 -> 0.446, eq-fam 0.529 -> 0.529 | q 0.07
+[ctuk_r2] JointCBM_g0.5  known rej   4.9 ->   4.9% | recall pooled 0.496 -> 0.496, eq-fam 0.485 -> 0.485 | q 0.07
+[ctuk_r2] JointCBM_g1.0  known rej   5.0 ->   5.0% | recall pooled 0.545 -> 0.545, eq-fam 0.536 -> 0.536 | q 0.17
+[ctuk_r2] MLPBaseline    known rej   4.9 ->   5.4% | recall pooled 0.630 -> 0.630, eq-fam 0.848 -> 0.848 | q 0.50
+[ctuk_r2] NeSy           known rej   4.0 ->   5.0% | recall pooled 0.648 -> 0.668, eq-fam 0.807 -> 0.813 | q 0.52  <==
+[ctuk_r2] NeSy_a0.1      known rej   4.1 ->   5.0% | recall pooled 0.667 -> 0.691, eq-fam 0.813 -> 0.827 | q 0.54  <==
+[ctuk_r2] PostHocCBM     known rej   4.6 ->   4.9% | recall pooled 0.491 -> 0.491, eq-fam 0.459 -> 0.459 | q 0.16
+[ctuk_r2] RF             known rej   4.4 ->   4.8% | recall pooled 0.649 -> 0.649, eq-fam 0.739 -> 0.739 | q 0.06
+[ctuk_r2] RuleOnly       known rej   3.6 ->   5.3% | recall pooled 0.608 -> 0.609, eq-fam 0.769 -> 0.769 | q 0.49  <==
+[ctuk_r2] SequentialCBM  known rej   4.8 ->   4.8% | recall pooled 0.662 -> 0.663, eq-fam 0.445 -> 0.445 | q 0.10
+[ctuk_r3] DT             known rej   2.8 ->   5.0% | recall pooled 0.383 -> 0.383, eq-fam 0.604 -> 0.604 | q 0.26  <==
+[ctuk_r3] HybridCBM      known rej   5.1 ->   5.1% | recall pooled 0.493 -> 0.493, eq-fam 0.538 -> 0.538 | q 0.10
+[ctuk_r3] JointCBM_g0    known rej   4.9 ->   4.9% | recall pooled 0.360 -> 0.360, eq-fam 0.570 -> 0.570 | q 0.13
+[ctuk_r3] JointCBM_g0.1  known rej   4.8 ->   5.0% | recall pooled 0.440 -> 0.440, eq-fam 0.566 -> 0.566 | q 0.16
+[ctuk_r3] JointCBM_g0.5  known rej   4.8 ->   4.8% | recall pooled 0.531 -> 0.531, eq-fam 0.660 -> 0.660 | q 0.28
+[ctuk_r3] JointCBM_g1.0  known rej   4.9 ->   4.9% | recall pooled 0.618 -> 0.618, eq-fam 0.748 -> 0.748 | q 0.21
+[ctuk_r3] MLPBaseline    known rej   4.2 ->   4.6% | recall pooled 0.636 -> 0.636, eq-fam 0.867 -> 0.867 | q 0.44
+[ctuk_r3] NeSy           known rej   4.2 ->   4.8% | recall pooled 0.671 -> 0.691, eq-fam 0.802 -> 0.807 | q 0.37  <==
+[ctuk_r3] NeSy_a0.1      known rej   4.0 ->   4.7% | recall pooled 0.636 -> 0.663, eq-fam 0.795 -> 0.806 | q 0.41  <==
+[ctuk_r3] PostHocCBM     known rej   5.0 ->   5.1% | recall pooled 0.449 -> 0.449, eq-fam 0.362 -> 0.362 | q 0.08
+[ctuk_r3] RF             known rej   4.7 ->   5.1% | recall pooled 0.630 -> 0.630, eq-fam 0.705 -> 0.705 | q 0.13
+[ctuk_r3] RuleOnly       known rej   3.6 ->   4.6% | recall pooled 0.609 -> 0.610, eq-fam 0.769 -> 0.769 | q 0.32
+[ctuk_r3] SequentialCBM  known rej   4.8 ->   4.8% | recall pooled 0.672 -> 0.671, eq-fam 0.761 -> 0.761 | q 0.28
+[ctuk_r4] DT             known rej   2.3 ->   4.5% | recall pooled 0.123 -> 0.123, eq-fam 0.537 -> 0.537 | q 0.27  <==
+[ctuk_r4] HybridCBM      known rej   4.5 ->   5.1% | recall pooled 0.285 -> 0.285, eq-fam 0.320 -> 0.320 | q 0.26
+[ctuk_r4] JointCBM_g0    known rej   4.6 ->   5.0% | recall pooled 0.331 -> 0.331, eq-fam 0.498 -> 0.498 | q 0.40
+[ctuk_r4] JointCBM_g0.1  known rej   4.9 ->   5.1% | recall pooled 0.330 -> 0.330, eq-fam 0.427 -> 0.427 | q 0.39
+[ctuk_r4] JointCBM_g0.5  known rej   4.7 ->   4.7% | recall pooled 0.403 -> 0.403, eq-fam 0.525 -> 0.525 | q 0.07
+[ctuk_r4] JointCBM_g1.0  known rej   4.8 ->   4.8% | recall pooled 0.402 -> 0.402, eq-fam 0.445 -> 0.445 | q 0.20
+[ctuk_r4] MLPBaseline    known rej   4.3 ->   4.7% | recall pooled 0.633 -> 0.633, eq-fam 0.856 -> 0.856 | q 0.48
+[ctuk_r4] NeSy           known rej   3.9 ->   4.6% | recall pooled 0.675 -> 0.690, eq-fam 0.814 -> 0.818 | q 0.29  <==
+[ctuk_r4] NeSy_a0.1      known rej   3.8 ->   4.5% | recall pooled 0.668 -> 0.685, eq-fam 0.805 -> 0.810 | q 0.34  <==
+[ctuk_r4] PostHocCBM     known rej   4.1 ->   5.2% | recall pooled 0.417 -> 0.417, eq-fam 0.440 -> 0.440 | q 0.52  <==
+[ctuk_r4] RF             known rej   4.1 ->   4.6% | recall pooled 0.640 -> 0.640, eq-fam 0.781 -> 0.781 | q 0.47
+[ctuk_r4] RuleOnly       known rej   3.5 ->   4.6% | recall pooled 0.622 -> 0.623, eq-fam 0.777 -> 0.777 | q 0.35  <==
+[ctuk_r4] SequentialCBM  known rej   4.8 ->   4.8% | recall pooled 0.382 -> 0.382, eq-fam 0.367 -> 0.367 | q 0.21
+[ctuk_zv] DT             known rej   2.6 ->   4.9% | recall pooled 0.375 -> 0.375, eq-fam 0.602 -> 0.602 | q 0.27  <==
+[ctuk_zv] HybridCBM      known rej   3.9 ->   5.2% | recall pooled 0.548 -> 0.548, eq-fam 0.661 -> 0.661 | q 0.77  <==
+[ctuk_zv] JointCBM_g0    known rej   5.2 ->   5.2% | recall pooled 0.560 -> 0.560, eq-fam 0.737 -> 0.737 | q 0.00
+[ctuk_zv] JointCBM_g0.1  known rej   5.0 ->   5.1% | recall pooled 0.514 -> 0.514, eq-fam 0.725 -> 0.725 | q 0.10
+[ctuk_zv] JointCBM_g0.5  known rej   5.3 ->   5.3% | recall pooled 0.558 -> 0.558, eq-fam 0.728 -> 0.728 | q 0.00
+[ctuk_zv] JointCBM_g1.0  known rej   4.9 ->   5.1% | recall pooled 0.559 -> 0.559, eq-fam 0.727 -> 0.727 | q 0.18
+[ctuk_zv] MLPBaseline    known rej   4.9 ->   5.6% | recall pooled 0.641 -> 0.641, eq-fam 0.881 -> 0.881 | q 0.63
+[ctuk_zv] PostHocCBM     known rej   4.1 ->   5.2% | recall pooled 0.545 -> 0.545, eq-fam 0.630 -> 0.630 | q 0.69  <==
+[ctuk_zv] RF             known rej   5.0 ->   4.7% | recall pooled 0.645 -> 0.645, eq-fam 0.743 -> 0.743 | q 0.37
+[ctuk_zv] SequentialCBM  known rej   4.0 ->   5.1% | recall pooled 0.556 -> 0.556, eq-fam 0.661 -> 0.661 | q 0.84  <==
+[ctup_dec18] DT             known rej  61.9 ->  61.9% | recall pooled 0.873 -> 0.873, eq-fam 0.938 -> 0.938 | q 0.00
+[ctup_dec18] HybridCBM      known rej  48.6 ->  48.6% | recall pooled 0.492 -> 0.492, eq-fam 0.385 -> 0.385 | q 0.32
+[ctup_dec18] JointCBM_g0    known rej  49.1 ->  49.1% | recall pooled 0.737 -> 0.737, eq-fam 0.821 -> 0.821 | q 0.25
+[ctup_dec18] JointCBM_g0.1  known rej  47.5 ->  47.5% | recall pooled 0.685 -> 0.685, eq-fam 0.673 -> 0.673 | q 0.05
+[ctup_dec18] JointCBM_g0.5  known rej  41.3 ->  41.3% | recall pooled 0.662 -> 0.662, eq-fam 0.784 -> 0.784 | q 0.17
+[ctup_dec18] JointCBM_g1.0  known rej  45.1 ->  45.1% | recall pooled 0.639 -> 0.639, eq-fam 0.668 -> 0.668 | q 0.36
+[ctup_dec18] MLPBaseline    known rej  60.7 ->  60.7% | recall pooled 0.829 -> 0.829, eq-fam 0.933 -> 0.933 | q 0.15
+[ctup_dec18] NeSy           known rej  36.9 ->  45.2% | recall pooled 0.857 -> 0.889, eq-fam 0.889 -> 0.912 | q 0.40  <==
+[ctup_dec18] NeSy_a0.1      known rej  45.2 ->  49.3% | recall pooled 0.888 -> 0.904, eq-fam 0.911 -> 0.925 | q 0.20  <==
+[ctup_dec18] PostHocCBM     known rej  50.2 ->  50.2% | recall pooled 0.536 -> 0.536, eq-fam 0.437 -> 0.437 | q 0.29
+[ctup_dec18] RF             known rej  23.6 ->  23.6% | recall pooled 0.400 -> 0.400, eq-fam 0.475 -> 0.475 | q 0.25
+[ctup_dec18] RuleOnly       known rej  47.0 ->  48.2% | recall pooled 0.872 -> 0.874, eq-fam 0.881 -> 0.882 | q 0.43  <==
+[ctup_dec18] SequentialCBM  known rej  45.6 ->  45.6% | recall pooled 0.473 -> 0.473, eq-fam 0.406 -> 0.406 | q 0.26
+[ctup_jul18] DT             known rej  47.2 ->  47.2% | recall pooled 0.382 -> 0.382, eq-fam 0.602 -> 0.602 | q 0.30
+[ctup_jul18] HybridCBM      known rej  10.5 ->  10.5% | recall pooled 0.448 -> 0.448, eq-fam 0.347 -> 0.347 | q 0.43
+[ctup_jul18] JointCBM_g0    known rej  33.7 ->  33.7% | recall pooled 0.365 -> 0.365, eq-fam 0.384 -> 0.384 | q 0.15
+[ctup_jul18] JointCBM_g0.1  known rej  29.0 ->  29.0% | recall pooled 0.375 -> 0.375, eq-fam 0.438 -> 0.438 | q 0.28
+[ctup_jul18] JointCBM_g0.5  known rej  34.3 ->  34.3% | recall pooled 0.432 -> 0.432, eq-fam 0.389 -> 0.389 | q 0.09
+[ctup_jul18] JointCBM_g1.0  known rej  30.1 ->  30.1% | recall pooled 0.417 -> 0.417, eq-fam 0.377 -> 0.377 | q 0.02
+[ctup_jul18] MLPBaseline    known rej  65.1 ->  65.1% | recall pooled 0.645 -> 0.645, eq-fam 0.884 -> 0.884 | q 0.20
+[ctup_jul18] NeSy           known rej   6.1 ->   6.3% | recall pooled 0.666 -> 0.667, eq-fam 0.798 -> 0.802 | q 0.64
+[ctup_jul18] NeSy_a0.1      known rej   6.1 ->   6.5% | recall pooled 0.665 -> 0.676, eq-fam 0.806 -> 0.809 | q 0.64  <==
+[ctup_jul18] PostHocCBM     known rej  30.1 ->  30.1% | recall pooled 0.529 -> 0.529, eq-fam 0.403 -> 0.403 | q 0.48
+[ctup_jul18] RF             known rej  10.8 ->  10.8% | recall pooled 0.644 -> 0.644, eq-fam 0.743 -> 0.743 | q 0.26
+[ctup_jul18] RuleOnly       known rej  11.6 ->  11.6% | recall pooled 0.613 -> 0.613, eq-fam 0.764 -> 0.764 | q 0.55
+[ctup_jul18] SequentialCBM  known rej   2.9 ->   2.9% | recall pooled 0.419 -> 0.420, eq-fam 0.361 -> 0.362 | q 0.18
+[ctup_o_dec18] DT             known rej  40.2 ->  40.2% | recall pooled 0.796 -> 0.796, eq-fam 0.918 -> 0.918 | q 0.72
+[ctup_o_dec18] HybridCBM      known rej  52.3 ->  52.2% | recall pooled 0.427 -> 0.427, eq-fam 0.418 -> 0.418 | q 0.32
+[ctup_o_dec18] JointCBM_g0    known rej  59.8 ->  59.8% | recall pooled 0.561 -> 0.561, eq-fam 0.535 -> 0.535 | q 0.10
+[ctup_o_dec18] JointCBM_g0.1  known rej  48.5 ->  48.5% | recall pooled 0.623 -> 0.623, eq-fam 0.546 -> 0.546 | q 0.15
+[ctup_o_dec18] JointCBM_g0.5  known rej  55.6 ->  55.5% | recall pooled 0.617 -> 0.617, eq-fam 0.543 -> 0.542 | q 0.10
+[ctup_o_dec18] JointCBM_g1.0  known rej  41.5 ->  41.5% | recall pooled 0.628 -> 0.628, eq-fam 0.601 -> 0.601 | q 0.22
+[ctup_o_dec18] MLPBaseline    known rej  60.6 ->  60.6% | recall pooled 0.827 -> 0.827, eq-fam 0.932 -> 0.932 | q 0.56
+[ctup_o_dec18] NeSy           known rej  36.5 ->  45.1% | recall pooled 0.848 -> 0.880, eq-fam 0.891 -> 0.920 | q 0.53  <==
+[ctup_o_dec18] NeSy_a0.1      known rej  48.3 ->  50.4% | recall pooled 0.892 -> 0.898, eq-fam 0.932 -> 0.935 | q 0.41  <==
+[ctup_o_dec18] PostHocCBM     known rej  52.3 ->  52.2% | recall pooled 0.579 -> 0.579, eq-fam 0.590 -> 0.589 | q 0.08
+[ctup_o_dec18] RF             known rej  19.3 ->  19.3% | recall pooled 0.485 -> 0.485, eq-fam 0.507 -> 0.507 | q 0.22
+[ctup_o_dec18] RuleOnly       known rej  47.0 ->  48.2% | recall pooled 0.872 -> 0.874, eq-fam 0.881 -> 0.882 | q 0.43  <==
+[ctup_o_dec18] SequentialCBM  known rej  44.5 ->  44.9% | recall pooled 0.470 -> 0.472, eq-fam 0.448 -> 0.448 | q 0.60
+[ctup_o_jul18] DT             known rej  47.2 ->  47.2% | recall pooled 0.382 -> 0.382, eq-fam 0.602 -> 0.602 | q 0.30
+[ctup_o_jul18] HybridCBM      known rej  16.7 ->  16.7% | recall pooled 0.402 -> 0.402, eq-fam 0.342 -> 0.342 | q 0.48
+[ctup_o_jul18] JointCBM_g0    known rej  39.7 ->  39.7% | recall pooled 0.446 -> 0.446, eq-fam 0.471 -> 0.471 | q 0.23
+[ctup_o_jul18] JointCBM_g0.1  known rej  38.1 ->  38.1% | recall pooled 0.467 -> 0.467, eq-fam 0.541 -> 0.541 | q 0.18
+[ctup_o_jul18] JointCBM_g0.5  known rej  29.9 ->  29.9% | recall pooled 0.489 -> 0.489, eq-fam 0.425 -> 0.425 | q 0.39
+[ctup_o_jul18] JointCBM_g1.0  known rej  30.9 ->  30.9% | recall pooled 0.553 -> 0.553, eq-fam 0.616 -> 0.616 | q 0.11
+[ctup_o_jul18] MLPBaseline    known rej  65.1 ->  65.1% | recall pooled 0.643 -> 0.643, eq-fam 0.873 -> 0.873 | q 0.38
+[ctup_o_jul18] NeSy           known rej   5.9 ->   6.3% | recall pooled 0.688 -> 0.700, eq-fam 0.819 -> 0.822 | q 0.52  <==
+[ctup_o_jul18] NeSy_a0.1      known rej   7.3 ->   7.5% | recall pooled 0.666 -> 0.676, eq-fam 0.820 -> 0.823 | q 0.42  <==
+[ctup_o_jul18] PostHocCBM     known rej  30.0 ->  30.0% | recall pooled 0.405 -> 0.405, eq-fam 0.434 -> 0.434 | q 0.04
+[ctup_o_jul18] RF             known rej   3.7 ->   3.7% | recall pooled 0.635 -> 0.635, eq-fam 0.774 -> 0.774 | q 0.32
+[ctup_o_jul18] RuleOnly       known rej  11.6 ->  11.6% | recall pooled 0.613 -> 0.613, eq-fam 0.764 -> 0.764 | q 0.55
+[ctup_o_jul18] SequentialCBM  known rej   3.1 ->   3.1% | recall pooled 0.496 -> 0.497, eq-fam 0.368 -> 0.368 | q 0.29
+[ctup_o_sep18] DT             known rej  72.8 ->  72.8% | recall pooled 0.651 -> 0.651, eq-fam 0.761 -> 0.761 | q 0.49
+[ctup_o_sep18] HybridCBM      known rej  75.9 ->  75.9% | recall pooled 0.577 -> 0.577, eq-fam 0.392 -> 0.392 | q 0.00
+[ctup_o_sep18] JointCBM_g0    known rej  98.2 ->  98.2% | recall pooled 0.609 -> 0.609, eq-fam 0.669 -> 0.669 | q 0.11
+[ctup_o_sep18] JointCBM_g0.1  known rej  97.6 ->  97.6% | recall pooled 0.692 -> 0.692, eq-fam 0.766 -> 0.766 | q 0.13
+[ctup_o_sep18] JointCBM_g0.5  known rej  95.4 ->  95.4% | recall pooled 0.670 -> 0.670, eq-fam 0.838 -> 0.838 | q 0.10
+[ctup_o_sep18] JointCBM_g1.0  known rej  96.9 ->  96.9% | recall pooled 0.591 -> 0.591, eq-fam 0.663 -> 0.663 | q 0.03
+[ctup_o_sep18] MLPBaseline    known rej 100.0 -> 100.0% | recall pooled 0.720 -> 0.720, eq-fam 0.900 -> 0.900 | q 0.14
+[ctup_o_sep18] NeSy           known rej  84.3 ->  85.6% | recall pooled 0.690 -> 0.718, eq-fam 0.804 -> 0.812 | q 0.54  <==
+[ctup_o_sep18] NeSy_a0.1      known rej  79.3 ->  80.5% | recall pooled 0.740 -> 0.762, eq-fam 0.821 -> 0.827 | q 0.50  <==
+[ctup_o_sep18] PostHocCBM     known rej  95.2 ->  95.2% | recall pooled 0.717 -> 0.717, eq-fam 0.538 -> 0.538 | q 0.00
+[ctup_o_sep18] RF             known rej  92.2 ->  92.2% | recall pooled 0.674 -> 0.674, eq-fam 0.779 -> 0.779 | q 0.22
+[ctup_o_sep18] RuleOnly       known rej  77.0 ->  77.1% | recall pooled 0.623 -> 0.643, eq-fam 0.719 -> 0.775 | q 0.59  <==
+[ctup_o_sep18] SequentialCBM  known rej  96.2 ->  96.2% | recall pooled 0.553 -> 0.551, eq-fam 0.458 -> 0.458 | q 0.29
+[ctup_sep18] DT             known rej  60.6 ->  60.6% | recall pooled 0.374 -> 0.374, eq-fam 0.572 -> 0.572 | q 0.67
+[ctup_sep18] HybridCBM      known rej  77.3 ->  77.3% | recall pooled 0.398 -> 0.398, eq-fam 0.288 -> 0.288 | q 0.13
+[ctup_sep18] JointCBM_g0    known rej  95.2 ->  95.2% | recall pooled 0.645 -> 0.645, eq-fam 0.793 -> 0.793 | q 0.17
+[ctup_sep18] JointCBM_g0.1  known rej  95.8 ->  95.8% | recall pooled 0.655 -> 0.655, eq-fam 0.773 -> 0.773 | q 0.00
+[ctup_sep18] JointCBM_g0.5  known rej  95.0 ->  95.0% | recall pooled 0.664 -> 0.664, eq-fam 0.789 -> 0.789 | q 0.05
+[ctup_sep18] JointCBM_g1.0  known rej  96.1 ->  96.1% | recall pooled 0.643 -> 0.643, eq-fam 0.723 -> 0.723 | q 0.19
+[ctup_sep18] MLPBaseline    known rej 100.0 -> 100.0% | recall pooled 0.720 -> 0.720, eq-fam 0.897 -> 0.897 | q 0.15
+[ctup_sep18] NeSy           known rej  85.1 ->  85.7% | recall pooled 0.691 -> 0.718, eq-fam 0.805 -> 0.812 | q 0.35  <==
+[ctup_sep18] NeSy_a0.1      known rej  85.1 ->  85.1% | recall pooled 0.666 -> 0.701, eq-fam 0.760 -> 0.778 | q 0.41  <==
+[ctup_sep18] PostHocCBM     known rej  96.0 ->  96.0% | recall pooled 0.552 -> 0.552, eq-fam 0.568 -> 0.568 | q 0.00
+[ctup_sep18] RF             known rej  92.1 ->  92.1% | recall pooled 0.674 -> 0.674, eq-fam 0.773 -> 0.773 | q 0.46
+[ctup_sep18] RuleOnly       known rej  77.0 ->  77.1% | recall pooled 0.623 -> 0.643, eq-fam 0.719 -> 0.775 | q 0.59  <==
+[ctup_sep18] SequentialCBM  known rej  91.5 ->  91.5% | recall pooled 0.442 -> 0.441, eq-fam 0.488 -> 0.477 | q 0.32  <==
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_ties.json

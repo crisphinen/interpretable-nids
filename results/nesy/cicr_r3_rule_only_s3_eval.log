@@ -1,0 +1,68 @@
+
+============================================================
+  NeSy-NIDS Evaluation - cicr_r3  model=rule_only
+============================================================
+
+Loading checkpoint: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/cicr_r3_rule_only_s3.pt
+Loading data...
+
+  Known val samples: 37500   train: 175000   test_known: 37500
+  Unknown (OOD) samples: 9976
+
+Computing metrics...
+
+============================================================
+  Results - CICR_R3  rule_only  seed=3
+============================================================
+  Known F1 (weighted)    : 0.7174  (test_known: 0.7200)
+  OOD AUROC (Mahal)       : 0.7060
+  OOD AUROC (Energy)      : 0.6327
+  OOD AUROC (Comb-Avg)    : 0.6754
+  OOD AUROC (Comb-Max)    : 0.7097
+  OOD AUROC (Comb-Ada)    : 0.6754  (w_s=0.50, w_e=0.50)
+  TPR @ 5% FPR (Mahal)    : 0.2594
+  TPR @ 5% FPR (Comb-Avg) : 0.2436
+  Threshold tau           : 2.1740
+  Unk rejection rate      : 24.7%
+  Known rejection rate    : 5.4%
+  Mean rule crispness    : 1.0000  (soft, within 0.1: 0.8218)
+
+------------------------------------------------------------
+  Rule Analysis (k=10.0)
+------------------------------------------------------------
+
+  Rule                              Crisp   DAcc(hi)   DAcc(lo)
+  --------------------------------------------------------------
+  syn_flood_ddos                    1.000    -0.1541    -0.1992
+  udp_mirai_flood                   1.000    -0.1115    -0.2136
+  recon_port_scan                   1.000    -0.1312    -0.0340
+  vuln_scan                         1.000    -0.0818    -0.0493
+  benign_low_rate                   1.000    -0.0030    -0.0145
+  large_payload_flood               1.000    -0.0315    -0.2020
+  high_entropy_scan                 1.000    -0.0054    -0.1114
+  short_connection_flood            1.000    -0.1312    -0.0192
+
+  Rule class selectivity (mean activation per class at k=10.0):
+  Rule                            Benign_Fin  DDoS-SYN_F  Mirai-gree  Recon-Port  Vulnerabil
+  --------------------------------------------------------------------------------
+  syn_flood_ddos                       0.000       0.996       0.000       0.000       0.000
+  udp_mirai_flood                      0.031       0.000       0.996       0.040       0.089
+  recon_port_scan                      0.005       0.042       0.002       0.229       0.047
+  vuln_scan                            0.094       0.023       0.025       0.245       0.352
+  benign_low_rate                      0.995       0.002       0.999       0.925       0.993
+  large_payload_flood                  0.455       0.000       0.997       0.146       0.153
+  high_entropy_scan                    0.512       0.003       0.008       0.175       0.253
+  short_connection_flood               0.019       0.734       0.007       0.145       0.034
+
+  Learned thresholds:
+    syn_flood_ddos                : feat[3]gttheta=-1.507, feat[12]gttheta=0.568
+    udp_mirai_flood               : feat[22]lttheta=-1.076, feat[3]gttheta=-1.734
+    recon_port_scan               : feat[14]gttheta=0.458
+    vuln_scan                     : feat[13]gttheta=1.298, feat[3]gttheta=-1.290
+    benign_low_rate               : feat[3]lttheta=1.503, feat[12]lttheta=0.117
+    large_payload_flood           : feat[33]gttheta=0.038, feat[23]gttheta=-2.218
+    high_entropy_scan             : feat[38]gttheta=-0.128, feat[14]gttheta=-1.588
+    short_connection_flood        : feat[36]lttheta=1.511, feat[3]gttheta=-0.004
+
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/cicr_r3_rule_only_s3_eval.json
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/cicr_r3_rule_only_s3_selectivity.json

@@ -1,0 +1,32 @@
+{
+ "ctuk": {
+  "MLPBaseline": {
+   "us": 71.57400250434875,
+   "n_features": 31
+  },
+  "JointCBM_g0": {
+   "us": 84.19156074523926,
+   "n_features": 31
+  },
+  "NeSy": {
+   "us": 418.8218154013157,
+   "n_features": 33,
+   "params": 13313
+  }
+ },
+ "ctuko": {
+  "MLPBaseline": {
+   "us": 72.34932854771614,
+   "n_features": 37
+  },
+  "JointCBM_g0": {
+   "us": 84.93755012750626,
+   "n_features": 37
+  },
+  "NeSy": {
+   "us": 414.6965220570564,
+   "n_features": 37,
+   "params": 13825
+  }
+ }
+}

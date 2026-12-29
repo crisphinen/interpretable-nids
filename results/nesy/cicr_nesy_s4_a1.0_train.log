@@ -1,0 +1,21 @@
+
+============================================================
+  NeSy-NIDS Training
+  dataset=cicr  model=nesy  seed=4  device=cuda
+  lambda_sparse=0.0  lambda_alpha=1.0
+============================================================
+
+Loading data...
+  Train: (175000, 39), Val: (37500, 39)
+  Classes: 5, Rules: 8
+  Parameters: 14,154
+  [nesy_cicr_s4] Epoch   1/60  k=1.3  loss=0.7909  val_f1=0.7968  patience=0/12  alpha=0.592
+  [nesy_cicr_s4] Epoch  10/60  k=4.0  loss=0.4273  val_f1=0.8108  patience=2/12  alpha=0.882
+  [nesy_cicr_s4] Epoch  20/60  k=7.0  loss=0.4083  val_f1=0.8143  patience=5/12  alpha=0.929
+  [nesy_cicr_s4] Epoch  30/60  k=10.0  loss=0.4009  val_f1=0.8156  patience=1/12  alpha=0.943
+  [nesy_cicr_s4] Epoch  40/60  k=10.0  loss=0.3966  val_f1=0.8169  patience=1/12  alpha=0.949
+  [nesy_cicr_s4] Epoch  50/60  k=10.0  loss=0.3925  val_f1=0.8186  patience=0/12  alpha=0.952
+  [nesy_cicr_s4] Epoch  60/60  k=10.0  loss=0.3900  val_f1=0.8171  patience=10/12  alpha=0.954
+
+  Best val F1: 0.8186
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/cicr_nesy_s4_a1.0.pt

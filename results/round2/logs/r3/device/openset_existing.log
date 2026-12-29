@@ -1,0 +1,267 @@
+[ctud_h108] MLPBaseline    n=5 | wF1=0.5439 mP=0.512 mR=0.637 mF1=0.548 acc=0.627 | rej=63.0% unk recall pooled=0.642 eqfam=0.862 (1%: 0.728) unk prec=0.586 macroF1(C+1)=0.382 eqfam AUROC=0.716 | paper rule: rej=63.0% pooled=0.642 eqfam=0.862
+[ctud_h108] JointCBM_g0    n=5 | wF1=0.5405 mP=0.491 mR=0.637 mF1=0.545 acc=0.627 | rej=27.6% unk recall pooled=0.345 eqfam=0.444 (1%: 0.323) unk prec=0.629 macroF1(C+1)=0.447 eqfam AUROC=0.639 | paper rule: rej=27.6% pooled=0.345 eqfam=0.444
+[ctud_h108] JointCBM_g0.1  n=5 | wF1=0.5393 mP=0.490 mR=0.636 mF1=0.544 acc=0.625 | rej=24.5% unk recall pooled=0.318 eqfam=0.428 (1%: 0.321) unk prec=0.641 macroF1(C+1)=0.420 eqfam AUROC=0.569 | paper rule: rej=24.5% pooled=0.318 eqfam=0.428
+[ctud_h108] JointCBM_g0.5  n=5 | wF1=0.5467 mP=0.539 mR=0.638 mF1=0.552 acc=0.628 | rej=30.8% unk recall pooled=0.397 eqfam=0.468 (1%: 0.342) unk prec=0.628 macroF1(C+1)=0.472 eqfam AUROC=0.653 | paper rule: rej=30.8% pooled=0.397 eqfam=0.468
+[ctud_h108] JointCBM_g1.0  n=5 | wF1=0.5456 mP=0.526 mR=0.636 mF1=0.552 acc=0.626 | rej=30.0% unk recall pooled=0.357 eqfam=0.380 (1%: 0.286) unk prec=0.615 macroF1(C+1)=0.416 eqfam AUROC=0.628 | paper rule: rej=30.0% pooled=0.357 eqfam=0.380
+[ctud_h108] SequentialCBM  n=5 | wF1=0.3435 mP=0.434 mR=0.391 mF1=0.335 acc=0.401 | rej=14.7% unk recall pooled=0.467 eqfam=0.389 (1%: 0.230) unk prec=0.812 macroF1(C+1)=0.322 eqfam AUROC=0.608 | paper rule: rej=14.7% pooled=0.467 eqfam=0.389
+[ctud_h108] HybridCBM      n=5 | wF1=0.5436 mP=0.498 mR=0.637 mF1=0.547 acc=0.627 | rej=23.8% unk recall pooled=0.392 eqfam=0.335 (1%: 0.231) unk prec=0.703 macroF1(C+1)=0.449 eqfam AUROC=0.544 | paper rule: rej=23.8% pooled=0.392 eqfam=0.335
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h108] PostHocCBM     n=5 | wF1=0.4242 mP=0.521 mR=0.414 mF1=0.419 acc=0.418 | rej=36.3% unk recall pooled=0.359 eqfam=0.373 (1%: 0.293) unk prec=0.573 macroF1(C+1)=0.306 eqfam AUROC=0.523 | paper rule: rej=36.3% pooled=0.359 eqfam=0.373
+[ctud_h108] NeSy           n=5 | wF1=0.5524 mP=0.584 mR=0.640 mF1=0.556 acc=0.630 | rej=6.9% unk recall pooled=0.692 eqfam=0.819 (1%: 0.699) unk prec=0.933 macroF1(C+1)=0.558 eqfam AUROC=0.960 | paper rule: rej=6.6% pooled=0.673 eqfam=0.807
+[ctud_h108] NeSy_a0.1      n=5 | wF1=0.5414 mP=0.508 mR=0.635 mF1=0.545 acc=0.624 | rej=7.0% unk recall pooled=0.669 eqfam=0.807 (1%: 0.684) unk prec=0.930 macroF1(C+1)=0.545 eqfam AUROC=0.961 | paper rule: rej=6.7% pooled=0.659 eqfam=0.796
+[ctud_h108] RuleOnly       n=5 | wF1=0.4751 mP=0.659 mR=0.503 mF1=0.465 acc=0.514 | rej=12.7% unk recall pooled=0.614 eqfam=0.764 (1%: 0.662) unk prec=0.869 macroF1(C+1)=0.338 eqfam AUROC=0.937 | paper rule: rej=12.7% pooled=0.613 eqfam=0.764
+[ctud_h108] DT             n=1 | wF1=0.5363 mP=0.591 mR=0.610 mF1=0.536 acc=0.599 | rej=26.0% unk recall pooled=0.382 eqfam=0.602 (1%: 0.471) unk prec=0.672 macroF1(C+1)=0.445 eqfam AUROC=0.783 | paper rule: rej=26.0% pooled=0.382 eqfam=0.602
+[ctud_h108] RF             n=5 | wF1=0.6593 mP=0.617 mR=0.748 mF1=0.659 acc=0.741 | rej=28.5% unk recall pooled=0.659 eqfam=0.756 (1%: 0.756) unk prec=0.763 macroF1(C+1)=0.561 eqfam AUROC=0.825 | paper rule: rej=28.5% pooled=0.659 eqfam=0.756
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_all_ctud_h108.json
+[ctud_h111] MLPBaseline    n=5 | wF1=0.2275 mP=0.378 mR=0.307 mF1=0.228 acc=0.307 | rej=100.0% unk recall pooled=0.720 eqfam=0.893 (1%: 0.797) unk prec=0.500 macroF1(C+1)=0.118 eqfam AUROC=0.560 | paper rule: rej=100.0% pooled=0.720 eqfam=0.893
+[ctud_h111] JointCBM_g0    n=5 | wF1=0.2229 mP=0.358 mR=0.309 mF1=0.223 acc=0.309 | rej=86.2% unk recall pooled=0.642 eqfam=0.760 (1%: 0.565) unk prec=0.519 macroF1(C+1)=0.136 eqfam AUROC=0.300 | paper rule: rej=86.2% pooled=0.642 eqfam=0.760
+[ctud_h111] JointCBM_g0.1  n=5 | wF1=0.2138 mP=0.356 mR=0.302 mF1=0.214 acc=0.302 | rej=96.5% unk recall pooled=0.653 eqfam=0.791 (1%: 0.683) unk prec=0.485 macroF1(C+1)=0.137 eqfam AUROC=0.336 | paper rule: rej=96.5% pooled=0.653 eqfam=0.791
+[ctud_h111] JointCBM_g0.5  n=5 | wF1=0.1996 mP=0.314 mR=0.286 mF1=0.200 acc=0.286 | rej=96.8% unk recall pooled=0.666 eqfam=0.794 (1%: 0.648) unk prec=0.489 macroF1(C+1)=0.144 eqfam AUROC=0.361 | paper rule: rej=96.8% pooled=0.666 eqfam=0.794
+[ctud_h111] JointCBM_g1.0  n=5 | wF1=0.1956 mP=0.311 mR=0.278 mF1=0.196 acc=0.278 | rej=94.4% unk recall pooled=0.657 eqfam=0.779 (1%: 0.607) unk prec=0.491 macroF1(C+1)=0.153 eqfam AUROC=0.261 | paper rule: rej=94.4% pooled=0.657 eqfam=0.779
+[ctud_h111] SequentialCBM  n=5 | wF1=0.1919 mP=0.326 mR=0.297 mF1=0.192 acc=0.297 | rej=81.3% unk recall pooled=0.467 eqfam=0.457 (1%: 0.274) unk prec=0.443 macroF1(C+1)=0.130 eqfam AUROC=0.203 | paper rule: rej=81.3% pooled=0.466 eqfam=0.457
+[ctud_h111] HybridCBM      n=5 | wF1=0.1523 mP=0.342 mR=0.158 mF1=0.152 acc=0.158 | rej=72.0% unk recall pooled=0.373 eqfam=0.340 (1%: 0.102) unk prec=0.419 macroF1(C+1)=0.163 eqfam AUROC=0.236 | paper rule: rej=72.0% pooled=0.373 eqfam=0.340
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h111] PostHocCBM     n=5 | wF1=0.2044 mP=0.348 mR=0.306 mF1=0.204 acc=0.306 | rej=91.9% unk recall pooled=0.528 eqfam=0.522 (1%: 0.179) unk prec=0.443 macroF1(C+1)=0.128 eqfam AUROC=0.135 | paper rule: rej=91.9% pooled=0.528 eqfam=0.522
+[ctud_h111] NeSy           n=5 | wF1=0.1613 mP=0.327 mR=0.199 mF1=0.161 acc=0.199 | rej=76.7% unk recall pooled=0.727 eqfam=0.799 (1%: 0.508) unk prec=0.569 macroF1(C+1)=0.220 eqfam AUROC=0.364 | paper rule: rej=76.4% pooled=0.702 eqfam=0.793
+[ctud_h111] NeSy_a0.1      n=5 | wF1=0.1355 mP=0.315 mR=0.147 mF1=0.136 acc=0.147 | rej=74.8% unk recall pooled=0.771 eqfam=0.830 (1%: 0.574) unk prec=0.589 macroF1(C+1)=0.219 eqfam AUROC=0.363 | paper rule: rej=74.5% pooled=0.711 eqfam=0.814
+[ctud_h111] RuleOnly       n=5 | wF1=0.1770 mP=0.241 mR=0.284 mF1=0.177 acc=0.284 | rej=80.4% unk recall pooled=0.644 eqfam=0.784 (1%: 0.523) unk prec=0.528 macroF1(C+1)=0.192 eqfam AUROC=0.293 | paper rule: rej=80.1% pooled=0.644 eqfam=0.784
+[ctud_h111] DT             n=1 | wF1=0.6226 mP=0.615 mR=0.680 mF1=0.623 acc=0.680 | rej=59.0% unk recall pooled=0.374 eqfam=0.572 (1%: 0.572) unk prec=0.469 macroF1(C+1)=0.254 eqfam AUROC=0.353 | paper rule: rej=59.0% pooled=0.374 eqfam=0.572
+[ctud_h111] RF             n=5 | wF1=0.6456 mP=0.621 mR=0.714 mF1=0.646 acc=0.714 | rej=95.0% unk recall pooled=0.673 eqfam=0.772 (1%: 0.763) unk prec=0.496 macroF1(C+1)=0.178 eqfam AUROC=0.543 | paper rule: rej=95.0% pooled=0.673 eqfam=0.772
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_all_ctud_h111.json
+[ctud_h198] MLPBaseline    n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=50.5% unk recall pooled=0.581 eqfam=0.766 (1%: 0.685) unk prec=0.615 macroF1(C+1)=0.421 eqfam AUROC=0.747 | paper rule: rej=50.5% pooled=0.581 eqfam=0.766
+[ctud_h198] JointCBM_g0    n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=25.3% unk recall pooled=0.573 eqfam=0.640 (1%: 0.346) unk prec=0.776 macroF1(C+1)=0.379 eqfam AUROC=0.769 | paper rule: rej=25.3% pooled=0.573 eqfam=0.640
+[ctud_h198] JointCBM_g0.1  n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=15.2% unk recall pooled=0.586 eqfam=0.586 (1%: 0.429) unk prec=0.849 macroF1(C+1)=0.378 eqfam AUROC=0.837 | paper rule: rej=15.2% pooled=0.586 eqfam=0.586
+[ctud_h198] JointCBM_g0.5  n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=20.3% unk recall pooled=0.629 eqfam=0.678 (1%: 0.527) unk prec=0.815 macroF1(C+1)=0.386 eqfam AUROC=0.829 | paper rule: rej=20.3% pooled=0.629 eqfam=0.678
+[ctud_h198] JointCBM_g1.0  n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=12.7% unk recall pooled=0.610 eqfam=0.672 (1%: 0.439) unk prec=0.885 macroF1(C+1)=0.376 eqfam AUROC=0.864 | paper rule: rej=12.7% pooled=0.610 eqfam=0.672
+[ctud_h198] SequentialCBM  n=5 | wF1=0.4169 mP=0.625 mR=0.500 mF1=0.417 acc=0.500 | rej=0.0% unk recall pooled=0.551 eqfam=0.386 (1%: 0.225) unk prec=1.000 macroF1(C+1)=0.432 eqfam AUROC=0.690 | paper rule: rej=0.0% pooled=0.551 eqfam=0.386
+[ctud_h198] HybridCBM      n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=5.1% unk recall pooled=0.394 eqfam=0.301 (1%: 0.100) unk prec=0.947 macroF1(C+1)=0.337 eqfam AUROC=0.690 | paper rule: rej=5.1% pooled=0.394 eqfam=0.301
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctud_h198] PostHocCBM     n=5 | wF1=0.3172 mP=0.571 mR=0.400 mF1=0.317 acc=0.400 | rej=15.2% unk recall pooled=0.417 eqfam=0.549 (1%: 0.321) unk prec=0.797 macroF1(C+1)=0.263 eqfam AUROC=0.770 | paper rule: rej=15.2% pooled=0.417 eqfam=0.549
+[ctud_h198] NeSy           n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=4.5% unk recall pooled=0.658 eqfam=0.789 (1%: 0.651) unk prec=0.955 macroF1(C+1)=0.392 eqfam AUROC=0.933 | paper rule: rej=3.1% pooled=0.643 eqfam=0.765
+[ctud_h198] NeSy_a0.1      n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=3.8% unk recall pooled=0.653 eqfam=0.799 (1%: 0.630) unk prec=0.961 macroF1(C+1)=0.391 eqfam AUROC=0.937 | paper rule: rej=1.8% pooled=0.644 eqfam=0.788
+[ctud_h198] RuleOnly       n=5 | wF1=0.4164 mP=0.576 mR=0.499 mF1=0.416 acc=0.499 | rej=19.5% unk recall pooled=0.577 eqfam=0.744 (1%: 0.627) unk prec=0.806 macroF1(C+1)=0.318 eqfam AUROC=0.870 | paper rule: rej=15.2% pooled=0.568 eqfam=0.722
+[ctud_h198] DT             n=1 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=25.3% unk recall pooled=0.400 eqfam=0.609 (1%: 0.584) unk prec=0.687 macroF1(C+1)=0.334 eqfam AUROC=0.623 | paper rule: rej=25.3% pooled=0.400 eqfam=0.609
+[ctud_h198] RF             n=5 | wF1=0.4168 mP=0.375 mR=0.500 mF1=0.417 acc=0.500 | rej=22.3% unk recall pooled=0.431 eqfam=0.611 (1%: 0.611) unk prec=0.722 macroF1(C+1)=0.339 eqfam AUROC=0.638 | paper rule: rej=22.3% pooled=0.431 eqfam=0.611
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_all_ctud_h198.json

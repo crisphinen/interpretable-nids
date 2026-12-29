@@ -1,0 +1,38 @@
+{
+  "dataset": "cicr",
+  "model_inputs": {
+    "features": "feature_cols",
+    "n_features": 39,
+    "n_distinct_test_vectors": 36933,
+    "optimum_accuracy": 0.9999466666666667,
+    "optimum_weighted_f1": 0.9999466666666667,
+    "share_test_conflicting": 0.00032,
+    "share_test_conflicting_by_class": {
+      "Benign_Final": 0.0004,
+      "DDoS-SYN_Flood": 0.0,
+      "Mirai-greeth_flood": 0.0,
+      "Recon-PortScan": 0.0002666666666666667,
+      "VulnerabilityScan": 0.0009333333333333333
+    },
+    "conflict_class_sets_test_flows": {
+      "Benign_Final | VulnerabilityScan": 7,
+      "Recon-PortScan | VulnerabilityScan": 5
+    },
+    "models": {
+      "MLPBaseline_s0": {
+        "accuracy": 0.8196,
+        "n_errors": 6765,
+        "share_errors_on_conflicting": 0.0008869179600886918,
+        "error_rate_on_conflicting": 0.5,
+        "error_rate_elsewhere": 0.180297695262484
+      },
+      "NeSy_s0": {
+        "accuracy": 0.81904,
+        "n_errors": 6786,
+        "share_errors_on_conflicting": 0.0008841732979664014,
+        "error_rate_on_conflicting": 0.5,
+        "error_rate_elsewhere": 0.18085787451984636
+      }
+    }
+  }
+}

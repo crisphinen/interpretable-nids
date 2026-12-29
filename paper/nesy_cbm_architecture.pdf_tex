@@ -1,0 +1,104 @@
+%% Creator: Inkscape 1.4.2 (ebf0e94, 2025-05-08), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'nesy_cbm_architecture.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{526bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.4581749)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{nesy_cbm_architecture.pdf}}%
+    \put(0.13878327,0.42680608){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{(A) Concept bottleneck model (CBM)}\end{tabular}}}}%
+    \put(0.13878327,0.1986692){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{(B) NeSy-NIDS}\end{tabular}}}}%
+    \put(0.05608365,0.25475285){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Input}\end{tabular}}}}%
+    \put(0.05608365,0.23288973){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}flow\end{tabular}}}}%
+    \put(0.05608365,0.21577947){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}features\end{tabular}}}}%
+    \put(0.05608365,0.19771863){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\mathbf{x}$\end{tabular}}}}%
+    \put(0.19391635,0.34410646){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Concept}\end{tabular}}}}%
+    \put(0.19391635,0.3269962){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{encoder}\end{tabular}}}}%
+    \put(0.19391635,0.30798479){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize (3-layer MLP)\end{tabular}}}}%
+    \put(0.20057034,0.26996198){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize Expert override $\hat{\mathbf{c}}$\end{tabular}}}}%
+    \put(0.42015209,0.36311787){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Concept layer}\end{tabular}}}}%
+    \put(0.42015209,0.34410646){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize $K{=}8$ human-defined traffic concepts\end{tabular}}}}%
+    \put(0.42015209,0.29467681){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize concept scores $\hat{\mathbf{c}}$\end{tabular}}}}%
+    \put(0.42015209,0.27281369){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize $\gamma$-fidelity regularisation\end{tabular}}}}%
+    \put(0.66539924,0.35456274){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Linear classifier}\end{tabular}}}}%
+    \put(0.66539924,0.29277567){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Class logits}\end{tabular}}}}%
+    \put(0.66539924,0.27281369){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\mathbf{l}\in\mathbb{R}^{C}$\end{tabular}}}}%
+    \put(0.42965779,0.4039924){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize HybridCBM skip embedding\end{tabular}}}}%
+    \put(0.28136882,0.16539924){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Rule bank}\end{tabular}}}}%
+    \put(0.28136882,0.1473384){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize $R{=}8$ expert-defined rules\end{tabular}}}}%
+    \put(0.21673004,0.07224335){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize $\theta_i$\end{tabular}}}}%
+    \put(0.2851711,0.12737643){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\scriptsize learnable thresholds,\end{tabular}}}}%
+    \put(0.2851711,0.11140686){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\scriptsize $k$-annealed gates,\end{tabular}}}}%
+    \put(0.2851711,0.09543726){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\scriptsize binarised for audit\end{tabular}}}}%
+    \put(0.2851711,0.07946769){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\scriptsize and OOD scoring\end{tabular}}}}%
+    \put(0.51901141,0.16539924){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Rule activations}\end{tabular}}}}%
+    \put(0.51901141,0.14448669){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\mathbf{a}^{\mathrm{soft}},\ \mathbf{a}^{\mathrm{hard}}$\end{tabular}}}}%
+    \put(0.51901141,0.08460076){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Linear rule head}\end{tabular}}}}%
+    \put(0.51901141,0.06463878){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize $\mathbf{l}_{\mathrm{rule}}{=}\mathbf{W}\mathbf{a}^{\mathrm{soft}}{+}\mathbf{b}$\end{tabular}}}}%
+    \put(0.28136882,0.0309886){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Neural head (fallback)} $\mathrm{MLP}_\phi(\mathbf{x})$\end{tabular}}}}%
+    \put(0.68441065,0.08269962){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{$\alpha$-gate}\end{tabular}}}}%
+    \put(0.68441065,0.06368821){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize (learned weight)\end{tabular}}}}%
+    \put(0.68441065,0.16539924){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Class logits}\end{tabular}}}}%
+    \put(0.68441065,0.14448669){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\mathbf{l}\in\mathbb{R}^{C}$\end{tabular}}}}%
+    \put(0.52471483,0.11501901){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\scriptsize $\mathbf{a}^{\mathrm{soft}}$\end{tabular}}}}%
+    \put(0.60646388,0.0865019){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\alpha$\end{tabular}}}}%
+    \put(0.60836502,0.0418251){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$1{-}\alpha$\end{tabular}}}}%
+    \put(0.82889734,0.25){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Mahalanobis}\end{tabular}}}}%
+    \put(0.82889734,0.23098859){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize \textbf{OOD detector}\end{tabular}}}}%
+    \put(0.9486692,0.26425856){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{Class}\end{tabular}}}}%
+    \put(0.9486692,0.24524715){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{prediction}\end{tabular}}}}%
+    \put(0.9486692,0.22623574){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{and}\end{tabular}}}}%
+    \put(0.9486692,0.20722433){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{OOD}\end{tabular}}}}%
+    \put(0.9486692,0.18821293){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\textbf{score}\end{tabular}}}}%
+    \put(0.57984791,0.23992395){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\hat{\mathbf{c}}$\end{tabular}}}}%
+    \put(0.57984791,0.20190113){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}\scriptsize $\mathbf{a}^{\mathrm{hard}}$\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

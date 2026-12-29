@@ -1,0 +1,137 @@
+{
+  "jul18": {
+    "n_pool": 6951,
+    "n_in_period": 0,
+    "outside_share": 1.0,
+    "n_archive": 32344,
+    "archive_outside_share": 1.0,
+    "families": {
+      "Attack": {
+        "n": 3000,
+        "in_period": 0
+      },
+      "C&C": {
+        "n": 3000,
+        "in_period": 0
+      },
+      "C&C-FileDownload": {
+        "n": 53,
+        "in_period": 0
+      },
+      "C&C-HeartBeat-Attack": {
+        "n": 834,
+        "in_period": 0
+      },
+      "C&C-HeartBeat-FileDownload": {
+        "n": 11,
+        "in_period": 0
+      },
+      "C&C-Mirai": {
+        "n": 2,
+        "in_period": 0
+      },
+      "C&C-Torii": {
+        "n": 30,
+        "in_period": 0
+      },
+      "FileDownload": {
+        "n": 18,
+        "in_period": 0
+      },
+      "Okiru-Attack": {
+        "n": 3,
+        "in_period": 0
+      }
+    }
+  },
+  "sep18": {
+    "n_pool": 6951,
+    "n_in_period": 0,
+    "outside_share": 1.0,
+    "n_archive": 32344,
+    "archive_outside_share": 0.999876329458323,
+    "families": {
+      "Attack": {
+        "n": 3000,
+        "in_period": 0
+      },
+      "C&C": {
+        "n": 3000,
+        "in_period": 0
+      },
+      "C&C-FileDownload": {
+        "n": 53,
+        "in_period": 0
+      },
+      "C&C-HeartBeat-Attack": {
+        "n": 834,
+        "in_period": 0
+      },
+      "C&C-HeartBeat-FileDownload": {
+        "n": 11,
+        "in_period": 0
+      },
+      "C&C-Mirai": {
+        "n": 2,
+        "in_period": 0
+      },
+      "C&C-Torii": {
+        "n": 30,
+        "in_period": 0
+      },
+      "FileDownload": {
+        "n": 18,
+        "in_period": 0
+      },
+      "Okiru-Attack": {
+        "n": 3,
+        "in_period": 0
+      }
+    }
+  },
+  "dec18": {
+    "n_pool": 6951,
+    "n_in_period": 916,
+    "outside_share": 0.8682203999424543,
+    "n_archive": 32344,
+    "archive_outside_share": 0.7896054909720505,
+    "families": {
+      "Attack": {
+        "n": 3000,
+        "in_period": 3
+      },
+      "C&C": {
+        "n": 3000,
+        "in_period": 898
+      },
+      "C&C-FileDownload": {
+        "n": 53,
+        "in_period": 12
+      },
+      "C&C-HeartBeat-Attack": {
+        "n": 834,
+        "in_period": 0
+      },
+      "C&C-HeartBeat-FileDownload": {
+        "n": 11,
+        "in_period": 0
+      },
+      "C&C-Mirai": {
+        "n": 2,
+        "in_period": 0
+      },
+      "C&C-Torii": {
+        "n": 30,
+        "in_period": 0
+      },
+      "FileDownload": {
+        "n": 18,
+        "in_period": 0
+      },
+      "Okiru-Attack": {
+        "n": 3,
+        "in_period": 3
+      }
+    }
+  }
+}

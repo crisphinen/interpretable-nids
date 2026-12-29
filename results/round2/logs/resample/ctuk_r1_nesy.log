@@ -1,0 +1,32 @@
+[ctuk_r1] train nesy la=0 seed=0
+[ctuk_r1] done  nesy la=0 seed=0
+[ctuk_r1] train nesy la=0.1 seed=0
+[ctuk_r1] done  nesy la=0.1 seed=0
+[ctuk_r1] train rule_only la=0 seed=0
+[ctuk_r1] done  rule_only la=0 seed=0
+[ctuk_r1] train nesy la=0 seed=1
+[ctuk_r1] done  nesy la=0 seed=1
+[ctuk_r1] train nesy la=0.1 seed=1
+[ctuk_r1] done  nesy la=0.1 seed=1
+[ctuk_r1] train rule_only la=0 seed=1
+[ctuk_r1] done  rule_only la=0 seed=1
+[ctuk_r1] train nesy la=0 seed=2
+[ctuk_r1] done  nesy la=0 seed=2
+[ctuk_r1] train nesy la=0.1 seed=2
+[ctuk_r1] done  nesy la=0.1 seed=2
+[ctuk_r1] train rule_only la=0 seed=2
+[ctuk_r1] done  rule_only la=0 seed=2
+[ctuk_r1] train nesy la=0 seed=3
+[ctuk_r1] done  nesy la=0 seed=3
+[ctuk_r1] train nesy la=0.1 seed=3
+[ctuk_r1] done  nesy la=0.1 seed=3
+[ctuk_r1] train rule_only la=0 seed=3
+[ctuk_r1] done  rule_only la=0 seed=3
+[ctuk_r1] train nesy la=0 seed=4
+[ctuk_r1] done  nesy la=0 seed=4
+[ctuk_r1] train nesy la=0.1 seed=4
+[ctuk_r1] done  nesy la=0.1 seed=4
+[ctuk_r1] train rule_only la=0 seed=4
+[ctuk_r1] done  rule_only la=0 seed=4
+KFS CONTROL (NeSy) COMPLETE
+[ctuk_r1] nesy COMPLETE

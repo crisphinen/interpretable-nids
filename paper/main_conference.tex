@@ -1,0 +1,675 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{fix-cm}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{microtype}
+\emergencystretch=1em
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{transparent}
+\usepackage{xr}
+\externaldocument{supplementary}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  filecolor=black,
+}
+
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\parbox{\linewidth}{\footnotesize #1}}
+
+\title{Evaluating Interpretable Open-Set Intrusion Detection in IoT Networks}
+
+\author{Crisphine~Macharia~Ngari and~Ning~Weng%
+  \thanks{C.~M.~Ngari and N.~Weng are with the School of Electrical,
+    Computer and Biomedical Engineering, Southern Illinois University
+    Carbondale, IL~62901~USA
+    (e-mail: c.ngari@siu.edu, nweng@siu.edu).
+    Corresponding author: C.~M.~Ngari.}%
+  \thanks{Code, the CTU-IoT-23 and TON\_IoT splits, pre-trained models and saved results are available at
+    \url{https://github.com/crisphinen/interpretable-nids}. The released scripts rebuild the CIC-IoT-2023 splits and print every table result.}%
+}
+
+\begin{document}
+\bstctlcite{BSTcontrol}
+
+\markboth{IEEE Internet of Things Journal}%
+{Ngari \MakeLowercase{\textit{and}} Weng: Evaluating Interpretable Open-Set Intrusion Detection in IoT Networks}
+
+\maketitle
+
+\begin{abstract}
+Machine learning detects attacks in Internet of Things (IoT) networks. However, operators cannot see why it alerts, and new attacks pass as known ones. We test whether interpretable models address both. We compare Concept Bottleneck Models (CBMs), which classify through human-defined concepts, with a neuro-symbolic network intrusion detection system (NeSy-NIDS) that learns expert-rule thresholds alongside a neural network. We evaluate both on CTU-IoT-23, CIC-IoT-2023 and TON\_IoT. The sequentially trained CBM closely followed its declared concepts, with accuracy near their ceiling. The jointly trained and hybrid CBMs matched a neural network's accuracy, which those concepts alone cannot support. NeSy-NIDS classified through its neural branch, whereas its rules drove rejection. On CTU-IoT-23, NeSy-NIDS exceeded the neural network's area under the receiver operating characteristic curve by 0.027 across resampled training sets. This gain depended on feature selection, was not established across unknown families and was clear on only one of three capture periods. The untrained expert rules scored higher, also on held-out hosts and duplicate-group-disjoint splits. On CIC-IoT-2023, every concept and rule model detected fewer unknown attacks than the neural network. On TON\_IoT, the NeSy-NIDS rule score was near chance. Unknown flows on concept patterns common in known traffic were rejected less often, and stronger concept alignment mapped more flows onto them. Every neural model tested lost weighted F1 on unseen capture periods. Local adaptation restored the rejection rate but detected at most about 29\% of December 2018's unknown flows. Interpretable detectors need fidelity diagnostics, deployed-threshold evaluation and capture-disjoint tests.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Concept bottleneck models, explainable artificial intelligence, Internet of Things, network intrusion detection, neuro-symbolic learning, open-set recognition, out-of-distribution detection.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+Internet of Things (IoT) devices make up a large share of network endpoints, and their irregular updates and heterogeneous firmware make them attractive targets for botnet recruitment, distributed denial-of-service (DDoS) amplification, and command-and-control (C\&C) infrastructure. Software installation on IoT devices cannot be enforced~\cite{meidan2018nbaiot}, so detection often works at a gateway or router~\cite{mirsky2018kitsune}. The attack mix has recognizable signatures: Mirai-family botnets send high-rate UDP and TCP floods~\cite{meidan2018nbaiot}, C\&C heartbeats beacon at regular inter-arrival times (IATs), and reconnaissance scans produce asymmetric packet counts. Such signatures lend themselves to rule- and concept-based representations. At the same time, new Mirai sub-families and DDoS variants keep appearing, so a model trained on a handful of attack families will encounter structurally similar but unseen variants in deployment.
+
+Deep-learning network intrusion detection systems (NIDS) classify known attacks accurately but raise two problems in deployment. The first is \emph{opacity}: without knowing which traffic features drove a decision, operators cannot easily validate alerts or adjust policies~\cite{rudin2019stop,arp2022dos}. Post-hoc explainers such as xNIDS~\cite{wei2023xnids} give more faithful explanations than LIME or SHAP, but they still explain a black box after the fact. The second is the \emph{open-set problem}: a NIDS trained on a closed set of attacks meets new families in deployment~\cite{arp2022dos} and confidently assigns them to known classes. Work on adapting to changing traffic~\cite{han2023owad} leaves open whether the model's own representation can reject them.
+
+In this paper, we evaluate whether interpretability built into the architecture explains the decisions, and how it affects open-set detection. In \textbf{CBMs}~\cite{koh2020concept}, predictions pass through a layer of human-defined flow concepts that can be inspected and overridden at test time. In \textbf{NeSy-NIDS}, expert attack signatures become threshold rules whose thresholds are learned through $k$-annealed sigmoid gates; a learned weight blends the rule head with a neural fallback, and a binarised rule vector is kept for audit and out-of-distribution (OOD) scoring.
+
+\smallskip
+\noindent\textbf{Contributions.}
+\begin{enumerate}
+  \item \textbf{Accuracy without full fidelity or transfer.} JointCBM, HybridCBM and NeSy-NIDS match an unconstrained multilayer perceptron (MLP) on known classes from source addresses seen in training (SequentialCBM and Post-hoc CBM lose accuracy), but their declared concepts and rules do not account for their class predictions. SequentialCBM closely follows its declared concepts, with accuracy close to their ceiling. Every neural model tested loses weighted F1 on unseen CTU capture periods. Local adaptation restores the rejection rate but detects at most about $29\%$ of the unknown flows of Dec 2018, the one period that can test this.
+  \item \textbf{Where interpretable representations help detection.} On CTU-IoT-23, NeSy-NIDS exceeds the MLP's OOD area under the receiver operating characteristic curve (AUROC) by $0.027$, but clearly on only one of three capture periods. This gain depends on the re-selected feature list and is not established across unknown families. The untrained rules score higher still. On CIC-IoT-2023, every concept and rule model detects fewer unknown attacks than the MLP. All five models tested reject unknown flows on concept patterns common in known traffic less often than the rest. In JointCBM, stronger alignment maps more of these flows exactly onto their known pattern.
+  \item \textbf{Geometry is associated with detectability, not a validated predictor.} Concept-fidelity regularisation has no consistent effect on OOD detection; known-class geometry tracks OOD AUROC on two of three corpora, on the third only through one configuration, and with the tested linear model none predicts detectability consistently on an unseen corpus.
+  \item \textbf{Scorer selection remains open.} The best OOD scorer depends on dataset and architecture, and neither of two known-traffic selection procedures recovers it on every corpus.
+  \item \textbf{Reusable evaluation diagnostics.} A vocabulary ceiling, concept and rule interventions, branch contributions, a shared-pattern analysis, leave-one-configuration-out and leave-one-corpus-out checks, leak-free feature selection, a source-IP holdout and a capture-period holdout, released with code, splits and models.
+\end{enumerate}
+
+\noindent\textbf{Scope.} The building blocks, concept bottlenecks~\cite{koh2020concept}, sigmoid-relaxed threshold rules~\cite{petersen2022logic,yang2022ste}, per-class Mahalanobis scoring~\cite{lee2018simple} and neural/rule hybridisation, are established, and we claim no new state-of-the-art score. The contribution is empirical, with evaluation guidance in the spirit of~\cite{arp2022dos}; we make no streaming or concept-drift claims. The findings are stated for the models and the concept and rule vocabularies we authored. On CTU-IoT-23 the main split shares source addresses and captures between training and test (Section~\ref{sec:acc}). Section~\ref{sec:period} tests an unseen capture period.
+
+\section{Related Work}\label{sec:related}
+
+Post-hoc explanation is the dominant answer to NIDS opacity: xNIDS~\cite{wei2023xnids} uses sparse group lasso to produce human-readable firewall rules, and GEAD~\cite{han2024gead} extracts global rules from a trained deep model. The explanation lives outside the model and can stop matching it when the model changes, so we build interpretability into the architecture instead.
+
+CBMs~\cite{koh2020concept} force predictions through human-specified concepts. Concept embedding models~\cite{zarlenga2022concept} extend concepts to higher-dimensional embeddings, and a trained network can be converted into a CBM post hoc~\cite{yuksekgonul2023posthoc}. Concept bottlenecks are known to leak: Mahinpei et al.~\cite{mahinpei2021promises} show that concept models carry predictive information their labels do not capture, and Havasi et al.~\cite{havasi2022leakage} contain this leakage with a side channel. Learned concepts also need not read the inputs their names describe~\cite{margeloiu2021cbm,raman2024locality}, which our swap test examines. We reproduce this on IoT flows and relate it to the rule-branch dependence of a neuro-symbolic model and to open-set detectability under one multi-seed, multi-dataset protocol. Closest to our setting, Shoukat et al.~\cite{shoukat2026concept} apply a concept bottleneck with prototype reasoning to intrusion detection in software-defined industrial networks; we differ in evaluating open-set detection on IoT flows, comparing against a neuro-symbolic rule model, and measuring decision fidelity and operating-threshold behaviour.
+
+Petersen et al.~\cite{petersen2022logic} train binary logic-gate networks through smooth relaxations, and Yang et al.~\cite{yang2022ste} inject logical constraints with the straight-through estimator~\cite{bengio2013ste}. NeSy-NIDS applies this line of work to IoT flows, where rules are threshold conjunctions over flow features that an analyst can read and override.
+
+The Mahalanobis detector~\cite{lee2018simple} fits class-conditional Gaussians to learned features, and Fort et al.~\cite{fort2021exploring} found that features from large pretrained models improve near-OOD detection. Softmax-based alternatives include maximum softmax probability (MSP)~\cite{hendrycks2017baseline} and the energy score~\cite{liu2020energy}. Vaze et al.~\cite{vaze2022openset} report that on visual-recognition benchmarks a better closed-set classifier tends to give better open-set recognition; we test whether this empirical relationship transfers to IoT flows. In security, OWAD~\cite{han2023owad} detects normality shift and CADE~\cite{yang2021cade} isolates individual drifting samples, whereas we score flows in declared concept or rule space. N-BaIoT~\cite{meidan2018nbaiot} and Kitsune~\cite{mirsky2018kitsune} detect anomalies with autoencoders, but neither classifies attacks nor explains its decisions. Sommer and Paxson~\cite{sommer2010outside} warned early that NIDS evaluated in a closed world mislead. Arp et al.~\cite{arp2022dos} list laboratory-only evaluation as a pitfall, and Apruzzese et al.~\cite{apruzzese2022ml} name concept drift and opaque commercial products as deployment problems. Cruz et al.~\cite{cruz2017openset} cast intrusion detection as open-set recognition of fine-grained attack types, without an interpretable representation. De Keersmaeker et al.~\cite{dekeersmaeker2023survey} survey the public IoT security datasets, and Flood et al.~\cite{flood2024smells} document duplicate flows and ambiguous labels in NIDS benchmarks, which our conflict and capture checks measure.
+
+\section{Methodology}\label{sec:method}
+
+Fig.~\ref{fig:arch} shows the evaluation framework, and Algorithms~\ref{alg:cbm} and~\ref{alg:nesy} summarise how both families are trained and scored.
+
+\begin{figure*}[t]
+    \centering
+    \vspace{-1mm}
+    \def\svgwidth{\textwidth}
+    \footnotesize
+    \input{nesy_cbm_architecture.pdf_tex}
+    \vspace{-1mm}
+    \caption{The evaluation framework. (A) CBM: concept encoder, concept layer, linear classifier; Mahalanobis OOD scoring in concept space. (B) NeSy-NIDS: rule bank with learnable thresholds and a parallel neural fallback, blended by the learned rule-head weight $\alpha$. The classifier uses the soft rule activations $\mathbf{a}^{\mathrm{soft}}$; the binarised rule vector $\mathbf{a}^{\mathrm{hard}}$ in \eqref{eq:binarise} feeds OOD scoring and audit only. $\mathbf{W}$ includes the learned per-rule importance weights.}
+    \label{fig:arch}
+    \vspace{-2mm}
+\end{figure*}
+
+\subsection{Datasets and Protocol}
+\label{sec:datasets}
+
+\textbf{CTU-IoT-23}~\cite{parmisano2020ctu} provides labelled flows from IoT devices captured in a laboratory. Each Zeek conn-log record is joined to per-flow statistics extracted from the packet captures (unmatched records keep them at 0: 1.7\% of flows, mostly DDoS, so missingness carries class information; PartOfAHorizontalPortScan labels are excluded, Supplementary Section~\ref{sec:features}); we use 31 of the resulting features (28 numeric, 3 categorical), selected on known-class training flows only. \textbf{CIC-IoT-2023}~\cite{neto2023ciciot} covers 33 attack scenarios across 105 devices; we use 39 of its flow features. \textbf{TON\_IoT}~\cite{alsaedi2020toniot} is an independent testbed whose network subset is derived from Zeek logs; we use 23 features from its connection and protocol logs. TON\_IoT enters the CBM, NeSy-NIDS and concept-space analyses (Sections~\ref{sec:ood},~\ref{sec:ksweep}) as a third corpus. Its flow logs carry no per-flag counts or inter-arrival times, so three CTU concepts that need them are replaced by connection-state, responsiveness and web-service concepts. The eight TON\_IoT concepts read only Zeek connection fields, so they also apply unchanged to CTU-IoT-23. We use this shared vocabulary to compare the two corpora on identical concepts (Section~\ref{sec:ksweep}). CIC-IoT-2023 computes its features over packet windows rather than per connection, so it enters only the within-corpus analyses and the exploratory geometry tests of Section~\ref{sec:ksweep}. Hereafter we abbreviate the corpora as CTU, CIC and TON where unambiguous.
+
+Table~\ref{tab:protocol} summarises the protocol. Known classes are class-balanced by random sampling, and every held-out family is excluded from training and validation. The split and the OOD evaluation subset are the same for all seeds. To measure sampling variation, we draw four further class-balanced known samples for CTU and CIC. We train every model on each with five seeds, except the one-dimensional convolutional (1D-CNN) and long short-term memory (LSTM) networks.
+
+\begin{table}[t]
+\centering\small
+\caption{Data and Evaluation Protocol}
+\label{tab:protocol}
+\setlength{\tabcolsep}{2pt}\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& CTU-IoT-23 & CIC-IoT-2023 & TON\_IoT \\
+\midrule
+Known classes & 4 & 5 & 5 \\
+Held-out families & 9 & 29 & 5 \\
+Features & 31 (raw) & 39 ($z$-scored) & 23 (18 $z$-scored) \\
+Flows per class & 23{,}000 & 50{,}000 & 50{,}000 \\
+Train/val/test & 64.4k/13.8k/13.8k & 175k/37.5k/37.5k & 175k/37.5k/37.5k \\
+Unknown pool & 32{,}344 & 40.2M & 373{,}857 \\
+Unknown draw & 10{,}000 random & ${\le}2{,}000$/family & ${\le}2{,}000$/family \\
+Pool at $\tau$ & \multicolumn{3}{c}{5{,}000 known test; ${\le}3{,}000$ per held-out family} \\
+AUROC & \multicolumn{3}{c}{5{,}000 known test vs.\ 5{,}000 flows of the unknown draw} \\
+TPR@5\%FPR & \multicolumn{3}{c}{threshold on all known test flows, ties split} \\
+& \multicolumn{3}{c}{TPR on the whole draw} \\
+Seeds & \multicolumn{3}{c}{0--4 (initialisation and batch order)} \\
+Samples & 5 & 5 & 1 \\
+\bottomrule
+\end{tabular}
+\tabnote{Split: stratified 70/15/15 per known class, random at the flow level, fixed split seed. $\tau$: rejection threshold (Section~\ref{sec:openset}). TPR and FPR: true- and false-positive rates.}
+\end{table}
+
+The known sets are: CTU \{Benign, C\&C-HeartBeat, DDoS, Okiru\}; CIC \{Benign, DDoS-SYN\_Flood, Mirai-greeth\_flood, Recon-PortScan, VulnerabilityScan\}; TON \{normal, scanning, DDoS, password, injection\}. The held-out families are, for CTU, C\&C, Attack, C\&C-HeartBeat-Attack, C\&C-FileDownload, C\&C-Torii, C\&C-Mirai, C\&C-HeartBeat-FileDownload, FileDownload and Okiru-Attack; for CIC, the dataset's other 29 attack classes (DDoS, DoS, Mirai, reconnaissance, spoofing, web-attack, brute-force and backdoor classes); and for TON, DoS, cross-site scripting (XSS), backdoor, ransomware and man-in-the-middle (MITM) attacks. Each known set is a benign baseline plus one representative family from each dominant malicious category in the dataset (e.g.\ volumetric DDoS, botnet C\&C or Mirai-family traffic, and scanning where the dataset has it; TON adds credential and web attacks), the traffic an operator could plausibly label early in a deployment. Most held-out families are sub-families and protocol variants of these categories, which is the operational open-set case.
+
+\textbf{Preprocessing.} CIC and TON numeric features are standardised with a scaler fit on the training split. CTU features enter in raw units (missing Zeek fields set to $-1$), with categorical fields integer-encoded from vocabularies built on known-class flows. Concept thresholds (Table~\ref{tab:concepts}) and rule thresholds were written from documented attack signatures and known-class statistics. No preprocessing statistic or concept or rule threshold uses a held-out family. The submitted CTU list (37 features) was an exception: it was selected by random-forest importance on a sample that included every CTU label, the held-out families among them, which may favour CTU OOD separability (CIC and TON use fixed lists). All CTU results here therefore use the same selection re-run on known-class training rows only (31 features; NeSy-NIDS adds back the two counters its expert rules read), and the submitted list is kept as an ablation. The re-selection leaves accuracy in place, and every AUROC change of $0.05$ or more is a gain (Table~\ref{tab:main}, AUROC$^\S$). It lowers the MLP's AUROC from $0.894$ to $0.874$ and raises NeSy-NIDS's from $0.885$ to $0.904$, so NeSy-NIDS leads the MLP only with the re-selected list. Every split and evaluation subset is drawn deterministically by the scripts we release.
+
+\textbf{Robustness splits.} We repeat the CBM evaluation on an alternative known set per dataset (CTU \{Benign, DDoS, Okiru, C\&C\}, promoting C\&C to known and demoting C\&C-HeartBeat to unknown; CIC \{Benign, DDoS-ICMP\_Flood, Mirai-udpplain, Recon-PortScan, VulnerabilityScan\}) and on a timestamp-ordered CTU split, in which each known class is ordered by capture time and the earliest 70\% trains and the latest 15\% tests. For CTU, the feature list is re-selected by the same random-forest procedure on each experiment's own known-class training rows, so the family it holds out (and any test-period flow) never informs its features. The alternative split draws its own class-balanced sample, since its known classes differ, while the temporal split reorders the main split's sample by time; a control that uses the main split's 31-feature list on the same sample separates the effect of re-selection from that of the sample, and the accuracy and open-set conclusions hold under both, except that three JointCBM runs collapse on the temporal control (Supplementary Section~\ref{sec:temporal}).
+
+\looseness=-1 \textbf{Capture-period holdout.} The merged CTU table keeps timestamps and source addresses but not the capture name, and our per-flow statistics exist only in this table, not in the per-capture files. Gaps of more than three hours split it into recording blocks. Three periods with distinct infected source addresses hold all four known classes, namely Jul 2018 (192.168.100.108), Sep 2018 (192.168.100.111) and Dec 2018 (192.168.1.195--.198). Each fold tests on one period's known flows and trains and validates on flows from outside it, so no capture of the test period contributes training data. For Dec 2018, $40\%$ of these come from other recordings of the same source addresses. Features are re-selected on each fold's training rows, with the main 31-feature list as a control. Only the Dec 2018 fold has enough in-period unknown flows, recorded within the held-out period, to evaluate ($6{,}805$, mostly C\&C, against none in Jul and four in Sep). The CIC-IoT-2023 feature files store no timestamp or address, and TON\_IoT records each attack class in a single campaign window, so neither supports this split.
+
+\subsection{Concept Bottleneck Models}
+\label{sec:cbm}
+
+A CBM~\cite{koh2020concept} factors the classifier into two stages,
+\begin{equation}
+  \hat{\mathbf{c}} = g(\mathbf{x}),
+  \quad\hat{y} = h(\hat{\mathbf{c}}),
+\end{equation}
+where $g:\mathbb{R}^d\to[0,1]^K$ is the concept encoder (an MLP $d{\to}256{\to}256{\to}64{\to}K$ with LayerNorm and ReLU) and $h:[0,1]^K\to\mathbb{R}^C$ is a linear classifier over the $C$ known classes. We define $K{=}8$ concepts per dataset (e.g.\ \textit{is\_high\_rate}: Rate${>}1000$\,pps; \textit{is\_beaconing}: $1.5{<}$IAT${<}5$\,s $\wedge$ $0.1{<}$Rate${<}5$; \textit{is\_incomplete\_handshake}: syn\_count${>}2$ $\wedge$ fin\_count${=}0$), each a binary label produced by a threshold rule on the raw features (Table~\ref{tab:concepts}). Because the labels are deterministic functions of these features, \emph{concept accuracy} measures how faithfully the bottleneck reproduces these declared predicates, not whether the predicates are semantically correct. $K{=}8$ balances vocabulary against the sample size the shared-covariance Mahalanobis fit needs.
+
+\begin{table}[t]
+\centering\small
+\caption{Concept Definitions: The Threshold Rule That Produces Each Binary Concept Label}
+\label{tab:concepts}
+\renewcommand{\arraystretch}{0.96}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Concept & Definition \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{CTU-IoT-23} (raw units; the 31 encoder inputs omit resp\_pkts and fin\_count)} \\
+\multicolumn{2}{@{}l}{(on known flows, the other inputs still determine the two concepts that use them)} \\
+is\_beaconing            & $1.5{<}$IAT${<}5.0$s $\wedge$ $0.1{<}$Rate${<}5.0$ \\
+is\_high\_rate           & Rate ${>}1000$\,pps \\
+is\_syn\_heavy           & syn\_count ${>}8$ \\
+is\_short\_connection    & $0{\le}$duration${<}0.01$s \\
+is\_persistent           & duration ${>}2.5$s \\
+is\_asymmetric           & resp\_pkts${=}0$ $\wedge$ orig\_pkts${>}1$ \\
+is\_single\_packet\_probe & orig\_pkts${=}1$ \\
+is\_incomplete\_handshake & syn\_count${>}2$ $\wedge$ fin\_count${=}0$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{CIC-IoT-2023} (z-scored; raw-unit equivalent in parentheses)} \\
+is\_high\_rate        & rate ${>}0.15$ (${>}2.4{\times}10^{4}$\,pps) \\
+is\_syn\_flood        & syn\_count ${>}1.5$ (${>}79$) \\
+is\_udp\_dominant     & tcp ${<}{-}1.0$ (${<}0.26$) \\
+is\_short\_connection & iat ${<}{-}0.00316$ (${<}3.75{\times}10^{-3}$\,s) \\
+is\_large\_payload    & avg ${>}0.4$ (${>}528$\,B) \\
+is\_port\_scan        & rst\_count ${>}1.5$ (${>}4.8$) \\
+is\_high\_variance    & variance ${>}0.5$ (${>}8.07{\times}10^{5}$) \\
+is\_persistent        & fin\_count ${>}1.0$ (${>}0.78$) \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{TON\_IoT} (raw Zeek conn-log units)} \\
+is\_high\_rate           & (src\_pkts${+}$dst\_pkts)$/$duration (0 if duration${=}0$) ${>}1000$ \\
+is\_short\_connection    & $0{\le}$duration${<}0.01$s \\
+is\_persistent           & duration ${>}2.5$s \\
+is\_asymmetric           & dst\_pkts${=}0$ $\wedge$ src\_pkts${>}1$ \\
+is\_single\_packet\_probe & src\_pkts${=}1$ \\
+is\_incomplete\_handshake & conn\_state $\in\{$S0,S1,REJ,RSTOS0,RSTRH,SH,SHR$\}$ \\
+is\_responsive           & dst\_pkts ${>}0$ \\
+is\_web\_service         & service $\in\{$http, ssl$\}$ \\
+\bottomrule
+\end{tabular}}
+\tabnote{CTU thresholds are in raw units; CIC thresholds are $z$-scores with raw-unit equivalents in parentheses; TON\_IoT uses raw Zeek fields and replaces three CTU concepts that need fields its logs lack.}
+\end{table}
+
+\textbf{Training variants.} \emph{JointCBM} minimises
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_{\mathrm{CE}} + \lambda\,\mathcal{L}_{\mathrm{BCE}}
+    + \frac{\gamma}{K}\,\|\hat{\mathbf{c}} - \mathbf{c}_{\text{gt}}\|^2,
+\end{equation}
+where $\mathbf{c}_{\text{gt}}\in\{0,1\}^K$ are the concept labels, $\lambda$ weights concept supervision by binary cross-entropy (BCE), and $\gamma\in\{0,0.1,0.5,1.0\}$ weights an additional squared-error concept-fidelity term. Both terms push the predicted concepts toward the same labels. \emph{SequentialCBM} trains and freezes $g$ on the concept labels before training $h$. \emph{HybridCBM} concatenates the 64-dimensional encoder embedding with the $K$ concepts as classifier input, so the classifier can use information outside the concept vocabulary. \emph{Post-hoc CBM} fits a logistic-regression probe per concept to the frozen MLP embedding and a logistic-regression classifier to the probe outputs, both on the training split.
+
+\textbf{OOD scoring.} We apply per-class Mahalanobis scoring~\cite{lee2018simple} in concept space. Class means $\boldsymbol{\mu}_c$ and a shared covariance $\boldsymbol{\Sigma}$ ($\varepsilon{=}10^{-4}$ ridge, pseudoinverse) are fitted to training concept vectors, and the anomaly score is
+\begin{equation}
+  s(\mathbf{x}) = \min_c\,(\hat{\mathbf{c}}-\boldsymbol{\mu}_c)^\top
+  \boldsymbol{\Sigma}^{-1}(\hat{\mathbf{c}}-\boldsymbol{\mu}_c).
+  \label{eq:mahal}
+\end{equation}
+
+\begin{algorithm}[!t]
+\caption{JointCBM Training and OOD Scoring}
+\label{alg:cbm}
+\begin{algorithmic}[1]
+\footnotesize
+\Require $\{(\mathbf{x}_i,\mathbf{c}_i,y_i)\}$, $\lambda$, $\gamma$
+\State Initialise encoder $g$ ($d{\to}256{\to}256{\to}64{\to}K$, LayerNorm+ReLU), linear classifier $h$
+\For{each epoch and mini-batch $(\mathbf{X},\mathbf{C},\mathbf{Y})$}
+  \State $\hat{\mathbf{C}}{=}g(\mathbf{X})$;\; $\mathcal{L}{=}\mathcal{L}_{\mathrm{CE}}(h(\hat{\mathbf{C}}),\mathbf{Y}){+}\lambda\mathcal{L}_{\mathrm{BCE}}(\hat{\mathbf{C}},\mathbf{C}){+}\tfrac{\gamma}{K}\|\hat{\mathbf{C}}{-}\mathbf{C}\|^2$;\; update $g,h$
+\EndFor
+\State $\boldsymbol{\mu}_c{=}\mathrm{mean}\{g(\mathbf{x}_i){:}\,y_i{=}c\}$;\; $\boldsymbol{\Sigma}{=}$ regularised shared covariance
+\State \textbf{Inference:} $\hat{\mathbf{c}}{=}g(\mathbf{x})$;\; $\hat{y}{=}\arg\max h(\hat{\mathbf{c}})$;\; $s(\mathbf{x})$ by \eqref{eq:mahal} \end{algorithmic}
+\end{algorithm}
+
+\subsection{NeSy-NIDS: Differentiable Rule Learning}
+\label{sec:nesy}
+
+\textbf{Rule templates.} The $R{=}8$ rule templates per dataset are written from domain knowledge. Each is a conjunction of threshold conditions; representative CTU-IoT-23 rules are \texttt{ddos\_short\_burst} (Rate${>}1000$ $\wedge$ duration${<}0.1$; DDoS), \texttt{okiru\_low\_rate} (Rate${<}500$ $\wedge$ duration${<}2.5$; Okiru) and \texttt{benign\_single\_probe} (orig\_pkts${<}2$ $\wedge$ Rate${<}100$; Benign), and several rules start from concept thresholds (e.g.\ \texttt{cc\_heartbeat\_beaconing} from \textit{is\_beaconing}). The full banks with initial thresholds and declared target classes are in Supplementary Table~\ref{tab:rulebank}. Let $\mathcal{I}_r^{>}$ and $\mathcal{I}_r^{<}$ index the greater-than and less-than conditions of rule $r$. As in differentiable logic networks~\cite{petersen2022logic}, we relax the discrete operations: each indicator is replaced by a sigmoid gate and the conjunction by a product:
+\begin{equation}
+  a_r(\mathbf{x};k) =
+    \prod_{i\in\mathcal{I}_r^{>}}\!\sigma\!\bigl(k(x_i{-}\theta_i)\bigr)\cdot
+    \prod_{j\in\mathcal{I}_r^{<}}\!\sigma\!\bigl(k(\theta_j{-}x_j)\bigr),
+  \label{eq:rule_score}
+\end{equation}
+so the thresholds $\theta$ receive gradients throughout training.
+
+\textbf{Annealing and binarisation.} The steepness $k$ rises linearly from $k_0{=}1$ to $k_T{=}10$ over $T_{\mathrm{warm}}{=}30$ epochs, $k(t) = k_0 + \min(t/T_{\mathrm{warm}},1)(k_T{-}k_0)$. On CTU, early stopping selected the checkpoints at epochs $12$--$22$, before this ramp ends ($k{=}4.6$--$7.6$), and all evaluation uses $k{=}10$. Training and classification use the soft activations of \eqref{eq:rule_score}. For audit and OOD scoring, each condition is thresholded and the rule is their logical conjunction,
+\begin{equation}
+  a_r^{\mathrm{hard}} = \prod_{i\in\mathcal{I}_r^{>}}\mathbf{1}[x_i{>}\theta_i]\;
+                        \prod_{j\in\mathcal{I}_r^{<}}\mathbf{1}[x_j{<}\theta_j],
+  \label{eq:binarise}
+\end{equation}
+which is not the same operation as thresholding the soft product.
+
+\textbf{Architecture and rule-head weight.} A linear rule head maps the soft activations, scaled by learned per-rule importance weights, to rule logits $\mathbf{l}_{\mathrm{rule}}$. A parallel MLP (hidden layers of 128 and 64 units, LayerNorm and ReLU) on the raw features produces neural logits $\mathbf{l}_{\mathrm{neural}}$, and
+\begin{equation}
+  \mathbf{l} = \alpha\,\mathbf{l}_{\mathrm{rule}} +
+               (1{-}\alpha)\,\mathbf{l}_{\mathrm{neural}},\qquad \alpha{=}\sigma(w_\alpha),
+  \label{eq:alpha_gate}
+\end{equation}
+with $w_\alpha$ learned jointly. An optional penalty $\lambda_\alpha(1{-}\alpha)^2$ pushes $\alpha$ upward. $\alpha$ is a single global mixing weight; because the two heads can emit logits of different magnitudes, its value alone does not measure how much the prediction relies on the rules (Section~\ref{sec:fidelity}). We report three rule controls. The first is a rule-only model trained on its own, and the second is the fixed rules at their initial thresholds. The third is the rule head left after removing a trained model's neural branch.
+
+\textbf{OOD scoring in rule space.} The binary vector $\mathbf{a}^{\mathrm{hard}}(\mathbf{x})\in\{0,1\}^R$ is scored with \eqref{eq:mahal}, fitted on known-class training activations. Binary vectors are not Gaussian, so this is an approximation; Section~\ref{sec:ood} compares it with binary-native and logit-space scorers.
+
+\begin{algorithm}[!t]
+\caption{NeSy-NIDS Training and OOD Scoring}
+\label{alg:nesy}
+\begin{algorithmic}[1]
+\footnotesize
+\Require $\{(\mathbf{x}_i,y_i)\}$, templates with initial thresholds $\boldsymbol{\theta}^{(0)}$, $\lambda_\alpha$, $k_0{=}1$, $k_T{=}10$, $T_{\mathrm{warm}}$
+\State Initialise $\boldsymbol{\theta}{=}\boldsymbol{\theta}^{(0)}$, rule head $(\mathbf{W},\mathbf{b},\mathbf{w}_{\mathrm{imp}})$, MLP $\phi$, gate $w_\alpha$
+\For{epoch $t=1,\ldots,T$}
+  \State $k{=}k_0{+}\min(t/T_{\mathrm{warm}},1)(k_T{-}k_0)$
+  \For{each mini-batch $(\mathbf{X},\mathbf{Y})$}
+    \State $\mathbf{a}{=}\mathbf{a}(\mathbf{X};k)$ by \eqref{eq:rule_score} (soft);\; $\mathbf{l}{=}\alpha\,\mathbf{l}_{\mathrm{rule}}(\mathbf{a}){+}(1{-}\alpha)\,\mathrm{MLP}_\phi(\mathbf{X})$, $\alpha{=}\sigma(w_\alpha)$
+    \State $\mathcal{L}{=}\mathcal{L}_{\mathrm{CE}}(\mathbf{l},\mathbf{Y}){+}\lambda_\alpha(1{-}\alpha)^2$;\; update $\boldsymbol{\theta},\mathbf{W},\mathbf{b},\mathbf{w}_{\mathrm{imp}},\phi,w_\alpha$
+  \EndFor
+\EndFor
+\State Fit $\boldsymbol{\mu}_c$, $\boldsymbol{\Sigma}$ on $\mathbf{a}^{\mathrm{hard}}(\mathbf{x}_i)$ from \eqref{eq:binarise} for the training flows
+\State \textbf{Inference:} classify $\hat{y}{=}\arg\max\mathbf{l}$ from soft $\mathbf{a}(\mathbf{x};k_T)$; score $s(\mathbf{x})$ by \eqref{eq:mahal} on $\mathbf{a}^{\mathrm{hard}}(\mathbf{x})$ (OOD and audit)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Open-Set Decision Rule}
+\label{sec:openset}
+
+Both classifiers are closed-set, so we couple the anomaly score to the classifier through a rejection threshold $\tau$:
+\begin{equation}
+  \hat{y}_{\mathrm{open}}(\mathbf{x}) =
+  \begin{cases}
+    \textit{unknown}, & s(\mathbf{x}) > \tau,\\[2pt]
+    \arg\max_c\, l_c(\mathbf{x}), & \text{otherwise},
+  \end{cases}
+\end{equation}
+where $l_c$ is the $c$-th class logit. $\tau$ is the 95th percentile of scores on the known-class validation split, so about 5\% of known traffic is rejected; no unknown flow is used to set it. Scores can tie at $\tau$. NeSy-NIDS and the rule-only model score binary rule vectors with few distinct values (about 22 on CTU), and the trees and repeated CTU feature vectors also tie. The strict rule above then rejects less than 5\% (NeSy-NIDS: $4.8\%$ of known test flows on CTU, $4.2\%$ on CIC). We therefore also reject flows tied with $\tau$ (within a relative $10^{-6}$) with probability $q$, set so that the validation rejection is exactly 5\%. We report expected rates, in which each tied flow counts with weight $q$. The same convention gives the true-positive rate (TPR) at exactly 5\% false-positive rate (FPR), the point on the receiver operating characteristic (ROC) curve that AUROC integrates.
+
+\subsection{Baselines, Metrics and Training}
+\label{sec:eval}
+
+\looseness=-1 The MLP baseline has the same encoder as the CBM followed by a linear classifier and is scored with Mahalanobis on its 64-dimensional embedding. Two conventional deep detectors share its inputs, training budget and scorer. Motivated by CNN and LSTM intrusion detectors~\cite{vinayakumar2017cnn,staudemeyer2015lstm}, both read each flow's feature vector as a sequence. The 1D-CNN applies two convolution layers (32 and 64 filters) across the feature vector. The LSTM reads the features as a sequence with two layers of 64 units. Both end in a 64-dimensional embedding. A decision tree (DT; depth chosen from $\{5,10,15,\infty\}$ by validation F1) is paired with per-class Mahalanobis on the raw training features, and a random forest (RF~\cite{breiman2001random}; 100 trees, depth 10) is scored with $1{-}\max(\hat{p})$. We report weighted F1, accuracy and macro precision on the known test split. For open-set detection, we report AUROC and TPR at 5\% FPR, with known test flows as negatives and held-out unknown flows as positives. Standard deviations are population values over the five seeds. All hyperparameters and early stopping use the known-class validation split, except that SequentialCBM's concept stage stops on its training loss. Adam~\cite{kingma2015adam} ($\mathrm{lr}{=}10^{-3}$, batch 512); CBMs train for up to 50 epochs (patience 10) with $\lambda{=}0.5$, the middle of the grid $\{0.1,0.5,1.0\}$: validation F1 differs by at most $0.0005$ between $\lambda{=}0.1$ and $0.5$, and $\lambda{=}1.0$ is unstable on CTU, where one of five seeds collapses (F1 $0.73$). Raising $\lambda$ from $0.1$ to $1.0$ raises concept accuracy (CTU $0.70{\to}0.94$, CIC $0.86{\to}0.98$) but moves OOD AUROC in opposite directions (CTU $0.810{\to}0.830$, CIC $0.743{\to}0.703$; five seeds, Supplementary Table~\ref{tab:lambdagamma}); NeSy-NIDS trains for up to 60 epochs (patience 12) with $\lambda_\alpha\in\{0,0.1\}$.
+
+\looseness=-1 \textbf{Evaluation subsets.} All models share the training, validation and test splits of their corpus. Every row of Table~\ref{tab:main} and of the post-hoc detector comparison (Section~\ref{sec:ood}), and the NeSy-NIDS $\lambda_\alpha$ and $k_T$ sweeps, are scored on one fixed set of flows per corpus. There, $20{,}000$ training flows fit each scorer, and AUROC compares $5{,}000$ known test flows with $5{,}000$ flows of the unknown draw (Table~\ref{tab:protocol}). TPR sets its threshold at the 95th percentile over all known test flows, splits ties as in Section~\ref{sec:openset}, and is measured on the whole unknown draw. Both sets are the same for every model. 95\% confidence intervals (CIs) over the resampled training sets come from a bootstrap over samples, then seeds, and also over unknown families where stated (Supplementary Section~\ref{sec:ci}). This TPR is a test-ROC point; the open-set decision uses the validation threshold $\tau$ (Section~\ref{sec:openset}). The scorer\,$\times$\,architecture and scorer-selection analyses draw a separate subset per corpus, so a model can differ slightly between tables (CTU MLP $0.874$ vs.\ $0.879$); we compare values only within one analysis.
+
+\section{Results}
+
+\subsection{Classification Accuracy}
+\label{sec:acc}
+
+\begin{sloppypar}\hbadness=10000
+Table~\ref{tab:main} shows NeSy-NIDS and every JointCBM variant tracking the MLP on both datasets. Paired per-seed F1 differences from the MLP have means of at most $0.0001$ in magnitude on CTU-IoT-23 (no seed beyond $0.0004$) and $-0.0004$ to $+0.0002$ on CIC-IoT-2023 (no seed beyond $0.0026$). These differences are well inside seed variation; we do not test statistical equivalence. For JointCBM ($\gamma{=}0$) the match also holds per class: every class is within $0.003$ of the MLP. The weighted F1 hides a spread across classes: the weakest are CTU Okiru ($0.86$) and DDoS ($0.90$), and CIC Recon-PortScan ($0.64$), VulnerabilityScan ($0.70$) and Benign ($0.76$). On TON\_IoT, known-class F1 is $0.876$ for the MLP, $0.887$ for JointCBM ($\gamma{=}0$), $0.897$ for HybridCBM and $0.906$ for NeSy-NIDS (Supplementary Section~\ref{sec:prf}).
+\end{sloppypar}
+
+\looseness=-1 \textbf{Label conflicts.} On CTU-IoT-23, the match is set by the data. Of the known test flows, $43\%$ share their exact feature vector with flows of another class, mostly DDoS and Okiru (Okiru $99.6\%$, DDoS $69\%$). No classifier on these features can exceed $0.935$ test accuracy, and every accurate model, the trees included, reaches $0.933$--$0.934$. On seed~0, these vectors hold $97.5\%$ and $97.7\%$ of the MLP's and NeSy-NIDS's errors, respectively. On CIC-IoT-2023 only $0.03\%$ of test flows conflict, and the MLP, JointCBM, HybridCBM and NeSy-NIDS reach accuracy $0.821$--$0.822$, macro precision $0.825$--$0.834$ and F1 $0.818$--$0.820$ (Table~\ref{tab:main}). On TON\_IoT $13\%$ of test flows conflict, yet the trees reach F1 $0.98$.
+
+\looseness=-1 The rule-only model reaches only $0.566$ on CTU-IoT-23 and $0.750$ on CIC-IoT-2023, which suggests that the neural branch separates classes that the eight rules do not. SequentialCBM and Post-hoc CBM lose much of their accuracy (CTU $0.567$/$0.576$; CIC $0.732$/$0.746$), close to the majority-class lookup on the declared predicates (Section~\ref{sec:fidelity}). The $\gamma$ variants have near-identical F1 in the main runs; in the $(\lambda,\gamma)$ grid of Section~\ref{sec:eval}, two of the fifteen CTU runs at $\lambda{=}1.0$ collapse (F1 $0.73$--$0.74$).
+
+\textbf{Robustness.} On the alternative known sets the MLP reaches F1 $0.935$ (CTU) and $0.820$ (CIC), and every JointCBM variant matches it within $0.001$ on both. The timestamp-ordered split lowers four-class weighted F1 from $0.933$ to $0.646$--$0.648$ for every model except SequentialCBM ($0.330$). The cause is the CTU \emph{DDoS} label, which spans two capture regimes and on which every model scores F1 $0.00$. On the other three families, every model except SequentialCBM matches the MLP (Supplementary Section~\ref{sec:temporal}). The accuracy match is therefore a matched-distribution result.
+
+\textbf{Source-IP holdout.} Random flow splits place flows from the same source addresses in training and test, so we also hold out source IP addresses on two corpora (five seeds; the MLP, the CBM variants and NeSy-NIDS, the last on CTU only). Three CTU addresses (192.168.1.198, 192.168.100.111, 192.168.100.108) have enough flows in every known class to form the test set while all other addresses train and validate. On TON\_IoT the attack flows of each known class come from a few source addresses, so we hold out 192.168.1.30 or .31 for the attack classes and one address for normal traffic. On TON\_IoT part of the classification performance and AUROC is retained (MLP weighted F1 $0.876$ on the main split, $0.761$ and $0.886$ on addresses .30 and .31). Against its own DoS flows, .30 gives AUROC $0.41$--$0.75$ (seen addresses $0.44$--$0.75$). Under the strict threshold used for this holdout (Supplementary Section~\ref{sec:device}), TPR at 5\% FPR is at most $0.7\%$ on .30 and $2.6\%$ on .31 (seen ${\le}2.2\%$). On CTU, whose held-out addresses produce class traffic unlike that of the other addresses (all but two of .198's $3{,}450$ Benign test flows share one vector absent from Benign training), classification fails on all three for every model (mean F1 $0.42$, $0.14$--$0.23$ and $0.34$--$0.55$, against $0.57$--$0.93$ on the main split). At $\tau$, known rejection is $0$--$50\%$ on .198 and $3.7$--$13.1\%$ on TON\_IoT (seen $3.9$--$5.5\%$). The main-split CTU results hold for source addresses seen in training, where $68\%$ of the known test flows have an exact same-class training duplicate ($84\%$ at four decimals).
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.0}
+\caption{Known-Class Results and Open-Set Detection}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+& \multicolumn{6}{c}{\textbf{CTU-IoT-23}} &
+  \multicolumn{5}{c}{\textbf{CIC-IoT-2023}} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-12}
+\textbf{Model} & \textbf{F1} & \textbf{Acc.} & \textbf{P} & \textbf{AUROC} & \textbf{TPR@5\%} & \textbf{AUROC}$^\S$ &
+                 \textbf{F1} & \textbf{Acc.} & \textbf{P} & \textbf{AUROC} & \textbf{TPR@5\%} \\
+\midrule
+MLP Baseline
+  & $.933$ & $.934$ & $.941$ & $0.874{\pm}.002$ & $0.519{\pm}.001$ & $0.894{\pm}.005$
+  & $.819$ & $.821$ & $.829$ & $0.807{\pm}.007$ & $0.516{\pm}.044$ \\
+1D-CNN
+  & $.934$ & $.934$ & $.942$ & $0.808{\pm}.004$ & $0.482{\pm}{<}.001$ & --
+  & $.820$ & $.822$ & $.831$ & $\mathbf{0.811{\pm}.005}$ & $\mathbf{0.555{\pm}.006}$ \\
+LSTM
+  & $.933$ & $.933$ & $.941$ & $0.810{\pm}.035$ & $0.475{\pm}.005$ & --
+  & $.813$ & $.815$ & $.819$ & $0.806{\pm}.006$ & $0.501{\pm}.025$ \\
+\midrule
+JointCBM ($\gamma{=}0$)
+  & $.933$ & $.934$ & $.941$ & $0.823{\pm}.044$ & $0.376{\pm}.199$ & $0.817{\pm}.031$
+  & $.818$ & $.821$ & $.826$ & $0.717{\pm}.017$ & $0.361{\pm}.029$ \\
+JointCBM ($\gamma{=}0.1$)
+  & $.933$ & $.934$ & $.941$ & $0.805{\pm}.035$ & $0.335{\pm}.116$ & $0.821{\pm}.033$
+  & $.819$ & $.822$ & $.834$ & $0.700{\pm}.009$ & $0.344{\pm}.035$ \\
+JointCBM ($\gamma{=}0.5$)
+  & $.933$ & $.934$ & $.941$ & $0.844{\pm}.036$ & $0.475{\pm}.152$ & $0.821{\pm}.030$
+  & $.818$ & $.821$ & $.828$ & $0.702{\pm}.007$ & $0.333{\pm}.031$ \\
+JointCBM ($\gamma{=}1.0$)
+  & $.933$ & $.934$ & $.941$ & $0.834{\pm}.050$ & $0.520{\pm}.088$ & $0.833{\pm}.029$
+  & $.818$ & $.821$ & $.831$ & $0.699{\pm}.013$ & $0.352{\pm}.028$ \\
+SequentialCBM
+  & $.567$ & $.651$ & $.513$ & $0.872{\pm}.026$ & $\mathbf{0.552{\pm}.049}$ & $0.782{\pm}.042$
+  & $.732$ & $.735$ & $.754$ & $0.667{\pm}.005$ & $0.177{\pm}.015$ \\
+HybridCBM
+  & $.933$ & $.934$ & $.941$ & $0.822{\pm}.055$ & $0.461{\pm}.049$ & $0.772{\pm}.073$
+  & $.819$ & $.821$ & $.825$ & $0.669{\pm}.015$ & $0.173{\pm}.031$ \\
+Post-hoc CBM
+  & $.576$ & $.662$ & $.556$ & $0.871{\pm}.024$ & $0.462{\pm}.100$ & $0.805{\pm}.030$
+  & $.746$ & $.749$ & $.763$ & $0.652{\pm}.018$ & $0.234{\pm}.029$ \\
+\midrule
+NeSy-NIDS
+  & $.933$ & $.934$ & $.941$ & $0.904{\pm}.014$ & $0.535{\pm}.070$ & $0.885{\pm}.020$
+  & $.819$ & $.821$ & $.826$ & $0.647{\pm}.027$ & $0.234{\pm}.060$ \\
+NeSy + $\alpha$-reg ($\lambda_\alpha{=}0.1$)
+  & $.933$ & $.933$ & $.941$ & $\mathbf{0.909{\pm}.014}$ & $0.546{\pm}.070$ & $\mathbf{0.896{\pm}.016}$
+  & $.820$ & $.822$ & $.828$ & $0.672{\pm}.016$ & $0.201{\pm}.051$ \\
+Rule-only
+  & $.566$ & $.649$ & $.532$ & $0.870{\pm}.011$ & $0.427{\pm}.023$ & $0.870{\pm}.011$
+  & $.750$ & $.755$ & $.775$ & $0.660{\pm}.029$ & $0.167{\pm}.031$ \\
+\midrule
+DT$^\ddagger$
+  & $.934$ & $.934$ & $.942$ & $0.679{\pm}.000$ & $0.251{\pm}.000$ & $0.557{\pm}.000$
+  & $.815$ & $.817$ & $.822$ & $0.802{\pm}.000$ & $0.549{\pm}.000$ \\
+RF$^{\dagger}$
+  & $.934$ & $.934$ & $.942$ & $0.657{\pm}.034$ & $0.446{\pm}.003$ & $0.630{\pm}.002$
+  & $.806$ & $.810$ & $.833$ & $0.704{\pm}.006$ & $0.181{\pm}.005$ \\
+\bottomrule
+\end{tabular}
+\tabnote{Known-class columns give weighted F1, accuracy (Acc.) and macro precision (P) on the test split. Accuracy equals macro recall because the test sets are class-balanced. Open-set columns give OOD AUROC and TPR at exactly 5\% FPR, with known against held-out unknown test flows. F1 is the five-seed mean (seed std ${\le}0.0037$; SequentialCBM, Post-hoc CBM and rule-only ${\le}0.0152$); AUROC and TPR show mean$\pm$std over five seeds. \textbf{Bold} marks the highest observed mean in each OOD column, not an established ranking. OOD scores are per-class Mahalanobis fitted on training vectors: activations for the CBM, NeSy, MLP, 1D-CNN and LSTM rows, concept-probe outputs for Post-hoc CBM, and $^\ddagger$raw features for DT (this score does not use the tree, so it has no seed variance); $^\dagger$RF uses $1{-}\max\hat{p}$. CTU-IoT-23 uses the known-class-only feature selection (leak-free; Section~\ref{sec:datasets}); $^\S$AUROC with the originally submitted 37-feature CTU list on the same rows (ablation, not run for the 1D-CNN or LSTM); its F1 differs from the F1 column by at most $0.003$.}
+\end{table*}
+\subsection{Open-Set Detection}
+\label{sec:ood}
+
+\looseness=-1 \textbf{CTU-IoT-23.} Under the leak-free feature selection, the highest trained means come from NeSy-NIDS with the $\alpha$ penalty ($0.909{\pm}.014$) and NeSy-NIDS ($0.904{\pm}.014$), followed by the MLP ($0.874{\pm}.002$), SequentialCBM ($0.872{\pm}.026$) and Post-hoc CBM ($0.871{\pm}.024$). NeSy-NIDS exceeds the MLP by $0.030$ on this sample. Across five class-balanced training samples the gain is $+0.027$, positive in every sample (95\% CI $[0.018, 0.035]$, bootstrap over samples and seeds). Resampling unknown families too gives $+0.051$ ($[-0.004, 0.182]$) on the flows of the open-set evaluation (Table~\ref{tab:protocol}) and $+0.005$ ($[-0.049, 0.066]$) with families weighted equally, so the gain is not established across families. Ten redraws of the unknown flows move AUROC by a standard deviation of at most $0.0033$. SequentialCBM's difference from the MLP changes sign across samples ($-0.017$, $[-0.083, 0.020]$). JointCBM trails the MLP in all five samples ($-0.069$, $[-0.089, -0.048]$). Given NeSy-NIDS's two extra rule counters (Section~\ref{sec:datasets}), the MLP reaches $0.878$, so they do not explain the gap.
+
+\looseness=-1 Part of this separation reflects the capture. Two thirds of the unknown flows come from captures with few or no known flows. Against unknown flows from the two recording blocks with at least $1{,}000$ known flows, mean AUROC is $0.83$ for the MLP and $0.85$ for NeSy-NIDS ($0.90$ and $0.93$ on the rest). The lead there is $+0.021$ ($[0.001, 0.048]$, four of five samples).
+
+\looseness=-1 At exactly 5\% FPR, NeSy-NIDS's TPR ($0.535$) is comparable to the MLP's ($0.519$). Across the five samples the mean difference is $+0.022$ ($[-0.014, 0.061]$). Counting only scores strictly above the threshold gives $-0.033$ ($[-0.051, -0.014]$), so the sign depends on how ties are counted. On seeds 0 and 1, one rule pattern holds $19\%$ of the unknown flows and $1.1$--$1.2\%$ of the known ones. The nearest deterministic thresholds then give TPR $0.51$ at $4.3$--$4.7\%$ FPR or $0.70$ at $5.5$--$5.8\%$.
+
+\looseness=-1 The rules give the AUROC gain without training. As hard conjunctions at their initial thresholds, with the same scorer, the eight rules reach $0.921$ ($0.920$--$0.925$ across samples), above every NeSy-NIDS seed in all five samples. With families resampled and weighted equally, their lead over NeSy-NIDS is $+0.015$ ($[0.003, 0.037]$). Their tie-aware TPR is $0.63$--$0.71$ (NeSy-NIDS $0.50$--$0.58$), but strictly above the threshold it matches the MLP ($0.51$--$0.52$) in four of five samples. The declared concepts, computed directly, reach $0.890$. They exceed SequentialCBM in three samples, and the MLP and every other CBM in all five. Removing flows without packet statistics moves the mean NeSy-NIDS and rule gaps by at most $0.003$.
+
+\looseness=-1 \textbf{CIC-IoT-2023.} The MLP ($0.807{\pm}.007$), the 1D-CNN ($0.811$), the LSTM ($0.806$) and the DT's raw-feature Mahalanobis ($0.802$) have the highest AUROC. Across the five training samples, the MLP leads NeSy-NIDS by $0.165$ (interval $[0.154, 0.176]$) and leads every concept model in every sample. The JointCBM variants reach $0.699$--$0.717$; SequentialCBM and HybridCBM reach $0.667$ and $0.669$, and NeSy-NIDS with Mahalanobis only $0.647$ ($0.672$ with the $\alpha$ penalty). Unlike on CTU, SequentialCBM is among the weakest detectors here. The low-dimensional concept and rule spaces separate these unknowns less well than the 64-dimensional MLP embedding and 39 raw features. A dimension-matched control, the JointCBM architecture trained with class labels but without concept supervision ($\lambda{=}\gamma{=}0$, an 8-unit bottleneck; five seeds), reaches $0.719{\pm}.023$, close to JointCBM (difference $+0.003$, CI $[-0.024, 0.027]$), so concept supervision alone does not explain the CIC gap to the MLP, and the narrow bottleneck may contribute. On CTU the same control is unstable ($0.561{\pm}.154$; seeds $0.44$--$0.86$, F1 $0.867$) and concept supervision recovers most of the loss (JointCBM $0.823$); on TON\_IoT it reaches $0.544{\pm}.115$ against $0.650{\pm}.044$ for JointCBM and $0.552{\pm}.027$ for the MLP.
+
+\looseness=-1 \textbf{TON\_IoT.} At their initial thresholds, $47$--$88\%$ of each TON\_IoT rule's firings fall in its target class, against $20\%$ by chance (Supplementary Table~\ref{tab:rulequality}). Training moves the thresholds until four NeSy-NIDS rules fire on at most $0.2\%$ of flows and five rule-only rules on at least $80\%$. The rule-only F1 is $0.33$, against $0.566$ on CTU and $0.750$ on CIC. NeSy-NIDS reaches the highest known-class F1 of the neural models ($0.906$) through its neural branch (mean $\alpha{=}0.07$), and zeroing its rule activations changes at most $0.04\%$ of predictions. Its rule-space AUROC is near chance ($0.49$ with Mahalanobis, Hamming or Jaccard distance, $0.58$ with energy on its logits), against $0.552$ for the MLP and $0.650$ for JointCBM. With families weighted equally, RF has the highest AUROC ($0.874$, against JointCBM $0.653$ and MLP $0.595$). Every unknown rule pattern also occurs in known training traffic. The CTU-IoT-23 advantage of NeSy-NIDS therefore depends on the corpus and on how its rules train.
+
+\textbf{Conventional detectors.} The 1D-CNN and LSTM have known-class F1 similar to the MLP's on CTU-IoT-23 and CIC-IoT-2023 (Table~\ref{tab:main}). On CTU-IoT-23 their AUROC trails the MLP by about $0.07$ and NeSy-NIDS by about $0.1$. On CIC-IoT-2023 their AUROC is close to the MLP's, and they lead every concept and rule model. On TON\_IoT their F1 ($0.77$) is below JointCBM's ($0.887$) and HybridCBM's ($0.897$), with AUROC ($0.60$--$0.61$) between the MLP's and JointCBM's.
+
+\looseness=-1 \textbf{Held-out hosts, capture periods and duplicate groups.} Resampling holds source addresses and captures fixed, so we retrained every model except the 1D-CNN and LSTM on nine CTU group splits. Six hold out one infected host's known-class flows (192.168.100.108, .100.111 and .1.195--.1.198), and three are the capture-period folds of Section~\ref{sec:period}. Mean host AUROC is $0.50$ for the MLP and $0.71$ for NeSy-NIDS. On host .100.111 every model scores below 0.5, as its known flows look more novel than the unknowns. NeSy-NIDS gains AUROC over the MLP on all six hosts ($+0.213$, $[0.103, 0.331]$) and the rule-only model on four ($+0.172$, $[0.041, 0.303]$). SequentialCBM and HybridCBM gain on five hosts each ($+0.173$ and $+0.112$, intervals excluding zero). The JointCBM and Post-hoc CBM intervals include zero, as does the NeSy-NIDS TPR gain ($+0.121$, $[-0.027, 0.292]$).
+
+\looseness=-1 On the Jul, Sep and Dec periods, NeSy-NIDS's AUROC gain is $+0.36$, $+0.02$ and $+0.04$ ($+0.39$, $-0.05$ and $+0.02$ trained on the other two periods). With the main 31-feature list, run on three hosts and all three periods, it trails the MLP on .100.111 ($-0.10$), Sep ($-0.14$) and Dec ($-0.01$). These gains also depend on family weighting. With families weighted equally on the capped open-set pool, the host gain is $+0.093$ ($[-0.084, 0.255]$) and turns negative on .100.111 ($-0.20$). SequentialCBM and HybridCBM then trail the MLP on every host. The period gains become $+0.27$, $-0.24$ and $+0.01$. The untrained rules exceed NeSy-NIDS on all six hosts and on two of three periods.
+
+\looseness=-1 Two further splits keep each label-blind exact-duplicate group in one partition. Accurate models drop from F1 $0.93$ to $0.45$--$0.65$, and on the first the MLP rejects $44\%$ of known flows at $\tau$. NeSy-NIDS still exceeds the MLP given its columns ($+0.175$ and $+0.061$), and the untrained rules exceed NeSy-NIDS ($+0.011$ and $+0.038$).
+
+\looseness=-1 \textbf{Concept-fidelity regularisation has no consistent effect on OOD detection.} Across five dataset/split combinations the AUROC change $\Delta{=}\gamma_{1.0}{-}\gamma_0$ is positive on two and negative on three ($|\Delta|\le0.06$), and on both main splits its 95\% CI includes zero (Supplementary Tables~\ref{tab:gamma_splits} and~\ref{tab:ci}). Its size also changes with $\lambda$ (Supplementary Section~\ref{sec:lambdagamma}).
+
+\looseness=-1 \textbf{Which scorer works depends on the representation.} We compared per-class Mahalanobis on the NeSy-NIDS rule vector with two binary-native distances to the nearest known-class centroid (Hamming, Jaccard), the logit-space energy score $-\log\sum_c e^{l_c}$~\cite{liu2020energy}, and a $z$-normalised Mahalanobis$+$energy average (Supplementary Table~\ref{tab:scorer}). On CTU the two rule-vector distances and per-class Mahalanobis all work ($0.86$--$0.90$) while energy is below chance ($0.46$). On CIC no activation-space scorer exceeds $0.65$, while the energy-based scorers reach $0.721$--$0.743$. Replacing Mahalanobis with the tested binary-native distances therefore does not close the CIC detection gap. Across the MLP and the six CBM configurations the ranking also depends on architecture (Table~\ref{tab:scorer_arch}). Mahalanobis is better for every architecture on CTU and energy for all seven on TON\_IoT, while on CIC energy is better only for the four JointCBM variants. No scorer is best across the three datasets and all architectures.
+\begin{table}[t]
+\centering\small
+\caption{OOD AUROC of Per-Class Mahalanobis and the Energy Score by Architecture}
+\label{tab:scorer_arch}
+\setlength{\tabcolsep}{1.15pt}\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{CTU-IoT-23} & \multicolumn{2}{c}{CIC-IoT-2023} & \multicolumn{2}{c}{TON\_IoT} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Architecture & Mahal. & Energy & Mahal. & Energy & Mahal. & Energy \\
+\midrule
+MLP                        & \textbf{.879} (.001) & .386 (.073) & \textbf{.807} (.008) & .615 (.020) & .550 (.027) & \textbf{.662} (.051) \\
+JointCBM, $\gamma{=}0$    & \textbf{.830} (.044) & .476 (.111) & .722 (.014) & \textbf{.734} (.033) & .644 (.047) & \textbf{.713} (.051) \\
+\quad $\gamma{=}0.1$  & \textbf{.812} (.034) & .494 (.136) & .705 (.006) & \textbf{.732} (.028) & .640 (.038) & \textbf{.674} (.097) \\
+\quad $\gamma{=}0.5$  & \textbf{.851} (.037) & .570 (.138) & .706 (.004) & \textbf{.757} (.014) & .641 (.032) & \textbf{.694} (.075) \\
+\quad $\gamma{=}1.0$  & \textbf{.842} (.049) & .612 (.124) & .702 (.014) & \textbf{.769} (.012) & .642 (.016) & \textbf{.706} (.075) \\
+SequentialCBM              & \textbf{.875} (.026) & .604 (.085) & \textbf{.665} (.006) & .636 (.017) & .603 (.008) & \textbf{.640} (.015) \\
+HybridCBM                  & \textbf{.827} (.055) & .365 (.047) & \textbf{.670} (.014) & .629 (.023) & .615 (.022) & \textbf{.641} (.032) \\
+\bottomrule
+\end{tabular}
+\tabnote{Mean over five seeds; std in parentheses. All models of a corpus share one evaluation subset, drawn independently of Table~\ref{tab:main}. Bold: better scorer per architecture and dataset.}
+\end{table}
+
+\looseness=-1 \textbf{Scorer selection.} Neither procedure we tested reliably picks the better scorer without the novel traffic (Supplementary Sections~\ref{sec:lofo} and~\ref{sec:transfer}). For JointCBM, holding out a known attack family and keeping the scorer that detects it picks Mahalanobis on CIC for all four families, yet energy is best on the true unknowns. Held-out known families stay separable in activation space, whereas the true unknowns do not. Selecting the scorer that best separates synthetic outliers (features permuted across validation flows) is right for $25/35$ CTU and $26/35$ CIC models but $9/35$ on TON\_IoT. Counted seed by seed, it is right for $60/105$ trained models, no better than always choosing Mahalanobis ($62/105$).
+
+\looseness=-1 \textbf{Operating point.} Table~\ref{tab:openset_agg} evaluates the deployed $(C{+}1)$-class detector of every model at $\tau$ (Section~\ref{sec:openset}). The known rejection rate stays near its 5\% target ($4.7$--$5.8\%$), and $\tau$ has a coefficient of variation across seeds of at most $0.22$ on CTU and CIC ($0.51$ on TON). Benign flows are rejected as unknown at $0$--$2.2\%$ on CTU, $0.6$--$4.9\%$ on CIC (RF $10.2\%$) and $10$--$20\%$ on TON\_IoT. Benign flows classified as known attacks are false alarms too. Counting both, the models that match the MLP's F1 on CTU raise alarms on $4$--$7\%$ of benign CTU flows and $24$--$30\%$ of benign CIC flows. SequentialCBM, Post-hoc CBM and the rule-only model do so on over $99\%$ and $28$--$44\%$. On TON\_IoT the total is $13$--$93\%$ (MLP $22\%$, NeSy-NIDS $25\%$).
+
+\looseness=-1 On CTU, NeSy-NIDS recalls $0.72$ of all held-out flows against $0.64$ for the MLP, but $0.84$ against $0.88$ with families weighted equally. On CIC, no concept or rule model exceeds $0.36$ equal-family recall, against $0.51$ for the MLP, $0.54$ for the DT score and $0.55$ for the 1D-CNN, and NeSy-NIDS recalls $0.21$. Open-set macro-F1 is moderate on CTU and low on CIC. At a 1\% target, equal-family recall is at most $0.80$, $0.49$ and $0.16$ on CTU, CIC and TON. With kNN at $\tau$, the MLP recalls $0.79$, $0.53$ and $0.13$ (Mahalanobis $0.88$, $0.51$ and $0.13$).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Open-Set $(C{+}1)$ Evaluation at $\tau$}
+\label{tab:openset_agg}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{CTU-IoT-23} & \multicolumn{4}{c}{CIC-IoT-2023} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & Rej. & F1 & Pool. & Eq. & Rej. & F1 & Pool. & Eq. \\
+\midrule
+MLP & 5.6 & 0.762 & 0.64 & 0.88 & 5.2 & 0.267 & 0.52 & 0.51 \\
+1D-CNN & 5.2 & 0.786 & 0.67 & 0.80 & 4.9 & 0.291 & 0.56 & 0.55 \\
+LSTM & 5.0 & 0.785 & 0.66 & 0.80 & 5.6 & 0.268 & 0.51 & 0.50 \\
+JointCBM & 5.3 & 0.652 & 0.41 & 0.51 & 5.2 & 0.198 & 0.36 & 0.36 \\
+SequentialCBM & 5.8 & 0.489 & 0.62 & 0.49 & 5.0 & 0.135 & 0.17 & 0.16 \\
+HybridCBM & 5.7 & 0.646 & 0.41 & 0.35 & 5.2 & 0.131 & 0.16 & 0.16 \\
+Post-hoc CBM & 5.6 & 0.464 & 0.52 & 0.35 & 5.3 & 0.151 & 0.21 & 0.21 \\
+NeSy-NIDS & 5.5 & 0.797 & 0.72 & 0.84 & 5.0 & 0.148 & 0.22 & 0.21 \\
+NeSy + $\alpha$-reg & 5.4 & 0.805 & 0.74 & 0.83 & 5.1 & 0.145 & 0.21 & 0.20 \\
+Rule-only & 5.3 & 0.488 & 0.61 & 0.77 & 5.0 & 0.142 & 0.18 & 0.18 \\
+DT & 4.9 & 0.657 & 0.38 & 0.60 & 4.9 & 0.289 & 0.56 & 0.54 \\
+RF & 4.7 & 0.788 & 0.64 & 0.74 & 4.8 & 0.145 & 0.18 & 0.18 \\
+\bottomrule
+\end{tabular}
+\tabnote{$\tau$: 5\% FPR on known validation; tied scores
+split (Section~\ref{sec:openset}). Mean over five seeds. Rej.: known test flows rejected (\%).
+F1: open-set macro-F1 over the known classes plus ``unknown''. Pool.: recall over all held-out flows. Eq.: unknown recall averaged over families with equal weight. JointCBM is $\gamma{=}0$. Equal-family AUROC, other $\gamma$ values and TON\_IoT are in Supplementary Table~\ref{tab:openset_all}.}
+\end{table} The open-set pool (Table~\ref{tab:protocol}) weights families unlike Table~\ref{tab:main}'s CTU draw ($68\%$ C\&C), so NeSy-NIDS's pooled recall ($0.72$) differs from its TPR ($0.535$). Because unknown flows outnumber known ones about $17{:}1$ in the CIC pool, the unrejected unknowns mainly lower known-class precision, so macro-F1 depends on prevalence.
+
+\looseness=-1 Per-family AUROC ranges widely, and the two architectures catch different families (Supplementary Section~\ref{sec:openset_supp}): for JointCBM it runs from near-perfect (CIC DDoS-PSHACK\_Flood $0.993$, $3{,}000$ flows) to below chance (CIC Mirai-greip\_flood $0.15$, DDoS-UDP\_Fragmentation $0.24$), so a strong pooled AUROC does not mean the deployed detector flags every novel family at a usable rate. At the operating threshold NeSy-NIDS flags fewer than $1\%$ of the flows of 5 of the 29 CIC families, among them XSS ($0.8\%$) and SQL injection ($0.3\%$), and JointCBM $6.5$--$15.6\%$ of the injection, web and brute-force families. Accurate classification of familiar traffic therefore does not establish dependable detection of unfamiliar attacks, and for these families neither interpretable model offers it. Against five post-hoc detectors on the MLP (five seeds; Table~\ref{tab:ood_baselines}), the confidence scores (MSP~\cite{hendrycks2017baseline}, ODIN~\cite{liang2018odin}, energy) sit near or below chance on CTU and are modest on CIC, while the feature-space detectors (deep $k$-nearest-neighbour (kNN)~\cite{sun2022knnood} and Mahalanobis) are strongest; we make no state-of-the-art claim.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Post-Hoc OOD Detectors on the Unconstrained MLP}
+\label{tab:ood_baselines}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Dataset & MSP & ODIN & Energy & kNN & Mahal. \\
+\midrule
+CTU & $.302{\pm}.068$ & $.364{\pm}.067$ & $.377{\pm}.072$ & $\mathbf{.879{\pm}.003}$ & $.874{\pm}.002$ \\
+CIC & $.609{\pm}.012$ & $.698{\pm}.013$ & $.607{\pm}.019$ & $\mathbf{.828{\pm}.007}$ & $.807{\pm}.007$ \\
+\bottomrule
+\end{tabular}
+\tabnote{AUROC, mean$\pm$std over five seeds, on the evaluation flows of Table~\ref{tab:main}.}
+\end{table}
+\subsection{Why Unknown Attacks Are Missed}
+\label{sec:patterns}
+
+We map every flow to its pattern of the eight declared predicates (Table~\ref{tab:concepts}). Unknown flows are rarely new in this space. Of the held-out flows, $97\%$ on CTU-IoT-23, $99\%$ on CIC-IoT-2023 and all on TON\_IoT fall on a pattern that known training flows also use. We ask instead how common the pattern is in known traffic. We call a pattern common if it holds at least 1\% of known training flows. Such patterns hold $41\%$ of the CTU unknown flows, $76\%$ of CIC and $97\%$ of TON\_IoT.
+
+\looseness=-1 All five models in Table~\ref{tab:patterns} reject unknown flows on common patterns less often than the rest, most by a wide margin. On CTU-IoT-23, NeSy-NIDS recalls $0.40$ of flows on common patterns and $0.94$ of the rest, and the MLP $0.31$ and $0.87$. Across the 29 CIC-IoT-2023 families, families with more flows on common patterns have lower recall at $\tau$. This holds for all five models (Spearman $\rho$ from $-0.51$ for JointCBM to $-0.70$ for SequentialCBM, $p{\le}0.005$). Over CTU's nine families, the relation is not consistent. It is $-0.82$ for SequentialCBM but $+0.35$ for the MLP and $+0.23$ for NeSy-NIDS (both $p{\ge}0.36$). The share is highest on TON\_IoT, where equal-family recall at $\tau$ is $0.02$--$0.06$ for the CBMs, $0.08$ for NeSy-NIDS and $0.13$ for the MLP, and lowest on CTU.
+
+\looseness=-1 \textbf{Why concept alignment does not consistently improve detection.} We tested whether alignment places unknown flows more precisely on the known patterns they share. We scored the JointCBM runs of the $(\lambda,\gamma)$ grid (Section~\ref{sec:eval}) on the open-set pool, excluding two CTU runs whose known-test F1 collapsed (Supplementary Section~\ref{sec:lambdagamma} includes them). These flows and runs differ from those behind the grid values of Section~\ref{sec:eval}. From $\lambda{=}0.1$ to $1.0$, concept accuracy on unknown flows rises (CTU $0.70{\to}0.86$, CIC $0.86{\to}0.91$). So does the share of common-pattern unknown flows whose predicted concepts reproduce their pattern exactly (CTU $0.14{\to}0.33$, CIC $0.49{\to}0.64$). At $\tau$, these flows are recalled $0.11$--$0.33$ less often than common-pattern flows mapped elsewhere. On CIC, AUROC falls more for common-pattern flows than for rare ones (by $0.022$, interval $[0.006, 0.037]$), and pooled AUROC falls from $0.732$ to $0.710$. On CTU, fewer unknown flows sit on common patterns ($41\%$ against $76\%$). There, pooled AUROC rises from $0.809$ to $0.843$, but the interval of the paired difference includes zero ($+0.035$, $[-0.009, 0.085]$). With families weighted equally, AUROC falls on both corpora, from $0.849$ to $0.759$ on CTU and from $0.728$ to $0.707$ on CIC, and both intervals exclude zero. On CTU, this fall comes from four families with at most $53$ flows each. Alignment thus moves more unknown flows exactly onto known patterns, where they are rejected less often. Whether pooled AUROC then falls depends on the corpus, and with two corpora this link is suggestive only. Across families, the AUROC change does not track the common-pattern share (Spearman $\rho{=}{-}0.52$ with $p{=}0.15$ on CTU, $0.00$ on CIC).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Unknown Recall at $\tau$ on Common and Rare Concept Patterns}
+\label{tab:patterns}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{CTU-IoT-23} & \multicolumn{2}{c}{CIC-IoT-2023} & \multicolumn{2}{c}{TON\_IoT} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & common & rare & common & rare & common & rare \\
+\midrule
+MLP                     & $0.31$ & $0.87$ & $0.41$ & $0.87$ & $0.09$ & $0.29$ \\
+JointCBM ($\gamma{=}0$) & $0.28$ & $0.50$ & $0.24$ & $0.75$ & $0.04$ & $0.09$ \\
+SequentialCBM           & $0.43$ & $0.74$ & $0.04$ & $0.58$ & $0.01$ & $0.43$ \\
+HybridCBM               & $0.39$ & $0.43$ & $0.07$ & $0.45$ & $0.00$ & $0.36$ \\
+NeSy-NIDS               & $0.40$ & $0.94$ & $0.11$ & $0.57$ & $0.06$ & $0.08$ \\
+\midrule
+Share of unknown flows  & \multicolumn{2}{c}{$0.41$ common} & \multicolumn{2}{c}{$0.76$ common} & \multicolumn{2}{c}{$0.97$ common} \\
+\bottomrule
+\end{tabular}
+\tabnote{Held-out flows whose declared-predicate pattern is common in known training traffic (${\ge}1\%$ of flows) or not (rare), mean over five seeds.}
+\end{table}
+
+\subsection{An Unseen Capture Period}
+\label{sec:period}
+
+\looseness=-1 The capture-period holdout (Section~\ref{sec:datasets}) asks whether a model trained on some captures generalises to a capture it has not seen. Every neural model degrades on every fold (Table~\ref{tab:period}). Weighted F1 falls to $0.18$--$0.65$, from $0.57$--$0.93$ on the main split. Only the decision tree keeps $0.85$ and $0.95$ on two folds. Training only on the other two periods keeps neural F1 at or below $0.57$ and lowers Dec 2018 F1 to $0.39$ (MLP) and $0.41$ (decision tree). A label can mean different traffic in different captures. The Jul 2018 DDoS flows have a median rate of 0 packets per second, against about $700{,}000$ in training. Every neural model except Post-hoc CBM ($0.57$) and the rule-only model ($0.43$) misses them, as does the RF (DDoS F1 ${\le}0.03$). The threshold set on the training periods rejects $3$--$100\%$ of the new period's known flows against its 5\% target. At this threshold, the models recall $0.11$--$0.77$ of the in-period unknown flows of Dec 2018 while rejecting $24$--$62\%$ of its known ones.
+
+\looseness=-1 Resetting $\tau$ on a random 10\% of the held-out period's known flows (five draws) brings known rejection back to $4.8$--$5.3\%$. Unknown recall then generally falls, although SequentialCBM's Jul recall rises from $0.36$ to $0.46$. For the MLP, equal-family recall is $0.27$, $0.11$ and $0.48$ on the three folds, and on Sep 2018 no model exceeds $0.30$. Only on Jul 2018 do several models keep most of their main-split recall (NeSy-NIDS $0.79$, RF $0.72$). A threshold reset alone is therefore not enough. Exact same-class duplicates are rarer than on the main split ($29\%$, $0.7\%$ and $27\%$ of held-out known flows, against $68\%$).
+
+\looseness=-1 \textbf{Adapting to the new period.} We tested three further remedies. The first two split the same 10\% slice into a fitting half and a threshold half. The first refits the Mahalanobis class means and covariance on the fitting half, labelled by the model's own predictions. It needs no class labels but assumes local traffic free of unknown attacks, and we did not test contaminated traffic. Known rejection stays at $4.7$--$5.7\%$, and equal-family recall reaches $0.73$--$0.96$ for the MLP, JointCBM and NeSy-NIDS on every fold (Table~\ref{tab:period}). This pool comes mostly from other captures (nearly all of it on Jul and Sep 2018, $87\%$ on Dec 2018). The refitted scorer can therefore reject it for its capture rather than its attack (Table~\ref{tab:period}, column Own).
+
+\looseness=-1 The second remedy retrains the final classification layer on the labelled fitting half plus as many replayed training flows. It also refits the scorer with the local labels and resets $\tau$, while the rejection representation stays frozen. Mean F1 over the folds rises from $0.50$ to $0.74$ for the MLP, from $0.49$ to $0.79$ for HybridCBM and from $0.48$ to $0.74$ for NeSy-NIDS. JointCBM, whose final layer reads only the eight concepts, rises only from $0.46$ to $0.48$. A retrained RF reaches $0.89$. F1 on flows absent from the fitting half is as high (MLP $0.83$), so the gain is not limited to duplicates. Still, neural models detect at most about $0.29$ of the in-period unknown flows (Dec 2018) at 5\% known rejection. The third trains on two periods (class sizes fixed). Neural models gain ${\le}0.05$ over the better one but lose on Sep (SequentialCBM also on Jul, Supplementary Section~\ref{sec:period_supp}).
+
+\looseness=-1 \textbf{Transfer across corpora.} CTU-IoT-23 and TON\_IoT share Zeek connection fields and two classes, benign and DDoS. We trained the MLP, three CBMs and the trees (not NeSy-NIDS) on one corpus and tested them on the other, using only shared fields and concepts. Within either corpus, F1 was $0.91$--$1.00$. Across corpora, it was at most $0.32$ from CTU to TON, below the $0.33$ of predicting one class, and $0.72$ from TON to CTU. The concepts kept their definitions but not their link to the classes: $81\%$ of CTU DDoS flows are one-way, but only $0.5\%$ of TON DDoS flows are. Retraining the final layer on 50 labelled flows per class raised HybridCBM to $0.68$ and $0.89$. SequentialCBM, which reads only the concepts, stayed at or below $0.33$, and JointCBM at $0.27$ from CTU (Supplementary Section~\ref{sec:cross_corpus}).
+\begin{table}[t]
+\centering\footnotesize
+\caption{Capture-Period Holdout on CTU-IoT-23}
+\label{tab:period}
+\setlength{\tabcolsep}{1.8pt}\scriptsize
+\begin{tabular}{@{}lccccccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{F1} & \multicolumn{3}{c}{Rej.\ (\%)} & \multicolumn{3}{c}{Reset recall} & \multicolumn{4}{c}{Refit recall} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-14}
+Model & Jul & Sep & Dec & Jul & Sep & Dec & Jul & Sep & Dec & Jul & Sep & Dec & Own \\
+\midrule
+MLP ($.93$)              & $.56$ & $.28$ & $.65$ & $65$ & $100$ & $61$ & $.27$ & $.11$ & $.48$ & $.96$ & $.96$ & $.83$ & $.29$ \\
+JointCBM ($.93$) & $.56$ & $.24$ & $.60$ & $34$ & $95$ & $49$ & $.18$ & $.12$ & $.32$ & $.73$ & $.95$ & $.83$ & $.29$ \\
+SequentialCBM ($.57$)    & $.44$ & $.18$ & $.44$ & $3$ & $91$ & $46$ & $.46$ & $.01$ & $.27$ & $.51$ & $.91$ & $.69$ & $.28$ \\
+HybridCBM ($.93$)        & $.55$ & $.26$ & $.65$ & $10$ & $77$ & $49$ & $.30$ & $.01$ & $.22$ & $.52$ & $.82$ & $.83$ & $.29$ \\
+Post-hoc CBM ($.58$)     & $.45$ & $.21$ & $.43$ & $30$ & $96$ & $50$ & $.12$ & $.01$ & $.21$ & -- & -- & -- & -- \\
+NeSy-NIDS ($.93$)        & $.58$ & $.21$ & $.64$ & $6$ & $86$ & $45$ & $.79$ & $.02$ & $.51$ & $.81$ & $.76$ & $.77$ & $.25$ \\
+Rule-only ($.57$)        & $.41$ & $.18$ & $.33$ & $12$ & $77$ & $48$ & $.65$ & $.01$ & $.19$ & -- & -- & -- & -- \\
+DT ($.93$)               & $.85$ & $.35$ & $.95$ & $47$ & $61$ & $62$ & $.53$ & $.08$ & $.62$ & -- & -- & -- & -- \\
+RF ($.93$)               & $.67$ & $.60$ & $.65$ & $11$ & $92$ & $24$ & $.72$ & $.30$ & $.31$ & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\tabnote{Five seeds (DT: one). JointCBM is $\gamma{=}0$. Each fold trains and validates on flows from outside the tested period. F1: weighted F1 on the held-out period (main split in parentheses). Rej.: its known flows rejected at $\tau$ set on training-period validation flows (target 5\%). Reset recall: equal-family recall of the main unknown pool after resetting $\tau$ on 10\% of its known flows (known rejection then $4.8$--$5.3\%$). Refit recall: the same after also refitting the class means and covariance on half of that slice, labelled by the model's predictions (known rejection $4.7$--$5.7\%$). This pool comes mostly from other captures. Own: recall of the $6{,}805$ in-period unknown flows after the refit. --: not run.}
+\end{table}
+
+\subsection{Fidelity of the Concept and Rule Representations}
+\label{sec:fidelity}
+
+\looseness=-1 Readable concepts or rules need not account for the predictions made from them, so we test fidelity separately from accuracy (Table~\ref{tab:fidelity}). \textbf{CBM.} We first bound what the declared concepts can express. Assigning each pattern of the eight declared predicates its majority class gives the most accurate classifier possible on the test split. Its accuracy, our ceiling, is $0.664$ on CTU-IoT-23 and $0.726$ on CIC-IoT-2023 (F1 $0.578$ and $0.722$). JointCBM reaches accuracy $0.934$ and $0.821$, above this ceiling, so its accuracy uses information the declared concepts do not contain. Passing the declared predicates through its own classifier lowers F1 to $0.46$--$0.49$ on CTU and changes $41$--$44\%$ of predictions, and correcting only its wrong concepts still lowers F1 to $0.60$--$0.70$. The declared predicates alone cannot account for its accuracy. SequentialCBM, which has no side channel and whose classifier sees only concepts trained on the labels, is the opposite case. Replacing its concepts with the declared ones changes $0.1\%$ of its predictions on CTU and $6\%$ on CIC, but $14\%$ on TON\_IoT. Its accuracy ($0.651$, $0.735$) is within $0.013$ of the ceiling, and slightly above it on CIC because it uses concept probabilities. HybridCBM changes at most $0.9\%$ of predictions under replacement on the three corpora, consistent with reliance on its side channel, so stability alone does not show reliance on concepts. Replacement changes the classifier's input distribution, so these tests measure decision fidelity, not a decomposition of accuracy by source. Raising $\gamma$ improves concept-label agreement on CTU ($87.4\%$ to $94.2\%$; Supplementary Section~\ref{sec:leakage}) but leaves the replacement gap within seed variability.
+
+\looseness=-1 \textbf{What the concepts read.} Concept accuracy does not show which inputs a concept uses. For each concept, we take a training flow with the opposite concept value. We copy into a test flow either the features that define the concept or the inputs that define no concept. We count only flows whose concept prediction agreed with the declared predicate before the swap. On CTU-IoT-23 the predicted concept rarely follows its defining features (median $0$--$2\%$ of swaps over the six concepts the inputs can express). Instead, it changes in about three quarters of the swaps of other inputs, for SequentialCBM, JointCBM and HybridCBM alike. On CIC-IoT-2023 and TON\_IoT two or three of eight concepts follow their definitions in most swaps, and swapping only other inputs changes $44$--$63\%$ and $17$--$23\%$ of predicted concepts. The learned concepts are accurate on known traffic, but on CTU in particular they track class correlates rather than the predicates their names describe. SequentialCBM's explanations are therefore faithful to its decisions but not to the concept names. Some other inputs derive from defining features (e.g., packet rate from duration), so part of this response may come through another column.
+
+\begin{table}[t]
+\centering\small
+\caption{Fidelity Summary on the Known Test Split}
+\label{tab:fidelity}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& CTU-IoT-23 & CIC-IoT-2023 \\
+\midrule
+Vocabulary ceiling, accuracy (F1) & $0.664$ ($0.578$) & $0.726$ ($0.722$) \\
+\multicolumn{3}{@{}l}{\textbf{JointCBM}} \\
+F1, predicted concepts & $0.933$ & $0.818$--$0.819$ \\
+F1, declared predicates through own classifier & $0.457$--$0.492$ & $0.624$--$0.645$ \\
+F1, only wrong concepts corrected & $0.600$--$0.698$ & $0.715$--$0.744$ \\
+Changed by declared predicates & $41$--$44\%$ & $27$--$29\%$ \\
+Probe accuracy, soft minus thresholded concepts & $0.001$--$0.084$ & $0.041$--$0.058$ \\
+\multicolumn{3}{@{}l}{\textbf{SequentialCBM / HybridCBM}} \\
+F1 & $0.567$ / $0.933$ & $0.732$ / $0.819$ \\
+Changed by declared predicates & $0.1\%$ / $0.0\%$ & $6.1\%$ / $0.2\%$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{NeSy-NIDS}} \\
+Rule-head weight $\alpha$ & $0.38$--$0.89$ & $0.32$--$0.95$ \\
+OOD AUROC across the $\lambda_\alpha$ sweep & $0.893$--$0.909$ & $0.647$--$0.673$ \\
+Mean absolute rule share of the margin & $4$--$10.5\%$ & $7$--$20.5\%$ \\
+Changed, all rule activations set to 0 & ${\le}0.01\%$ & $0.9$--$2.9\%$ \\
+Changed, neural branch removed & $49$--$68\%$ & $45$--$55\%$ \\
+Flows with a class-changing single-rule flip & $0$--$9\%$ & $6$--$23\%$ \\
+Hard conjunction agrees with thresholded soft product & ${>}99.9\%$ & $99.7$--$99.9\%$ \\
+Soft activations within $0.1$ of $0$ or $1$ & $0.87$--$0.96$ & $0.75$--$0.80$ \\
+\bottomrule
+\end{tabular}}
+\tabnote{Five seeds. JointCBM ranges span $\gamma\in\{0,0.1,0.5,1.0\}$; NeSy-NIDS ranges span $\lambda_\alpha\in\{0,\ldots,1.0\}$. Ceiling: accuracy (weighted F1) of the most accurate classifier on the declared predicates. Changed: share of predictions that change. NeSy-NIDS rows concern the known-class prediction before rejection; the rejection score is computed on the hard rule vector.}
+\end{table}
+
+\looseness=-1 \textbf{NeSy-NIDS.} The hard conjunction almost always agrees with thresholding the soft product, most soft activations are already near $0$ or $1$ before the cut (known test split), and classifying from the hard activations changes $0.0\%$ (CTU) and $0.9\%$ (CIC) of known test predictions at $\lambda_\alpha{=}0$ ($0.0\%$ and up to $3.2\%$ across the sweep), so binarisation has little effect on the blended predictions. The deployed logits are $\mathbf{l}{=}R{+}N$ with $R{=}\alpha\,\mathbf{l}_{\mathrm{rule}}$ and $N{=}(1{-}\alpha)\,\mathbf{l}_{\mathrm{neural}}$. We measure each branch's part of the margin between the predicted and runner-up classes. This measure is in the units of the decision and includes the weight $\alpha$. At $\lambda_\alpha{=}0$ the rule part averages $4\%$ of the combined absolute margin contributions on CTU-IoT-23 and $7\%$ on CIC-IoT-2023. It is the larger part for $0\%$ and $2\%$ of flows, respectively. Across flows, the neural part varies $47$ and $64$ times more.
+
+\looseness=-1 The interventions agree. Setting every rule activation to 0 changes $0.01\%$ (CTU) and $0.9\%$ (CIC) of predictions, while removing the neural branch changes $68\%$ and $55\%$. Raising $\lambda_\alpha$ over $\{0,0.05,0.1,0.2,0.5,1.0\}$ raises $\alpha$ to $0.89$ and $0.95$ and the rule share to $10.5\%$ and $20.5\%$ with essentially unchanged known-class F1. Setting the rules to 0 still changes at most $3\%$ of predictions (replacing them by their mean, up to $4.55\%$), but on CIC up to $23\%$ of flows then have at least one single-rule flip that changes their class (Table~\ref{tab:fidelity}). NeSy-NIDS therefore classifies through its neural branch. Single rules can change individual CIC decisions when $\alpha$ is increased, but the rules do not carry the class decision. They do determine rejection, since the open-set score uses only the hard rule vector, as in \eqref{eq:mahal} and \eqref{eq:binarise}. OOD AUROC stays within $0.016$ on CTU and rises by $0.01$--$0.03$ on CIC as $\alpha$ grows; we do not attribute that rise to greater rule reliance.
+
+\looseness=-1 The rules fire in two regimes (Supplementary Fig.~\ref{fig:ruleactiv}): selectively on CTU-IoT-23, leaving within-class variance for the Mahalanobis scorer, but near-deterministically on CIC-IoT-2023, which coincides with the lower CIC AUROC. On CTU, \texttt{asymmetric\_flood} has mean activation $0.81$ on DDoS and $0.13$ on Benign. On CIC, \texttt{syn\_flood\_ddos} has $1.00$ on DDoS-SYN, and \texttt{benign\_low\_rate} $0.97$ on Benign and $0.91$ on Mirai. Rule names often do not match rule behaviour (Supplementary Table~\ref{tab:rulequality}). \texttt{okiru\_low\_rate} fires most often on Benign, \texttt{vuln\_scan} almost never on VulnerabilityScan, and \texttt{benign\_low\_rate} as often on Mirai as on Benign. Their target precision is $0.31$, $0.01$ and $0.28$, and was $0.31$, $0.01$ and $0.26$ at the expert thresholds, so the weakness was already present before training. Several CIC thresholds vary strongly across seeds. Among the models we tested, the inspectable layer records concept or rule activation accurately on known traffic but does not explain the classification, except in SequentialCBM. In NeSy-NIDS, it explains rejection.
+
+\textbf{Per-flow explanations.} The class margin and the rejection score of a flow decompose exactly. A flow tied at $\tau$ is then rejected with probability $q$. SequentialCBM's classifier is linear in its concepts, so the margin over the runner-up class splits into one term per concept and a bias. Likewise, the Mahalanobis distance behind rejection splits into one term per concept or rule, $(\hat{\mathbf{c}}{-}\boldsymbol{\mu})_i[\boldsymbol{\Sigma}^{-1}(\hat{\mathbf{c}}{-}\boldsymbol{\mu})]_i$, which can be negative (Supplementary Section~\ref{sec:explain}). Thresholding SequentialCBM's concepts gives the same class for $99.9\%$ of CTU known flows ($95\%$ CIC, $87\%$ TON\_IoT). The thresholded concept with the largest term agrees with its declared predicate for $99.9\%$ of CTU known flows, and one chosen concept flip almost always changes the class. For a rejected unknown flow, the largest concept term carries $60$--$70\%$ of the distance, and about two terms carry $80\%$. For NeSy-NIDS, the class explanation names the neural branch, while one to two rules, exact threshold tests on features, carry $80\%$ of a rejected flow's distance. For example, NeSy-NIDS rejects a C\&C-HeartBeat-Attack flow that it would label C\&C-HeartBeat (distance $180$, $\tau{=}19.9$) because two rules that fire on about half of that class's flows, \texttt{asymmetric\_flood} and \texttt{benign\_single\_probe}, do not fire on it. They carry $47\%$ and $42\%$ of the distance. The rejection can therefore be expressed in feature terms, whereas the class decision cannot. These explanations are faithful to the model's computation. Given the swap test, they are not causal claims about the attack.
+\subsection{Known-Class Geometry: Consistent on Two Corpora, Configuration-Driven on CTU}
+\label{sec:ksweep}
+
+Across the fifteen NeSy-NIDS models, mean within-class rule-activation variance tracks OOD AUROC ($r{=}0.949$), but the models form three dataset clusters, so this correlation cannot separate a property of the representation from a property of the dataset. We therefore test known-class statistics across the thirty CBM concept-space models per dataset (six configurations $\times$ five seeds) on three corpora.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/confounding.pdf}
+  \caption{Within-class concept-activation variance vs.\ OOD AUROC for the CBM concept-space models, on leak-free feature lists (CTU: known-class-only selection; CIC/TON: fixed). Colour: dataset; marker: configuration (circle, square, diamond and triangle: JointCBM $\gamma{=}0$, $0.1$, $0.5$ and $1.0$; inverted triangle: SequentialCBM; plus: HybridCBM); faint points: seeds; solid points: configuration means ($\pm$1 seed std); dashed: per-dataset fits; stars: dataset means. Slopes are negative on CIC and TON; on CTU the weakly positive slope is set by SequentialCBM (top right), and the dataset means are non-monotone.}
+  \label{fig:confounding}
+\end{figure}
+
+\looseness=-1 \textbf{Within-class variance.} On CIC-IoT-2023 and TON\_IoT more within-class variance goes with worse detection ($r{=}{-}0.77$ and $-0.46$). On CTU-IoT-23 the slope is weakly \emph{positive} ($+0.24$) and comes from SequentialCBM (Fig.~\ref{fig:confounding}). SequentialCBM shares the highest within-class variance with HybridCBM, yet on this sample it detects better ($0.872$ against $0.822$), a rank that is not stable across samples (Section~\ref{sec:ood}). Without SequentialCBM it is $+0.01$ (Table~\ref{tab:signflip}). The within-dataset direction also does not carry across corpora: the three dataset means are non-monotone ($r{=}{+}0.36$ over three points), so a corpus's mean known-class variance does not rank its detectability.
+
+\looseness=-1 \textbf{Seven statistics.} We tested seven statistics computed from known classes only: within-class variance, Fisher trace ratio $\mathrm{tr}(S_B)/\mathrm{tr}(S_W)$, ridge linear discriminant analysis (LDA) separability $\mathrm{tr}((S_W{+}\varepsilon I)^{-1}S_B)$, silhouette, nearest-centroid margin, concept-activation entropy, and closed-set F1. On CIC-IoT-2023 and TON\_IoT each keeps the same sign (Table~\ref{tab:signflip}): more known-class separability, or less within-class variance, goes with higher OOD AUROC, as intuition and Vaze et al.~\cite{vaze2022openset} predict. On CTU-IoT-23 all seven take the opposite sign ($|r|\le0.37$). Without SequentialCBM, which pairs the lowest closed-set F1 and the least separable concept space with one of the highest CTU AUROCs, they shrink to $|r|\le0.22$ and three change sign (Table~\ref{tab:signflip}, CTU$^\ast$), so the CTU reversal is a property of one configuration rather than of the corpus. Correlations pooled over configurations therefore need such a leave-one-configuration-out check before they are read as a property of a dataset. These are within-corpus associations, and they do not transfer consistently: fitting AUROC on each statistic over two corpora and predicting the held-out third, the prediction beats the training-corpora mean AUROC in only $3$ of $21$ corpus--statistic cases, ranks the held-out models in the right direction in $7$ of $21$, and identifies the best configuration in $1$ of $21$. The three corpora use different concept vocabularies, so these tests show only that none of the seven statistics predicts AUROC consistently across them under the tested linear model. 
+
+\looseness=-1 \textbf{Shared vocabulary.} To compare corpora on identical concepts, we retrained every CBM on CTU-IoT-23 with the TON\_IoT vocabulary (Section~\ref{sec:datasets} and Supplementary Section~\ref{sec:shared_vocab}). The fidelity findings hold. Replacing JointCBM's concepts lowers F1 from $0.933$ to $0.365$, SequentialCBM changes $0.1\%$ of predictions under replacement and HybridCBM none, as with the CTU vocabulary. Concept supervision still improves an 8-unit bottleneck, with AUROC $0.826$ against $0.561$ on CTU and $0.650$ against $0.544$ on TON\_IoT. The detection gap to the MLP depends on the vocabulary. With the shared concepts, JointCBM's AUROC on CTU, with families weighted equally, rises from $0.818$ to $0.923$ and HybridCBM's from $0.664$ to $0.876$, against $0.948$ for the MLP. The vocabulary ceiling falls from $0.664$ to $0.559$, because $89\%$ of CTU known test flows are unanswered SYNs. 
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Within-Dataset Pearson $r$ Between Each Known-Class Statistic and OOD AUROC}
+\label{tab:signflip}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{lcccc}
+\toprule
+Known-class statistic & CTU & CTU$^\ast$ & CIC & TON \\
+\midrule
+Within-class variance        & $+0.24$ & $+0.01$ & $-0.77$ & $-0.46$ \\
+Fisher ratio                 & $-0.18$ & $+0.02$ & $+0.69$ & $+0.47$ \\
+Ridge-LDA separability       & $-0.26$ & $-0.08$ & $+0.46$ & $+0.52$ \\
+Silhouette                   & $-0.22$ & $+0.01$ & $+0.81$ & $+0.51$ \\
+Nearest-centroid margin      & $-0.24$ & $-0.02$ & $+0.65$ & $+0.45$ \\
+Concept-activation entropy   & $-0.27$ & $-0.06$ & $+0.80$ & $+0.40$ \\
+Closed-set F1                & $-0.37$ & $+0.22$ & $+0.53$ & $+0.35$ \\
+\midrule
+Unknown/known distance ratio$^\dagger$ & $+0.65$ & $+0.59$ & $+0.56$ & $+0.72$ \\
+\bottomrule
+\end{tabular}
+\tabnote{Over 30 CBM concept-space models per dataset (six configurations $\times$ five seeds). All corpora use feature selection blind to the held-out families (CTU: known-class-only selection; CIC/TON: fixed lists). CIC and TON share every sign; the CTU signs are opposite and fall to $|r|\le0.22$ without SequentialCBM (CTU$^\ast$). $^\ast$CTU without SequentialCBM (25 models). $^\dagger$Uses the unknown flows, so it is a proxy of AUROC, not an independent predictor.}
+\end{table}
+
+\looseness=-1 \textbf{A manipulation.} Retraining NeSy-NIDS at annealing steepness $k_T\in\{2,5,10,20\}$ (five seeds, constant known-class F1) raises within-class variance on CIC ($0.024{\to}0.037$), but AUROC follows only weakly ($r{=}0.44$). On CTU, variance barely moves and is not positively associated with AUROC ($r{=}{-}0.15$). A known-class-conditional scorer thus depends on where the unknown flows fall, not on the known classes alone.
+
+\section{Discussion}\label{sec:discussion}
+
+\looseness=-1 \textbf{Deployment implications.} The threshold $\tau$ needs only known validation traffic and holds the known rejection rate near its target on the main splits (Section~\ref{sec:ood}). It does not on held-out source addresses, an unseen capture period or one duplicate-group-disjoint split (Sections~\ref{sec:acc}, \ref{sec:ood} and~\ref{sec:period}). On the capture periods and across corpora, retraining the final layer on a few local labels recovered much of the accuracy. The exception is a layer that reads only the concepts (JointCBM on the periods and from CTU to TON, SequentialCBM across corpora). No remedy brought a neural model above about $0.29$ of the in-period unknown flows, so a model must be re-validated at its deployment site. $\gamma$ offers no reliable OOD benefit. We recommend matching the scorer to the representation and reading the concept or rule vector within the fidelity limits of Section~\ref{sec:fidelity}.
+
+\phantomsection\label{sec:compute}
+\textbf{Computational cost.} On CTU-IoT-23, JointCBM adds 296 parameters to the MLP and NeSy-NIDS has 13{,}313, all under $0.4$\,MB in \texttt{float32}. Per-flow (batch-1) latency on one thread of an Intel Core i9-9820X is $72$\,$\mu$s (MLP), $84$\,$\mu$s (JointCBM) and about $420$\,$\mu$s (NeSy-NIDS, an un-vectorised per-rule loop).
+
+\looseness=-1 \textbf{Limitations and next steps.} (i)~\emph{Authored vocabulary.} The concepts and rules were written by us from documented attack signatures~\cite{mirsky2018kitsune,meidan2018nbaiot} and not validated by operators or independent experts; an operator study of the vocabulary is the next step. (ii)~\emph{Captures and sampling.} The main splits are random at the flow level. The capture-period holdout covers three CTU periods reconstructed from timestamps and addresses, and the source-IP holdout separates addresses, not verified physical devices. Neither CIC-IoT-2023 nor TON\_IoT supports a capture-disjoint split (Section~\ref{sec:datasets}), so the capture-disjoint evidence comes from CTU only. (iii)~\emph{Scorer selection.} Neither selection rule we tested picks the better scorer on every corpus (Section~\ref{sec:ood}); richer pseudo-unknowns are the next step. (iv)~\emph{Geometry as a predictor.} No known-class statistic transfers consistently across corpora with the tested linear model (Section~\ref{sec:ksweep}); more corpora are needed to test any corpus-level property. (v)~\emph{Timing} was measured only on a desktop CPU, not on gateway hardware. (vi)~\emph{Coverage.} The resampling, the NeSy-NIDS $\lambda_\alpha$ sweep and the temporal, alternative, period, source-IP and duplicate-group splits cover one or two datasets, and the geometry analysis covers three. All corpora are fixed-vector flow representations with hand-authored concepts; packet-sequence, graph and learned-concept representations remain untested.
+
+\section{Conclusion}\label{sec:conclusion}
+
+\looseness=-1 With our authored concept and rule vocabularies, the interpretable layer mostly does not explain the class decision. SequentialCBM closely follows its declared concepts, with accuracy close to their ceiling. JointCBM and HybridCBM match the MLP's accuracy, which those concepts alone cannot support. NeSy-NIDS classifies through its neural branch, and its rules drive rejection. On CTU-IoT-23, NeSy-NIDS leads the MLP in AUROC across training samples, held-out hosts and duplicate-group-disjoint splits, and narrowly in shared captures. This lead depends on the re-selected feature list and is not established across unknown families. With families weighted equally, NeSy-NIDS trails on one of six hosts and one of three periods. Its untrained rules score higher still. On CIC-IoT-2023, every concept and rule model detects fewer unknown attacks than the MLP, and on TON\_IoT the rule-space score of NeSy-NIDS is near chance. Unknown flows on concept patterns common in known traffic are rejected less often, and in JointCBM stronger alignment maps more of them onto these patterns. Every neural model tested loses weighted F1 on unseen capture periods, and no model tested across corpora keeps its within-corpus F1. Local adaptation restores the rejection rate, not detection of in-period unknowns. Evaluations of interpretable NIDS should report decision fidelity against a vocabulary ceiling, per-family recall at the deployed threshold, results across resampled training sets, a label-conflict check, an untrained-rule baseline and capture-disjoint splits. The next steps are corpora with many devices per class, concepts that keep their meaning across corpora, and a scorer-selection rule that holds on every corpus.
+
+
+\IEEEtriggeratref{32}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\enlargethispage{2\baselineskip}
+\begin{IEEEbiographynophoto}{Crisphine Macharia Ngari}
+(Student Member, IEEE) is pursuing the M.Sc.\ degree at Southern Illinois University
+Carbondale, USA (B.Tech., GITAM, India, 2024), working on machine learning for network
+security.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiographynophoto}{Ning Weng}
+(Senior Member, IEEE) is a Professor of Electrical, Computer and Biomedical Engineering at
+Southern Illinois University Carbondale (Ph.D., UMass Amherst, 2005), working on deep
+packet inspection and network security.
+\end{IEEEbiographynophoto}
+\vspace*{\fill}
+
+\end{document}

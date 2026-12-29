@@ -1,0 +1,2036 @@
+{
+  "sequential": {
+    "rows": [
+      {
+        "seed": 0,
+        "hard_same_class": 0.9332,
+        "top_concept_true": 0.9844,
+        "all_concepts_true": 0.9576,
+        "unknown_top_concept_true": 0.9781219679579715,
+        "unknown_all_concepts_true": 0.831743853089429,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          4994,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0012,
+        "top_concept_counts": {
+          "is_high_rate": 14,
+          "is_syn_flood": 937,
+          "is_udp_dominant": 1141,
+          "is_short_connection": 616,
+          "is_large_payload": 452,
+          "is_port_scan": 196,
+          "is_high_variance": 133,
+          "is_persistent": 1511
+        },
+        "reject_share_top_term": 0.6990045430445733,
+        "reject_terms_for_80pct": 1.8837942051338548,
+        "reject_top_term_true": 0.9957034262421505,
+        "reject_top_term_counts": {
+          "is_high_rate": 23.0,
+          "is_syn_flood": 36.0,
+          "is_udp_dominant": 3.0,
+          "is_short_connection": 0.0,
+          "is_large_payload": 5817.333333333334,
+          "is_port_scan": 8808.0,
+          "is_high_variance": 273.0,
+          "is_persistent": 168.0
+        },
+        "n_rejected": 15128.333333333334,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 1,
+        "hard_same_class": 0.9156,
+        "top_concept_true": 0.9848,
+        "all_concepts_true": 0.96,
+        "unknown_top_concept_true": 0.9717798234612017,
+        "unknown_all_concepts_true": 0.8250704025368578,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          4990,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.002,
+        "top_concept_counts": {
+          "is_high_rate": 6,
+          "is_syn_flood": 935,
+          "is_udp_dominant": 1149,
+          "is_short_connection": 687,
+          "is_large_payload": 443,
+          "is_port_scan": 202,
+          "is_high_variance": 162,
+          "is_persistent": 1416
+        },
+        "reject_share_top_term": 0.6599298101008197,
+        "reject_terms_for_80pct": 1.9678406235204138,
+        "reject_top_term_true": 0.8817059401973996,
+        "reject_top_term_counts": {
+          "is_high_rate": 24.0,
+          "is_syn_flood": 28.0,
+          "is_udp_dominant": 2.0,
+          "is_short_connection": 1.0,
+          "is_large_payload": 5283.0,
+          "is_port_scan": 6472.5,
+          "is_high_variance": 1654.0,
+          "is_persistent": 264.0
+        },
+        "n_rejected": 13728.5,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 2,
+        "hard_same_class": 0.9924,
+        "top_concept_true": 0.9848,
+        "all_concepts_true": 0.9544,
+        "unknown_top_concept_true": 0.9598409730932154,
+        "unknown_all_concepts_true": 0.7946612395579431,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          4993,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0014,
+        "top_concept_counts": {
+          "is_high_rate": 11,
+          "is_syn_flood": 935,
+          "is_udp_dominant": 1053,
+          "is_short_connection": 1324,
+          "is_large_payload": 501,
+          "is_port_scan": 213,
+          "is_high_variance": 117,
+          "is_persistent": 846
+        },
+        "reject_share_top_term": 0.6372940870908775,
+        "reject_terms_for_80pct": 2.021467239126377,
+        "reject_top_term_true": 0.8090349075975359,
+        "reject_top_term_counts": {
+          "is_high_rate": 28.0,
+          "is_syn_flood": 31.0,
+          "is_udp_dominant": 20.0,
+          "is_short_connection": 0.0,
+          "is_large_payload": 8731.0,
+          "is_port_scan": 3835.0,
+          "is_high_variance": 3237.0,
+          "is_persistent": 189.0
+        },
+        "n_rejected": 16071.0,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 3,
+        "hard_same_class": 0.9494,
+        "top_concept_true": 0.9856,
+        "all_concepts_true": 0.9638,
+        "unknown_top_concept_true": 0.9652483612182597,
+        "unknown_all_concepts_true": 0.8224554511678539,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          5000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0,
+        "top_concept_counts": {
+          "is_high_rate": 5,
+          "is_syn_flood": 965,
+          "is_udp_dominant": 1329,
+          "is_short_connection": 653,
+          "is_large_payload": 581,
+          "is_port_scan": 8,
+          "is_high_variance": 130,
+          "is_persistent": 1329
+        },
+        "reject_share_top_term": 0.6920341201557627,
+        "reject_terms_for_80pct": 1.8300302070286598,
+        "reject_top_term_true": 0.9932218374714507,
+        "reject_top_term_counts": {
+          "is_high_rate": 23.0,
+          "is_syn_flood": 31.0,
+          "is_udp_dominant": 1.0,
+          "is_short_connection": 1.0,
+          "is_large_payload": 6375.0,
+          "is_port_scan": 6703.0,
+          "is_high_variance": 265.0,
+          "is_persistent": 174.0
+        },
+        "n_rejected": 13573.0,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 4,
+        "hard_same_class": 0.9574,
+        "top_concept_true": 0.987,
+        "all_concepts_true": 0.9618,
+        "unknown_top_concept_true": 0.9713065290957711,
+        "unknown_all_concepts_true": 0.7904607520647466,
+        "explained_by_bias_only": 0.0,
+        "min_flips_hist": [
+          0,
+          5000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "min_flips_mean": 1.0,
+        "top_concept_counts": {
+          "is_high_rate": 3,
+          "is_syn_flood": 948,
+          "is_udp_dominant": 1322,
+          "is_short_connection": 695,
+          "is_large_payload": 572,
+          "is_port_scan": 9,
+          "is_high_variance": 76,
+          "is_persistent": 1375
+        },
+        "reject_share_top_term": 0.7171395086884351,
+        "reject_terms_for_80pct": 1.7492244897959184,
+        "reject_top_term_true": 0.976,
+        "reject_top_term_counts": {
+          "is_high_rate": 28.0,
+          "is_syn_flood": 39.0,
+          "is_udp_dominant": 5.0,
+          "is_short_connection": 0.0,
+          "is_large_payload": 5519.0,
+          "is_port_scan": 5945.0,
+          "is_high_variance": 502.0,
+          "is_persistent": 212.0
+        },
+        "n_rejected": 12250.0,
+        "n_unknown": 84514
+      }
+    ],
+    "hard_same_class": [
+      0.9495999999999999,
+      0.02575919253392853
+    ],
+    "top_concept_true": [
+      0.9853200000000001,
+      0.0009260669522232033
+    ],
+    "all_concepts_true": [
+      0.95952,
+      0.003275606814011704
+    ],
+    "unknown_top_concept_true": [
+      0.9692595309652839,
+      0.0062270953130572956
+    ],
+    "unknown_all_concepts_true": [
+      0.8128783396833661,
+      0.016915590611635802
+    ],
+    "explained_by_bias_only": [
+      0.0,
+      0.0
+    ],
+    "min_flips_mean": [
+      1.00092,
+      0.000795989949685311
+    ],
+    "reject_share_top_term": [
+      0.6810804138160936,
+      0.028656960270745394
+    ],
+    "reject_terms_for_80pct": [
+      1.8904713529210446,
+      0.09674122078808332
+    ],
+    "reject_top_term_true": [
+      0.9311332223017071,
+      0.07401133667412393
+    ]
+  },
+  "nesy": {
+    "rows": [
+      {
+        "seed": 0,
+        "alpha": 0.32018253207206726,
+        "rules_decide": 0.019,
+        "rules_alone_same_class": 0.48840001225471497,
+        "neural_alone_same_class": 0.9911999702453613,
+        "rule_share_of_margin": 0.06160229444503784,
+        "reject_share_top_term": 0.8589733745993755,
+        "reject_terms_for_80pct": 1.2480779024746431,
+        "n_rejected": 16297.300000000001,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 1,
+        "alpha": 0.32495206594467163,
+        "rules_decide": 0.0176,
+        "rules_alone_same_class": 0.4399999976158142,
+        "neural_alone_same_class": 0.9923999905586243,
+        "rule_share_of_margin": 0.05971844494342804,
+        "reject_share_top_term": 0.8184256658334178,
+        "reject_terms_for_80pct": 1.4229832149534425,
+        "n_rejected": 13527.723554301836,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 2,
+        "alpha": 0.3076542615890503,
+        "rules_decide": 0.0088,
+        "rules_alone_same_class": 0.3472000062465668,
+        "neural_alone_same_class": 0.996999979019165,
+        "rule_share_of_margin": 0.04983476549386978,
+        "reject_share_top_term": 0.8831021925920273,
+        "reject_terms_for_80pct": 1.283206046568945,
+        "n_rejected": 18203.27855382087,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 3,
+        "alpha": 0.3663857579231262,
+        "rules_decide": 0.0412,
+        "rules_alone_same_class": 0.5956000089645386,
+        "neural_alone_same_class": 0.9805999994277954,
+        "rule_share_of_margin": 0.10300153493881226,
+        "reject_share_top_term": 0.8918083614312766,
+        "reject_terms_for_80pct": 1.1503069445463778,
+        "n_rejected": 17457.609879032254,
+        "n_unknown": 84514
+      },
+      {
+        "seed": 4,
+        "alpha": 0.30179068446159363,
+        "rules_decide": 0.03,
+        "rules_alone_same_class": 0.32420000433921814,
+        "neural_alone_same_class": 0.9836000204086304,
+        "rule_share_of_margin": 0.09195823222398758,
+        "reject_share_top_term": 0.9372490083437233,
+        "reject_terms_for_80pct": 1.1132968255445266,
+        "n_rejected": 26342.524390243903,
+        "n_unknown": 84514
+      }
+    ],
+    "alpha": [
+      0.3241930603981018,
+      0.02268163338456371
+    ],
+    "rules_decide": [
+      0.02332,
+      0.011193998391995596
+    ],
+    "rules_alone_same_class": [
+      0.4390800058841705,
+      0.09856081357804387
+    ],
+    "neural_alone_same_class": [
+      0.9889599919319153,
+      0.006001853966217051
+    ],
+    "rule_share_of_margin": [
+      0.0732230544090271,
+      0.020504601375100445
+    ],
+    "reject_share_top_term": [
+      0.8779117205599641,
+      0.03908509435477193
+    ],
+    "reject_terms_for_80pct": [
+      1.2435741868175871,
+      0.10904085150059224
+    ]
+  },
+  "transplant": {
+    "concept_in_model_inputs": {
+      "is_high_rate": true,
+      "is_syn_flood": true,
+      "is_udp_dominant": true,
+      "is_short_connection": true,
+      "is_large_payload": true,
+      "is_port_scan": true,
+      "is_high_variance": true,
+      "is_persistent": true
+    },
+    "n_flows": 3000,
+    "n_free_features": 31,
+    "models": {
+      "SequentialCBM": {
+        "rows": [
+          {
+            "seed": 0,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.9742904841402337,
+              "changes_with_definition": 0.9726666666666667,
+              "changes_without_definition": 0.004006677796327212,
+              "class_changes": 0.4746666666666667,
+              "class_changes_without_definition": 0.5103333333333333,
+              "whatif_predicts_model": 0.9513333333333334
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.3363333333333333,
+              "changes_with_definition": 0.3363333333333333,
+              "changes_without_definition": 0.113,
+              "class_changes": 0.39766666666666667,
+              "class_changes_without_definition": 0.5103333333333333,
+              "whatif_predicts_model": 0.6726666666666666
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.23407802600866956,
+              "changes_with_definition": 0.234,
+              "changes_without_definition": 0.6952317439146383,
+              "class_changes": 0.14833333333333334,
+              "class_changes_without_definition": 0.723,
+              "whatif_predicts_model": 0.6223333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.00865650969529086,
+              "changes_with_definition": 0.008333333333333333,
+              "changes_without_definition": 0.34522160664819945,
+              "class_changes": 0.048,
+              "class_changes_without_definition": 0.5873333333333334,
+              "whatif_predicts_model": 0.5653333333333334
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.3177570093457944,
+              "changes_with_definition": 0.31733333333333336,
+              "changes_without_definition": 0.48998664886515353,
+              "class_changes": 0.17533333333333334,
+              "class_changes_without_definition": 0.662,
+              "whatif_predicts_model": 0.759
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.4058019339779927,
+              "changes_with_definition": 0.4056666666666667,
+              "changes_without_definition": 0.6708902967655885,
+              "class_changes": 0.18233333333333332,
+              "class_changes_without_definition": 0.7493333333333333,
+              "whatif_predicts_model": 0.55
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.3751668891855808,
+              "changes_with_definition": 0.37466666666666665,
+              "changes_without_definition": 0.5667556742323098,
+              "class_changes": 0.11966666666666667,
+              "class_changes_without_definition": 0.644,
+              "whatif_predicts_model": 0.9193333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.9343333333333333,
+              "changes_with_definition": 0.9343333333333333,
+              "changes_without_definition": 0.41533333333333333,
+              "class_changes": 0.224,
+              "class_changes_without_definition": 0.5593333333333333,
+              "whatif_predicts_model": 0.835
+            }
+          },
+          {
+            "seed": 1,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.9806473139806473,
+              "changes_with_definition": 0.9796666666666667,
+              "changes_without_definition": 0.00667334000667334,
+              "class_changes": 0.4776666666666667,
+              "class_changes_without_definition": 0.6886666666666666,
+              "whatif_predicts_model": 0.9086666666666666
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.194,
+              "changes_with_definition": 0.194,
+              "changes_without_definition": 0.407,
+              "class_changes": 0.323,
+              "class_changes_without_definition": 0.799,
+              "whatif_predicts_model": 0.604
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.23741247082360786,
+              "changes_with_definition": 0.23733333333333334,
+              "changes_without_definition": 0.7592530843614538,
+              "class_changes": 0.16066666666666668,
+              "class_changes_without_definition": 0.7863333333333333,
+              "whatif_predicts_model": 0.612
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.008278716798896172,
+              "changes_with_definition": 0.008,
+              "changes_without_definition": 0.44877543980682993,
+              "class_changes": 0.042,
+              "class_changes_without_definition": 0.726,
+              "whatif_predicts_model": 0.5603333333333333
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.2616822429906542,
+              "changes_with_definition": 0.2613333333333333,
+              "changes_without_definition": 0.6428571428571429,
+              "class_changes": 0.17166666666666666,
+              "class_changes_without_definition": 0.755,
+              "whatif_predicts_model": 0.7446666666666667
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.4683122081387592,
+              "changes_with_definition": 0.468,
+              "changes_without_definition": 0.78552368245497,
+              "class_changes": 0.18766666666666668,
+              "class_changes_without_definition": 0.809,
+              "whatif_predicts_model": 0.5676666666666667
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.3815086782376502,
+              "changes_with_definition": 0.381,
+              "changes_without_definition": 0.47997329773030706,
+              "class_changes": 0.14733333333333334,
+              "class_changes_without_definition": 0.734,
+              "whatif_predicts_model": 0.8953333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.9133333333333333,
+              "changes_with_definition": 0.9133333333333333,
+              "changes_without_definition": 0.504,
+              "class_changes": 0.20566666666666666,
+              "class_changes_without_definition": 0.6693333333333333,
+              "whatif_predicts_model": 0.8303333333333334
+            }
+          },
+          {
+            "seed": 2,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.984984984984985,
+              "changes_with_definition": 0.984,
+              "changes_without_definition": 0.015015015015015015,
+              "class_changes": 0.488,
+              "class_changes_without_definition": 0.582,
+              "whatif_predicts_model": 0.9443333333333334
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.30266666666666664,
+              "changes_with_definition": 0.30266666666666664,
+              "changes_without_definition": 0.21633333333333332,
+              "class_changes": 0.3243333333333333,
+              "class_changes_without_definition": 0.6246666666666667,
+              "whatif_predicts_model": 0.6306666666666667
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.32044014671557186,
+              "changes_with_definition": 0.32033333333333336,
+              "changes_without_definition": 0.5558519506502168,
+              "class_changes": 0.15366666666666667,
+              "class_changes_without_definition": 0.6153333333333333,
+              "whatif_predicts_model": 0.5106666666666667
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.009698649116730169,
+              "changes_with_definition": 0.009333333333333334,
+              "changes_without_definition": 0.28160720471077244,
+              "class_changes": 0.007666666666666666,
+              "class_changes_without_definition": 0.6293333333333333,
+              "whatif_predicts_model": 0.5813333333333334
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.2177257525083612,
+              "changes_with_definition": 0.217,
+              "changes_without_definition": 0.6394648829431439,
+              "class_changes": 0.12466666666666666,
+              "class_changes_without_definition": 0.597,
+              "whatif_predicts_model": 0.7463333333333333
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.4401467155718573,
+              "changes_with_definition": 0.44,
+              "changes_without_definition": 0.6645548516172057,
+              "class_changes": 0.18633333333333332,
+              "class_changes_without_definition": 0.778,
+              "whatif_predicts_model": 0.57
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.428285523682455,
+              "changes_with_definition": 0.428,
+              "changes_without_definition": 0.3762508338892595,
+              "class_changes": 0.162,
+              "class_changes_without_definition": 0.6516666666666666,
+              "whatif_predicts_model": 0.8083333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.893,
+              "changes_with_definition": 0.893,
+              "changes_without_definition": 0.5346666666666666,
+              "class_changes": 0.32266666666666666,
+              "class_changes_without_definition": 0.7193333333333334,
+              "whatif_predicts_model": 0.754
+            }
+          },
+          {
+            "seed": 3,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.9886553219886554,
+              "changes_with_definition": 0.9876666666666667,
+              "changes_without_definition": 0.007340674007340674,
+              "class_changes": 0.47833333333333333,
+              "class_changes_without_definition": 0.744,
+              "whatif_predicts_model": 0.988
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.4246666666666667,
+              "changes_with_definition": 0.4246666666666667,
+              "changes_without_definition": 0.2843333333333333,
+              "class_changes": 0.30666666666666664,
+              "class_changes_without_definition": 0.8206666666666667,
+              "whatif_predicts_model": 0.43366666666666664
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.27975991997332444,
+              "changes_with_definition": 0.2796666666666667,
+              "changes_without_definition": 0.5588529509836612,
+              "class_changes": 0.195,
+              "class_changes_without_definition": 0.6046666666666667,
+              "whatif_predicts_model": 0.6433333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.01573187414500684,
+              "changes_with_definition": 0.015333333333333332,
+              "changes_without_definition": 0.3693570451436389,
+              "class_changes": 0.03666666666666667,
+              "class_changes_without_definition": 0.7296666666666667,
+              "whatif_predicts_model": 0.5736666666666667
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.29325317301269205,
+              "changes_with_definition": 0.2926666666666667,
+              "changes_without_definition": 0.45657982631930527,
+              "class_changes": 0.18733333333333332,
+              "class_changes_without_definition": 0.663,
+              "whatif_predicts_model": 0.7353333333333333
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.43747915971990664,
+              "changes_with_definition": 0.43733333333333335,
+              "changes_without_definition": 0.6485495165055019,
+              "class_changes": 0.17133333333333334,
+              "class_changes_without_definition": 0.8003333333333333,
+              "whatif_predicts_model": 0.5826666666666667
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.385923949299533,
+              "changes_with_definition": 0.38566666666666666,
+              "changes_without_definition": 0.4076050700466978,
+              "class_changes": 0.09033333333333333,
+              "class_changes_without_definition": 0.7486666666666667,
+              "whatif_predicts_model": 0.9323333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.9033333333333333,
+              "changes_with_definition": 0.9033333333333333,
+              "changes_without_definition": 0.40066666666666667,
+              "class_changes": 0.17366666666666666,
+              "class_changes_without_definition": 0.6156666666666667,
+              "whatif_predicts_model": 0.863
+            }
+          },
+          {
+            "seed": 4,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.9659773182121414,
+              "changes_with_definition": 0.9653333333333334,
+              "changes_without_definition": 0.00333555703802535,
+              "class_changes": 0.479,
+              "class_changes_without_definition": 0.6456666666666667,
+              "whatif_predicts_model": 0.9713333333333334
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.524,
+              "changes_with_definition": 0.524,
+              "changes_without_definition": 0.149,
+              "class_changes": 0.5716666666666667,
+              "class_changes_without_definition": 0.6926666666666667,
+              "whatif_predicts_model": 0.509
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.33544514838279427,
+              "changes_with_definition": 0.3353333333333333,
+              "changes_without_definition": 0.6172057352450817,
+              "class_changes": 0.21233333333333335,
+              "class_changes_without_definition": 0.634,
+              "whatif_predicts_model": 0.6706666666666666
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.013726835964310227,
+              "changes_with_definition": 0.013333333333333334,
+              "changes_without_definition": 0.39293067947838023,
+              "class_changes": 0.035333333333333335,
+              "class_changes_without_definition": 0.662,
+              "whatif_predicts_model": 0.574
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.25542570951585974,
+              "changes_with_definition": 0.255,
+              "changes_without_definition": 0.6597662771285476,
+              "class_changes": 0.147,
+              "class_changes_without_definition": 0.6696666666666666,
+              "whatif_predicts_model": 0.748
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.49716572190730246,
+              "changes_with_definition": 0.497,
+              "changes_without_definition": 0.648216072024008,
+              "class_changes": 0.24333333333333335,
+              "class_changes_without_definition": 0.768,
+              "whatif_predicts_model": 0.6196666666666667
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.45845845845845845,
+              "changes_with_definition": 0.458,
+              "changes_without_definition": 0.4471137804471138,
+              "class_changes": 0.102,
+              "class_changes_without_definition": 0.7273333333333334,
+              "whatif_predicts_model": 0.9183333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.9123041013671224,
+              "changes_with_definition": 0.912,
+              "changes_without_definition": 0.30943647882627545,
+              "class_changes": 0.20433333333333334,
+              "class_changes_without_definition": 0.6103333333333333,
+              "whatif_predicts_model": 0.8643333333333333
+            }
+          }
+        ],
+        "concepts": {
+          "is_high_rate": {
+            "follows": [
+              0.9789110846613326,
+              0.008043496530985846
+            ],
+            "changes_with_definition": [
+              0.9778666666666667,
+              0.008012767589568806
+            ],
+            "changes_without_definition": [
+              0.007274252772676318,
+              0.0041587324593293255
+            ],
+            "class_changes": [
+              0.47953333333333326,
+              0.004485036851081102
+            ],
+            "class_changes_without_definition": [
+              0.6341333333333332,
+              0.08151308006830697
+            ],
+            "whatif_predicts_model": [
+              0.9527333333333333,
+              0.026848049794683016
+            ],
+            "n": 3000
+          },
+          "is_syn_flood": {
+            "follows": [
+              0.35633333333333334,
+              0.11172625275894452
+            ],
+            "changes_with_definition": [
+              0.35633333333333334,
+              0.11172625275894452
+            ],
+            "changes_without_definition": [
+              0.23393333333333333,
+              0.10453758494755207
+            ],
+            "class_changes": [
+              0.38466666666666666,
+              0.09865585526352594
+            ],
+            "class_changes_without_definition": [
+              0.6894666666666668,
+              0.11446311390332016
+            ],
+            "whatif_predicts_model": [
+              0.5700000000000001,
+              0.08681551320664604
+            ],
+            "n": 3000
+          },
+          "is_udp_dominant": {
+            "follows": [
+              0.2814271423807936,
+              0.041525821469831165
+            ],
+            "changes_with_definition": [
+              0.2813333333333333,
+              0.041511979529341214
+            ],
+            "changes_without_definition": [
+              0.6372790930310103,
+              0.07927186546443028
+            ],
+            "class_changes": [
+              0.17400000000000002,
+              0.02514137802287076
+            ],
+            "class_changes_without_definition": [
+              0.6726666666666665,
+              0.07051209510116371
+            ],
+            "whatif_predicts_model": [
+              0.6118,
+              0.0544032678757035
+            ],
+            "n": 3000
+          },
+          "is_short_connection": {
+            "follows": [
+              0.011218517144046853,
+              0.002972485888258874
+            ],
+            "changes_with_definition": [
+              0.010866666666666667,
+              0.002933333333333333
+            ],
+            "changes_without_definition": [
+              0.3675783951575642,
+              0.05500860579058937
+            ],
+            "class_changes": [
+              0.03393333333333333,
+              0.01387307544210087
+            ],
+            "class_changes_without_definition": [
+              0.6668666666666667,
+              0.055133615476908045
+            ],
+            "whatif_predicts_model": [
+              0.5709333333333333,
+              0.007331514926064809
+            ],
+            "n": 3000
+          },
+          "is_large_payload": {
+            "follows": [
+              0.26916877747467227,
+              0.03415312377507846
+            ],
+            "changes_with_definition": [
+              0.26866666666666666,
+              0.034218253738156915
+            ],
+            "changes_without_definition": [
+              0.5777309556226586,
+              0.0862078320345891
+            ],
+            "class_changes": [
+              0.16119999999999998,
+              0.02248812032063942
+            ],
+            "class_changes_without_definition": [
+              0.6693333333333334,
+              0.05032869735824461
+            ],
+            "whatif_predicts_model": [
+              0.7466666666666667,
+              0.007568942389058668
+            ],
+            "n": 3000
+          },
+          "is_port_scan": {
+            "follows": [
+              0.4497811478631636,
+              0.03087727482823717
+            ],
+            "changes_with_definition": [
+              0.44960000000000006,
+              0.030848302672558465
+            ],
+            "changes_without_definition": [
+              0.6835468838734549,
+              0.05175564882021051
+            ],
+            "class_changes": [
+              0.1942,
+              0.025228379082119237
+            ],
+            "class_changes_without_definition": [
+              0.7809333333333333,
+              0.02162652692104462
+            ],
+            "whatif_predicts_model": [
+              0.5780000000000001,
+              0.023292344951364032
+            ],
+            "n": 3000
+          },
+          "is_high_variance": {
+            "follows": [
+              0.4058686997727355,
+              0.03225523711517124
+            ],
+            "changes_with_definition": [
+              0.4054666666666667,
+              0.03227011000910906
+            ],
+            "changes_without_definition": [
+              0.4555397312691376,
+              0.06575932295983897
+            ],
+            "class_changes": [
+              0.12426666666666668,
+              0.02692326544500541
+            ],
+            "class_changes_without_definition": [
+              0.7011333333333333,
+              0.04412990923272889
+            ],
+            "whatif_predicts_model": [
+              0.8947333333333333,
+              0.044813390855859135
+            ],
+            "n": 3000
+          },
+          "is_persistent": {
+            "follows": [
+              0.9112608202734245,
+              0.013667678741960914
+            ],
+            "changes_with_definition": [
+              0.9112,
+              0.013663576886501331
+            ],
+            "changes_without_definition": [
+              0.4328206290985884,
+              0.0800030618937985
+            ],
+            "class_changes": [
+              0.22606666666666664,
+              0.050931500839635366
+            ],
+            "class_changes_without_definition": [
+              0.6348,
+              0.05476925333717005
+            ],
+            "whatif_predicts_model": [
+              0.8293333333333333,
+              0.04016632088371217
+            ],
+            "n": 3000
+          }
+        }
+      },
+      "JointCBM_g0": {
+        "rows": [
+          {
+            "seed": 0,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.45207892882311485,
+              "changes_with_definition": 0.42766666666666664,
+              "changes_without_definition": 0.15644820295983086,
+              "class_changes": 0.2906666666666667,
+              "class_changes_without_definition": 0.7253333333333334
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.15237776289350302,
+              "changes_with_definition": 0.15166666666666667,
+              "changes_without_definition": 0.3171466845277964,
+              "class_changes": 0.14166666666666666,
+              "class_changes_without_definition": 0.798
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.12085704720455306,
+              "changes_with_definition": 0.12033333333333333,
+              "changes_without_definition": 0.9042517576163375,
+              "class_changes": 0.16066666666666668,
+              "class_changes_without_definition": 0.939
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.746301775147929,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.7963333333333333
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.2135306553911205,
+              "changes_with_definition": 0.20333333333333334,
+              "changes_without_definition": 0.6994362226920366,
+              "class_changes": 0.175,
+              "class_changes_without_definition": 0.8916666666666667
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.032434277910549675,
+              "changes_with_definition": 0.042666666666666665,
+              "changes_without_definition": 0.8330488221235917,
+              "class_changes": 0.214,
+              "class_changes_without_definition": 0.835
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.08782638182434724,
+              "changes_with_definition": 0.08666666666666667,
+              "changes_without_definition": 0.8372329603255341,
+              "class_changes": 0.143,
+              "class_changes_without_definition": 0.784
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.6134453781512605,
+              "changes_with_definition": 0.6083333333333333,
+              "changes_without_definition": 0.7129411764705882,
+              "class_changes": 0.103,
+              "class_changes_without_definition": 0.761
+            }
+          },
+          {
+            "seed": 1,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.5604838709677419,
+              "changes_with_definition": 0.556,
+              "changes_without_definition": 0.05241935483870968,
+              "class_changes": 0.24466666666666667,
+              "class_changes_without_definition": 0.8136666666666666
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.1854532919682868,
+              "changes_with_definition": 0.18533333333333332,
+              "changes_without_definition": 0.7387107893829714,
+              "class_changes": 0.17033333333333334,
+              "class_changes_without_definition": 0.908
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.009559576647319904,
+              "changes_with_definition": 0.009333333333333334,
+              "changes_without_definition": 0.8842608398770911,
+              "class_changes": 0.15033333333333335,
+              "class_changes_without_definition": 0.952
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.8073529411764706,
+              "class_changes": 0.0013333333333333333,
+              "class_changes_without_definition": 0.8436666666666667
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.05750798722044728,
+              "changes_with_definition": 0.075,
+              "changes_without_definition": 0.8782392616258431,
+              "class_changes": 0.14833333333333334,
+              "class_changes_without_definition": 0.8863333333333333
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.6211764705882353,
+              "changes_with_definition": 0.616,
+              "changes_without_definition": 0.6077310924369748,
+              "class_changes": 0.315,
+              "class_changes_without_definition": 0.7773333333333333
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.063257065948856,
+              "changes_with_definition": 0.06266666666666666,
+              "changes_without_definition": 0.6675639300134589,
+              "class_changes": 0.10466666666666667,
+              "class_changes_without_definition": 0.76
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.6970527758738863,
+              "changes_with_definition": 0.6783333333333333,
+              "changes_without_definition": 0.5424948594928033,
+              "class_changes": 0.16,
+              "class_changes_without_definition": 0.751
+            }
+          },
+          {
+            "seed": 2,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.8085035152326749,
+              "changes_with_definition": 0.805,
+              "changes_without_definition": 0.047539337127552726,
+              "class_changes": 0.18266666666666667,
+              "class_changes_without_definition": 0.723
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.1812395309882747,
+              "changes_with_definition": 0.18033333333333335,
+              "changes_without_definition": 0.22244556113902847,
+              "class_changes": 0.2723333333333333,
+              "class_changes_without_definition": 0.7853333333333333
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.06552992310264126,
+              "changes_with_definition": 0.06533333333333333,
+              "changes_without_definition": 0.8535606820461384,
+              "class_changes": 0.137,
+              "class_changes_without_definition": 0.9356666666666666
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.7578571428571429,
+              "class_changes": 0.0016666666666666668,
+              "class_changes_without_definition": 0.8126666666666666
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.16885301042717793,
+              "changes_with_definition": 0.16766666666666666,
+              "changes_without_definition": 0.7251934073326606,
+              "class_changes": 0.15833333333333333,
+              "class_changes_without_definition": 0.888
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.07390700902151284,
+              "changes_with_definition": 0.087,
+              "changes_without_definition": 0.5041637751561415,
+              "class_changes": 0.26666666666666666,
+              "class_changes_without_definition": 0.8093333333333333
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.036567704561911656,
+              "changes_with_definition": 0.041,
+              "changes_without_definition": 0.724112961622013,
+              "class_changes": 0.124,
+              "class_changes_without_definition": 0.776
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.4879347054648687,
+              "changes_with_definition": 0.45866666666666667,
+              "changes_without_definition": 0.4212207239176721,
+              "class_changes": 0.115,
+              "class_changes_without_definition": 0.7353333333333333
+            }
+          },
+          {
+            "seed": 3,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.43671766342141866,
+              "changes_with_definition": 0.4186666666666667,
+              "changes_without_definition": 0.21557719054242003,
+              "class_changes": 0.22366666666666668,
+              "class_changes_without_definition": 0.7943333333333333
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.08171466845277964,
+              "changes_with_definition": 0.08133333333333333,
+              "changes_without_definition": 0.25619557937039517,
+              "class_changes": 0.17233333333333334,
+              "class_changes_without_definition": 0.877
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.03530598520511096,
+              "changes_with_definition": 0.035,
+              "changes_without_definition": 0.8352387357094821,
+              "class_changes": 0.124,
+              "class_changes_without_definition": 0.94
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.8666666666666667,
+              "class_changes": 0.001,
+              "class_changes_without_definition": 0.861
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.07595392368610511,
+              "changes_with_definition": 0.07566666666666666,
+              "changes_without_definition": 0.8599712023038157,
+              "class_changes": 0.155,
+              "class_changes_without_definition": 0.886
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.45254010695187163,
+              "changes_with_definition": 0.4513333333333333,
+              "changes_without_definition": 0.1751336898395722,
+              "class_changes": 0.23033333333333333,
+              "class_changes_without_definition": 0.816
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.014663805436337626,
+              "changes_with_definition": 0.028666666666666667,
+              "changes_without_definition": 0.3694563662374821,
+              "class_changes": 0.08533333333333333,
+              "class_changes_without_definition": 0.7686666666666667
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.5050294831772459,
+              "changes_with_definition": 0.48533333333333334,
+              "changes_without_definition": 0.6912937911897329,
+              "class_changes": 0.094,
+              "class_changes_without_definition": 0.7596666666666667
+            }
+          },
+          {
+            "seed": 4,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.8505516549648947,
+              "changes_with_definition": 0.848,
+              "changes_without_definition": 0.032430625208960215,
+              "class_changes": 0.23766666666666666,
+              "class_changes_without_definition": 0.8056666666666666
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.1686182669789227,
+              "changes_with_definition": 0.168,
+              "changes_without_definition": 0.20173971227835397,
+              "class_changes": 0.185,
+              "class_changes_without_definition": 0.8833333333333333
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.14797455641111484,
+              "changes_with_definition": 0.148,
+              "changes_without_definition": 0.9306996986943421,
+              "class_changes": 0.136,
+              "class_changes_without_definition": 0.939
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.811090573012939,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.8523333333333334
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.09185733512786003,
+              "changes_with_definition": 0.091,
+              "changes_without_definition": 0.873485868102288,
+              "class_changes": 0.16433333333333333,
+              "class_changes_without_definition": 0.885
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.18975396022918772,
+              "changes_with_definition": 0.19133333333333333,
+              "changes_without_definition": 0.6717222783956859,
+              "class_changes": 0.26466666666666666,
+              "class_changes_without_definition": 0.8346666666666667
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.03185185185185185,
+              "changes_with_definition": 0.03266666666666666,
+              "changes_without_definition": 0.3711111111111111,
+              "class_changes": 0.096,
+              "class_changes_without_definition": 0.758
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.2910071942446043,
+              "changes_with_definition": 0.26966666666666667,
+              "changes_without_definition": 0.38705035971223023,
+              "class_changes": 0.104,
+              "class_changes_without_definition": 0.7666666666666667
+            }
+          }
+        ],
+        "concepts": {
+          "is_high_rate": {
+            "follows": [
+              0.621667126681969,
+              0.1755026011016018
+            ],
+            "changes_with_definition": [
+              0.6110666666666666,
+              0.18299355179896368
+            ],
+            "changes_without_definition": [
+              0.10088294213549469,
+              0.07228035419065565
+            ],
+            "class_changes": [
+              0.23586666666666667,
+              0.03482183223209256
+            ],
+            "class_changes_without_definition": [
+              0.7724,
+              0.03986555182387698
+            ],
+            "n": 3000
+          },
+          "is_syn_flood": {
+            "follows": [
+              0.15388070425635336,
+              0.037875387803478766
+            ],
+            "changes_with_definition": [
+              0.15333333333333335,
+              0.037828266914805626
+            ],
+            "changes_without_definition": [
+              0.3472476653397091,
+              0.19959361638486145
+            ],
+            "class_changes": [
+              0.18833333333333332,
+              0.04432806986298611
+            ],
+            "class_changes_without_definition": [
+              0.8503333333333334,
+              0.04917180764082876
+            ],
+            "n": 3000
+          },
+          "is_udp_dominant": {
+            "follows": [
+              0.07584541771414802,
+              0.051715234083815904
+            ],
+            "changes_with_definition": [
+              0.0756,
+              0.051745273536172684
+            ],
+            "changes_without_definition": [
+              0.8816023427886783,
+              0.03425356260106588
+            ],
+            "class_changes": [
+              0.1416,
+              0.012665613991345935
+            ],
+            "class_changes_without_definition": [
+              0.9411333333333334,
+              0.005627709224108073
+            ],
+            "n": 3000
+          },
+          "is_short_connection": {
+            "follows": [
+              0.0,
+              0.0
+            ],
+            "changes_with_definition": [
+              6.666666666666667e-05,
+              0.00013333333333333334
+            ],
+            "changes_without_definition": [
+              0.7978538197722297,
+              0.04303022265970953
+            ],
+            "class_changes": [
+              0.0010666666666666667,
+              0.00038873012632302
+            ],
+            "class_changes_without_definition": [
+              0.8331999999999999,
+              0.024613997824183078
+            ],
+            "n": 3000
+          },
+          "is_large_payload": {
+            "follows": [
+              0.12154058237054217,
+              0.059598743680522634
+            ],
+            "changes_with_definition": [
+              0.12253333333333331,
+              0.052945086856310115
+            ],
+            "changes_without_definition": [
+              0.8072651924113288,
+              0.07818348225212782
+            ],
+            "class_changes": [
+              0.1602,
+              0.00902736580256573
+            ],
+            "class_changes_without_definition": [
+              0.8874000000000001,
+              0.0023418890760333916
+            ],
+            "n": 3000
+          },
+          "is_port_scan": {
+            "follows": [
+              0.2739623649402715,
+              0.22711083760264758
+            ],
+            "changes_with_definition": [
+              0.2776666666666666,
+              0.2207540612436282
+            ],
+            "changes_without_definition": [
+              0.5583599315903933,
+              0.21933631505868176
+            ],
+            "class_changes": [
+              0.2581333333333333,
+              0.03484224766317785
+            ],
+            "class_changes_without_definition": [
+              0.8144666666666666,
+              0.02115298770596931
+            ],
+            "n": 3000
+          },
+          "is_high_variance": {
+            "follows": [
+              0.04683336192466088,
+              0.025748302717565327
+            ],
+            "changes_with_definition": [
+              0.05033333333333333,
+              0.02163741615299243
+            ],
+            "changes_without_definition": [
+              0.5938954658619198,
+              0.1905794076946764
+            ],
+            "class_changes": [
+              0.11059999999999999,
+              0.02057225747889078
+            ],
+            "class_changes_without_definition": [
+              0.7693333333333334,
+              0.009752492558885203
+            ],
+            "n": 3000
+          },
+          "is_persistent": {
+            "follows": [
+              0.5188939073823732,
+              0.13694057945939933
+            ],
+            "changes_with_definition": [
+              0.5000666666666667,
+              0.14036799255290835
+            ],
+            "changes_without_definition": [
+              0.5510001821566053,
+              0.13394161037473754
+            ],
+            "class_changes": [
+              0.1152,
+              0.023370066324253345
+            ],
+            "class_changes_without_definition": [
+              0.7547333333333333,
+              0.010920724436694802
+            ],
+            "n": 3000
+          }
+        }
+      },
+      "HybridCBM": {
+        "rows": [
+          {
+            "seed": 0,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.7381270903010033,
+              "changes_with_definition": 0.7356666666666667,
+              "changes_without_definition": 0.028428093645484948,
+              "class_changes": 0.132,
+              "class_changes_without_definition": 0.7746666666666666
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.16233333333333333,
+              "changes_with_definition": 0.16233333333333333,
+              "changes_without_definition": 0.21433333333333332,
+              "class_changes": 0.10166666666666667,
+              "class_changes_without_definition": 0.849
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.21082525893752088,
+              "changes_with_definition": 0.21033333333333334,
+              "changes_without_definition": 0.8740394253257601,
+              "class_changes": 0.108,
+              "class_changes_without_definition": 0.9493333333333334
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.6679496151154654,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.8493333333333334
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.1427139037433155,
+              "changes_with_definition": 0.14233333333333334,
+              "changes_without_definition": 0.7737299465240641,
+              "class_changes": 0.12133333333333333,
+              "class_changes_without_definition": 0.8956666666666667
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.5352018685352019,
+              "changes_with_definition": 0.5346666666666666,
+              "changes_without_definition": 0.6399733066399733,
+              "class_changes": 0.15566666666666668,
+              "class_changes_without_definition": 0.8446666666666667
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.10929144385026739,
+              "changes_with_definition": 0.109,
+              "changes_without_definition": 0.8506016042780749,
+              "class_changes": 0.10966666666666666,
+              "class_changes_without_definition": 0.7776666666666666
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.8626208736245415,
+              "changes_with_definition": 0.8623333333333333,
+              "changes_without_definition": 0.5791930643547849,
+              "class_changes": 0.115,
+              "class_changes_without_definition": 0.7893333333333333
+            }
+          },
+          {
+            "seed": 1,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.8633934535738143,
+              "changes_with_definition": 0.8616666666666667,
+              "changes_without_definition": 0.028724114896459586,
+              "class_changes": 0.182,
+              "class_changes_without_definition": 0.7623333333333333
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.1567189063021007,
+              "changes_with_definition": 0.15666666666666668,
+              "changes_without_definition": 0.25808602867622543,
+              "class_changes": 0.102,
+              "class_changes_without_definition": 0.845
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.2850950316772257,
+              "changes_with_definition": 0.285,
+              "changes_without_definition": 0.780593531177059,
+              "class_changes": 0.142,
+              "class_changes_without_definition": 0.914
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0,
+              "changes_with_definition": 0.0,
+              "changes_without_definition": 0.698740377886634,
+              "class_changes": 0.001,
+              "class_changes_without_definition": 0.888
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.20280654861343134,
+              "changes_with_definition": 0.20233333333333334,
+              "changes_without_definition": 0.6040761777480789,
+              "class_changes": 0.11633333333333333,
+              "class_changes_without_definition": 0.8573333333333333
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.5750500333555704,
+              "changes_with_definition": 0.5746666666666667,
+              "changes_without_definition": 0.6827885256837892,
+              "class_changes": 0.19433333333333333,
+              "class_changes_without_definition": 0.819
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.08689839572192513,
+              "changes_with_definition": 0.08666666666666667,
+              "changes_without_definition": 0.6270053475935828,
+              "class_changes": 0.10333333333333333,
+              "class_changes_without_definition": 0.7746666666666666
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.9556666666666667,
+              "changes_with_definition": 0.9556666666666667,
+              "changes_without_definition": 0.11966666666666667,
+              "class_changes": 0.12433333333333334,
+              "class_changes_without_definition": 0.779
+            }
+          },
+          {
+            "seed": 2,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.8066132264529058,
+              "changes_with_definition": 0.805,
+              "changes_without_definition": 0.03473613894455578,
+              "class_changes": 0.132,
+              "class_changes_without_definition": 0.809
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.1833944648216072,
+              "changes_with_definition": 0.18333333333333332,
+              "changes_without_definition": 0.19906635545181728,
+              "class_changes": 0.221,
+              "class_changes_without_definition": 0.8993333333333333
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.10076743410076744,
+              "changes_with_definition": 0.10066666666666667,
+              "changes_without_definition": 0.9162495829162496,
+              "class_changes": 0.09333333333333334,
+              "class_changes_without_definition": 0.9423333333333334
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0003502626970227671,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.6861646234676007,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.8733333333333333
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.11114819759679573,
+              "changes_with_definition": 0.111,
+              "changes_without_definition": 0.6355140186915887,
+              "class_changes": 0.12066666666666667,
+              "class_changes_without_definition": 0.906
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.6010673782521682,
+              "changes_with_definition": 0.6006666666666667,
+              "changes_without_definition": 0.5570380253502335,
+              "class_changes": 0.21066666666666667,
+              "class_changes_without_definition": 0.8473333333333334
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.1376545272302038,
+              "changes_with_definition": 0.13733333333333334,
+              "changes_without_definition": 0.6996324757768125,
+              "class_changes": 0.138,
+              "class_changes_without_definition": 0.7953333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.9146666666666666,
+              "changes_with_definition": 0.9146666666666666,
+              "changes_without_definition": 0.30833333333333335,
+              "class_changes": 0.07433333333333333,
+              "class_changes_without_definition": 0.7753333333333333
+            }
+          },
+          {
+            "seed": 3,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.796457219251337,
+              "changes_with_definition": 0.7943333333333333,
+              "changes_without_definition": 0.030414438502673797,
+              "class_changes": 0.19466666666666665,
+              "class_changes_without_definition": 0.8223333333333334
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.16110740493662443,
+              "changes_with_definition": 0.161,
+              "changes_without_definition": 0.2741827885256838,
+              "class_changes": 0.129,
+              "class_changes_without_definition": 0.9106666666666666
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.1591060707138092,
+              "changes_with_definition": 0.159,
+              "changes_without_definition": 0.8812541694462975,
+              "class_changes": 0.14433333333333334,
+              "class_changes_without_definition": 0.9436666666666667
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.0003508771929824561,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.5778947368421052,
+              "class_changes": 0.001,
+              "class_changes_without_definition": 0.8623333333333333
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.2591973244147157,
+              "changes_with_definition": 0.25833333333333336,
+              "changes_without_definition": 0.5983277591973244,
+              "class_changes": 0.16466666666666666,
+              "class_changes_without_definition": 0.906
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.4573048699132755,
+              "changes_with_definition": 0.457,
+              "changes_without_definition": 0.5390260173448966,
+              "class_changes": 0.242,
+              "class_changes_without_definition": 0.8473333333333334
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.09665551839464882,
+              "changes_with_definition": 0.09633333333333334,
+              "changes_without_definition": 0.6020066889632107,
+              "class_changes": 0.13233333333333333,
+              "class_changes_without_definition": 0.792
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.8893333333333333,
+              "changes_with_definition": 0.8893333333333333,
+              "changes_without_definition": 0.2673333333333333,
+              "class_changes": 0.109,
+              "class_changes_without_definition": 0.7933333333333333
+            }
+          },
+          {
+            "seed": 4,
+            "is_high_rate": {
+              "n": 3000,
+              "follows": 0.835781041388518,
+              "changes_with_definition": 0.8346666666666667,
+              "changes_without_definition": 0.018357810413885182,
+              "class_changes": 0.231,
+              "class_changes_without_definition": 0.752
+            },
+            "is_syn_flood": {
+              "n": 3000,
+              "follows": 0.17566666666666667,
+              "changes_with_definition": 0.17566666666666667,
+              "changes_without_definition": 0.198,
+              "class_changes": 0.152,
+              "class_changes_without_definition": 0.8253333333333334
+            },
+            "is_udp_dominant": {
+              "n": 3000,
+              "follows": 0.13609072715143428,
+              "changes_with_definition": 0.136,
+              "changes_without_definition": 0.8719146097398266,
+              "class_changes": 0.15033333333333335,
+              "class_changes_without_definition": 0.9253333333333333
+            },
+            "is_short_connection": {
+              "n": 3000,
+              "follows": 0.000350385423966363,
+              "changes_with_definition": 0.0003333333333333333,
+              "changes_without_definition": 0.6299929922915207,
+              "class_changes": 0.0006666666666666666,
+              "class_changes_without_definition": 0.7683333333333333
+            },
+            "is_large_payload": {
+              "n": 3000,
+              "follows": 0.33210579176431204,
+              "changes_with_definition": 0.33066666666666666,
+              "changes_without_definition": 0.5610980917308336,
+              "class_changes": 0.171,
+              "class_changes_without_definition": 0.8946666666666667
+            },
+            "is_port_scan": {
+              "n": 3000,
+              "follows": 0.5405135045015005,
+              "changes_with_definition": 0.5403333333333333,
+              "changes_without_definition": 0.67189063021007,
+              "class_changes": 0.254,
+              "class_changes_without_definition": 0.8316666666666667
+            },
+            "is_high_variance": {
+              "n": 3000,
+              "follows": 0.09592245989304812,
+              "changes_with_definition": 0.09566666666666666,
+              "changes_without_definition": 0.5959224598930482,
+              "class_changes": 0.134,
+              "class_changes_without_definition": 0.7793333333333333
+            },
+            "is_persistent": {
+              "n": 3000,
+              "follows": 0.8653333333333333,
+              "changes_with_definition": 0.8653333333333333,
+              "changes_without_definition": 0.467,
+              "class_changes": 0.11966666666666667,
+              "class_changes_without_definition": 0.7356666666666667
+            }
+          }
+        ],
+        "concepts": {
+          "is_high_rate": {
+            "follows": [
+              0.8080744061935157,
+              0.04208937090559438
+            ],
+            "changes_with_definition": [
+              0.8062666666666667,
+              0.04243604338033622
+            ],
+            "changes_without_definition": [
+              0.02813211928061186,
+              0.005381398149350559
+            ],
+            "class_changes": [
+              0.17433333333333334,
+              0.03812494080141123
+            ],
+            "class_changes_without_definition": [
+              0.7840666666666667,
+              0.027110801455426523
+            ],
+            "n": 3000
+          },
+          "is_syn_flood": {
+            "follows": [
+              0.16784415521206647,
+              0.01002524752583609
+            ],
+            "changes_with_definition": [
+              0.1678,
+              0.01003239198241819
+            ],
+            "changes_without_definition": [
+              0.22873370119741193,
+              0.03149368525561158
+            ],
+            "class_changes": [
+              0.14113333333333333,
+              0.04412034048423068
+            ],
+            "class_changes_without_definition": [
+              0.8658666666666667,
+              0.03313581479641358
+            ],
+            "n": 3000
+          },
+          "is_udp_dominant": {
+            "follows": [
+              0.17837690451615149,
+              0.06422518213152253
+            ],
+            "changes_with_definition": [
+              0.1782,
+              0.06418674144850925
+            ],
+            "changes_without_definition": [
+              0.8648102637210385,
+              0.04504334088726753
+            ],
+            "class_changes": [
+              0.1276,
+              0.022638610086899477
+            ],
+            "class_changes_without_definition": [
+              0.9349333333333334,
+              0.013181468473243448
+            ],
+            "n": 3000
+          },
+          "is_short_connection": {
+            "follows": [
+              0.00021030506279431723,
+              0.00017171348789445158
+            ],
+            "changes_with_definition": [
+              0.0002,
+              0.0001632993161855452
+            ],
+            "changes_without_definition": [
+              0.6521484691206652,
+              0.04377684969154976
+            ],
+            "class_changes": [
+              0.0008,
+              0.00016329931618554522
+            ],
+            "class_changes_without_definition": [
+              0.8482666666666667,
+              0.041941440657712804
+            ],
+            "n": 3000
+          },
+          "is_large_payload": {
+            "follows": [
+              0.20959435322651404,
+              0.07959927348425863
+            ],
+            "changes_with_definition": [
+              0.20893333333333333,
+              0.07915733980146404
+            ],
+            "changes_without_definition": [
+              0.6345491987783779,
+              0.07349540698990657
+            ],
+            "class_changes": [
+              0.1388,
+              0.023851950770441305
+            ],
+            "class_changes_without_definition": [
+              0.8919333333333335,
+              0.017968367266455332
+            ],
+            "n": 3000
+          },
+          "is_port_scan": {
+            "follows": [
+              0.5418275309115432,
+              0.04858559554259591
+            ],
+            "changes_with_definition": [
+              0.5414666666666667,
+              0.04855722854987137
+            ],
+            "changes_without_definition": [
+              0.6181433010457926,
+              0.05922453698100229
+            ],
+            "class_changes": [
+              0.21133333333333332,
+              0.03506882122658562
+            ],
+            "class_changes_without_definition": [
+              0.8380000000000001,
+              0.01113353293234256
+            ],
+            "n": 3000
+          },
+          "is_high_variance": {
+            "follows": [
+              0.10528446901801865,
+              0.01768632359159155
+            ],
+            "changes_with_definition": [
+              0.10499999999999998,
+              0.01766226360225539
+            ],
+            "changes_without_definition": [
+              0.6750337153009458,
+              0.09521286054878733
+            ],
+            "class_changes": [
+              0.12346666666666666,
+              0.01411791611944042
+            ],
+            "class_changes_without_definition": [
+              0.7838,
+              0.008261288573151853
+            ],
+            "n": 3000
+          },
+          "is_persistent": {
+            "follows": [
+              0.8975241747249083,
+              0.034629452721846546
+            ],
+            "changes_with_definition": [
+              0.8974666666666666,
+              0.03468755780775965
+            ],
+            "changes_without_definition": [
+              0.3483052795376237,
+              0.15989210968302464
+            ],
+            "class_changes": [
+              0.10846666666666667,
+              0.01780586669861619
+            ],
+            "class_changes_without_definition": [
+              0.7745333333333333,
+              0.020511893568799965
+            ],
+            "n": 3000
+          }
+        }
+      }
+    }
+  }
+}

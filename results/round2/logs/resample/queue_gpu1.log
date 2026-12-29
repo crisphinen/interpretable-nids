@@ -1,0 +1,5 @@
+2026-12-13_00:39:28 [cicr_r3] start on cuda:1
+2026-12-13_01:54:03 [cicr_r3] trained; post
+2026-12-13_01:54:03 [cicr_r4] start on cuda:1
+2026-12-13_03:10:05 [cicr_r4] trained; post
+2026-12-13_03:14:58 QUEUE cuda:1 COMPLETE

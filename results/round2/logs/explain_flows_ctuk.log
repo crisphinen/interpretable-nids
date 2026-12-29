@@ -1,0 +1,31 @@
+[ctuk] SequentialCBM: thresholded concepts give the same class 0.999; top concept true of the flow 0.999 (held-out 0.792); all 8 true 0.990 (held-out 0.530); min flips to change class 1.00; rejected: top term carries 0.70 of d, 1.9 terms for 80%, top term true 0.895
+[ctuk] NeSy: rule terms decide the class 0.000; rule branch alone gives the class 0.325, neural alone 1.000; rejected: top rule carries 0.61 of d, 2.0 rules for 80%
+[ctuk] transplant SequentialCBM: concept | in inputs | (a) follows definition | (a) changes | (b) changes | class changes (a) | (b) | what-if predicts model
+   is_beaconing             True  0.117 0.118 0.756 0.096 0.726 0.481  (n=3000)
+   is_high_rate             True  0.772 0.772 0.774 0.703 0.705 0.349  (n=3000)
+   is_syn_heavy             True  0.000 0.000 0.771 0.013 0.612 0.539  (n=3000)
+   is_short_connection      True  0.000 0.000 0.774 0.006 0.663 0.991  (n=3000)
+   is_persistent            True  0.029 0.029 0.758 0.027 0.596 0.478  (n=3000)
+   is_asymmetric            False 0.001 0.001 0.774 0.007 0.664 0.906  (n=3000)
+   is_single_packet_probe   True  0.001 0.001 0.764 0.005 0.679 0.347  (n=3000)
+   is_incomplete_handshake  False 0.000 0.000 0.771 0.009 0.768 0.183  (n=3000)
+[ctuk] transplant JointCBM_g0: concept | in inputs | (a) follows definition | (a) changes | (b) changes | class changes (a) | (b)
+   is_beaconing             True  0.089 0.081 0.705 0.136 0.866  (n=3000)
+   is_high_rate             True  0.210 0.359 0.814 0.592 0.901  (n=3000)
+   is_syn_heavy             True  0.000 0.047 0.672 0.076 0.864  (n=3000)
+   is_short_connection      True  0.000 0.000 0.870 0.000 0.872  (n=3000)
+   is_persistent            True  0.027 0.022 0.620 0.018 0.808  (n=3000)
+   is_asymmetric            False 0.014 0.013 0.891 0.001 0.856  (n=3000)
+   is_single_packet_probe   True  0.001 0.014 0.884 0.001 0.880  (n=3000)
+   is_incomplete_handshake  False 0.001 0.010 0.742 0.010 0.897  (n=3000)
+[ctuk] transplant HybridCBM: concept | in inputs | (a) follows definition | (a) changes | (b) changes | class changes (a) | (b)
+   is_beaconing             True  0.103 0.101 0.752 0.124 0.867  (n=3000)
+   is_high_rate             True  0.817 0.817 0.620 0.571 0.901  (n=3000)
+   is_syn_heavy             True  0.000 0.000 0.773 0.091 0.865  (n=3000)
+   is_short_connection      True  0.000 0.000 0.696 0.000 0.872  (n=3000)
+   is_persistent            True  0.000 0.000 0.810 0.011 0.808  (n=3000)
+   is_asymmetric            False 0.000 0.000 0.649 0.001 0.856  (n=3000)
+   is_single_packet_probe   True  0.000 0.000 0.771 0.001 0.881  (n=3000)
+   is_incomplete_handshake  False 0.001 0.001 0.770 0.005 0.897  (n=3000)
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/explain_flows_ctuk.json
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/explain_examples_ctuk.md

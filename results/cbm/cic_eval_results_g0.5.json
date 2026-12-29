@@ -1,0 +1,35 @@
+{
+  "JointCBM": {
+    "model": "JointCBM",
+    "dataset": "cic",
+    "weighted_f1": 0.8187464298767703,
+    "concept_accuracies": {
+      "is_high_rate": 0.9662666666666667,
+      "is_syn_flood": 0.9970666666666667,
+      "is_udp_dominant": 0.9668,
+      "is_short_connection": 0.5185066666666667,
+      "is_large_payload": 0.8710133333333333,
+      "is_port_scan": 0.9652,
+      "is_high_variance": 0.9362933333333333,
+      "is_persistent": 0.9984533333333333
+    },
+    "mean_concept_accuracy": 0.90245,
+    "ood_auroc": 0.72749018,
+    "tpr_at_5pct_fpr": 0.4702019143436037,
+    "energy_auroc": 0.7995753,
+    "tau": 18.998723541869776,
+    "unk_rejection_rate": 0.4608,
+    "known_rejection_rate": 0.0462,
+    "intervention_base_acc": 0.8213333333333334,
+    "intervention_deltas": {
+      "is_high_rate": -0.020560000000000023,
+      "is_syn_flood": -0.0029333333333333433,
+      "is_udp_dominant": -0.05045333333333335,
+      "is_short_connection": -0.11154666666666668,
+      "is_large_payload": -0.014693333333333336,
+      "is_port_scan": -0.04688000000000003,
+      "is_high_variance": -0.05170666666666668,
+      "is_persistent": -0.0025600000000000067
+    }
+  }
+}

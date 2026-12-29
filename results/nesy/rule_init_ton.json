@@ -1,0 +1,58 @@
+{
+  "scan_single_probe": {
+    "coverage": 0.24845333333333333,
+    "dominant": "scanning",
+    "precision": 0.5687453042824944,
+    "target": "scanning",
+    "target_precision": 0.5687453042824944
+  },
+  "scan_no_payload": {
+    "coverage": 0.39525333333333335,
+    "dominant": "scanning",
+    "precision": 0.4705167993523141,
+    "target": "scanning",
+    "target_precision": 0.4705167993523141
+  },
+  "ddos_slow_persistent": {
+    "coverage": 0.10442666666666667,
+    "dominant": "ddos",
+    "precision": 0.8628702757916241,
+    "target": "ddos",
+    "target_precision": 0.8628702757916241
+  },
+  "password_short_login": {
+    "coverage": 0.26144,
+    "dominant": "password",
+    "precision": 0.6187270501835985,
+    "target": "password",
+    "target_precision": 0.6187270501835985
+  },
+  "injection_large_exchange": {
+    "coverage": 0.20570666666666668,
+    "dominant": "injection",
+    "precision": 0.7739175525019445,
+    "target": "injection",
+    "target_precision": 0.7739175525019445
+  },
+  "request_response": {
+    "coverage": 0.34541333333333335,
+    "dominant": "injection",
+    "precision": 0.5224272369335289,
+    "target": "injection",
+    "target_precision": 0.5224272369335289
+  },
+  "normal_dns_query": {
+    "coverage": 0.06624,
+    "dominant": "normal",
+    "precision": 0.5821256038647343,
+    "target": "normal",
+    "target_precision": 0.5821256038647343
+  },
+  "normal_no_orig_pkts": {
+    "coverage": 0.05869333333333333,
+    "dominant": "normal",
+    "precision": 0.8800545206724216,
+    "target": "normal",
+    "target_precision": 0.8800545206724216
+  }
+}

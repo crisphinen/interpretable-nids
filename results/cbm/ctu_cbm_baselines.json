@@ -1,0 +1,50 @@
+{
+  "DecisionTree": {
+    "test_f1": 0.9335263227740309,
+    "ood_auroc": 0.5782266199999999,
+    "tpr_at_5pct_fpr": 0.219,
+    "depth": 15,
+    "n_leaves": 65,
+    "top10_features": [
+      "Max",
+      "Telnet",
+      "Srate",
+      "syn_count",
+      "history_id",
+      "orig_ip_bytes",
+      "duration",
+      "Min",
+      "Rate",
+      "HTTP"
+    ],
+    "top10_importances": [
+      0.3819414393911245,
+      0.35327072695751516,
+      0.18650893767769,
+      0.050652504612957915,
+      0.011645931373264275,
+      0.009698390509621808,
+      0.0020748146737302117,
+      0.001893894479740637,
+      0.001378235521788488,
+      0.00040848807120211694
+    ]
+  },
+  "PostHocCBM": {
+    "test_f1": 0.5775140582846764,
+    "ood_auroc": 0.8403606399999999,
+    "tpr_at_5pct_fpr": 0.4026,
+    "mean_concept_accuracy": 0.9966576086956521,
+    "concept_accuracies": {
+      "is_beaconing": 0.9843478260869565,
+      "is_high_rate": 1.0,
+      "is_syn_heavy": 0.9995652173913043,
+      "is_short_connection": 0.9994927536231885,
+      "is_persistent": 0.9955072463768115,
+      "is_asymmetric": 0.9990579710144928,
+      "is_single_packet_probe": 0.9957971014492754,
+      "is_incomplete_handshake": 0.9994927536231885
+    },
+    "note": "Post-hoc CBM: linear probes on frozen MLPBaseline embeddings. Concept accuracy reflects how well a frozen representation separates human-defined concepts vs JointCBM's end-to-end training."
+  }
+}

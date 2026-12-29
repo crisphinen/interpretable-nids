@@ -1,0 +1,21 @@
+
+============================================================
+  NeSy-NIDS Training
+  dataset=ctuko  model=nesy  seed=4  device=cuda
+  lambda_sparse=0.0  lambda_alpha=0.1
+============================================================
+
+Loading data...
+  Train: (64400, 37), Val: (13800, 37)
+  Classes: 4, Rules: 8
+  Parameters: 13,825
+  [nesy_ctuko_s4] Epoch   1/60  k=1.3  loss=0.7816  val_f1=0.8511  patience=0/12  alpha=0.474
+  [nesy_ctuko_s4] Epoch  10/60  k=4.0  loss=0.2452  val_f1=0.9324  patience=0/12  alpha=0.547
+  [nesy_ctuko_s4] Epoch  20/60  k=7.0  loss=0.1904  val_f1=0.9324  patience=3/12  alpha=0.665
+  [nesy_ctuko_s4] Epoch  30/60  k=10.0  loss=0.1876  val_f1=0.9321  patience=4/12  alpha=0.707
+  [nesy_ctuko_s4] Epoch  40/60  k=10.0  loss=0.1823  val_f1=0.9327  patience=1/12  alpha=0.774
+  [nesy_ctuko_s4] Epoch  50/60  k=10.0  loss=0.1831  val_f1=0.9327  patience=11/12  alpha=0.815
+  [nesy_ctuko_s4] Early stop at epoch 51 (best epoch 39)
+
+  Best val F1: 0.9328
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctuko_nesy_s4_a0.1.pt

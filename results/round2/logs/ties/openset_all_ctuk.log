@@ -1,0 +1,86 @@
+[ctuk] MLPBaseline    n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.6% unk recall pooled=0.641 eqfam=0.881 (1%: 0.719) unk prec=0.940 macroF1(C+1)=0.762 eqfam AUROC=0.948 | paper rule: rej=4.9% pooled=0.641 eqfam=0.881  [paper rows reproduced]
+[ctuk] JointCBM_g0    n=5 | wF1=0.9330 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.3% unk recall pooled=0.410 eqfam=0.514 (1%: 0.320) unk prec=0.898 macroF1(C+1)=0.652 eqfam AUROC=0.818 | paper rule: rej=5.0% pooled=0.410 eqfam=0.514  [paper rows reproduced]
+[ctuk] JointCBM_g0.1  n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.3% unk recall pooled=0.393 eqfam=0.398 (1%: 0.273) unk prec=0.907 macroF1(C+1)=0.640 eqfam AUROC=0.748 | paper rule: rej=5.0% pooled=0.393 eqfam=0.398
+[ctuk] JointCBM_g0.5  n=5 | wF1=0.9330 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.5% unk recall pooled=0.511 eqfam=0.435 (1%: 0.284) unk prec=0.921 macroF1(C+1)=0.692 eqfam AUROC=0.785 | paper rule: rej=5.5% pooled=0.511 eqfam=0.435
+[ctuk] JointCBM_g1.0  n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.6% unk recall pooled=0.546 eqfam=0.441 (1%: 0.269) unk prec=0.929 macroF1(C+1)=0.705 eqfam AUROC=0.706 | paper rule: rej=5.6% pooled=0.546 eqfam=0.441
+[ctuk] SequentialCBM  n=5 | wF1=0.5673 mP=0.513 mR=0.651 mF1=0.567 acc=0.651 | rej=5.8% unk recall pooled=0.617 eqfam=0.489 (1%: 0.267) unk prec=0.936 macroF1(C+1)=0.489 eqfam AUROC=0.746 | paper rule: rej=5.8% pooled=0.617 eqfam=0.489  [paper rows reproduced]
+[ctuk] HybridCBM      n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.7% unk recall pooled=0.414 eqfam=0.351 (1%: 0.153) unk prec=0.909 macroF1(C+1)=0.646 eqfam AUROC=0.664 | paper rule: rej=5.6% pooled=0.414 eqfam=0.351  [paper rows reproduced]
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctuk] PostHocCBM     n=5 | wF1=0.5758 mP=0.556 mR=0.662 mF1=0.576 acc=0.662 | rej=5.6% unk recall pooled=0.523 eqfam=0.350 (1%: 0.194) unk prec=0.927 macroF1(C+1)=0.464 eqfam AUROC=0.750 | paper rule: rej=5.2% pooled=0.523 eqfam=0.350
+[ctuk] NeSy           n=5 | wF1=0.9331 mP=0.941 mR=0.934 mF1=0.933 acc=0.934 | rej=5.5% unk recall pooled=0.719 eqfam=0.836 (1%: 0.720) unk prec=0.947 macroF1(C+1)=0.797 eqfam AUROC=0.962 | paper rule: rej=4.8% pooled=0.682 eqfam=0.827  [paper rows reproduced]
+[ctuk] NeSy_a0.1      n=5 | wF1=0.9330 mP=0.941 mR=0.933 mF1=0.933 acc=0.933 | rej=5.4% unk recall pooled=0.737 eqfam=0.832 (1%: 0.698) unk prec=0.949 macroF1(C+1)=0.805 eqfam AUROC=0.962 | paper rule: rej=4.6% pooled=0.682 eqfam=0.818
+[ctuk] RuleOnly       n=5 | wF1=0.5660 mP=0.532 mR=0.649 mF1=0.566 acc=0.649 | rej=5.3% unk recall pooled=0.606 eqfam=0.768 (1%: 0.612) unk prec=0.940 macroF1(C+1)=0.488 eqfam AUROC=0.942 | paper rule: rej=3.8% pooled=0.605 eqfam=0.768
+[ctuk] DT             n=1 | wF1=0.9337 mP=0.942 mR=0.934 mF1=0.934 acc=0.934 | rej=4.9% unk recall pooled=0.375 eqfam=0.602 (1%: 0.449) unk prec=0.914 macroF1(C+1)=0.657 eqfam AUROC=0.848 | paper rule: rej=2.6% pooled=0.375 eqfam=0.602
+[ctuk] RF             n=5 | wF1=0.9338 mP=0.942 mR=0.934 mF1=0.934 acc=0.934 | rej=4.7% unk recall pooled=0.645 eqfam=0.743 (1%: 0.743) unk prec=0.950 macroF1(C+1)=0.788 eqfam AUROC=0.858 | paper rule: rej=6.7% pooled=0.645 eqfam=0.743
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_all_ctuk.json

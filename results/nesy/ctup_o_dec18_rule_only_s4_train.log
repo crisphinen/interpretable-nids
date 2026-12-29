@@ -1,0 +1,17 @@
+
+============================================================
+  NeSy-NIDS Training
+  dataset=ctup_o_dec18  model=rule_only  seed=4  device=cuda:1
+  lambda_sparse=0.0  lambda_alpha=0.0
+============================================================
+
+Loading data...
+  Train: (58652, 33), Val: (12569, 33)
+  Classes: 4, Rules: 8
+  Parameters: 60
+  [rule_only_ctup_o_dec18_s4] Epoch   1/60  k=1.3  loss=1.3555  val_f1=0.4548  patience=0/12
+  [rule_only_ctup_o_dec18_s4] Epoch  10/60  k=4.0  loss=0.8652  val_f1=0.5416  patience=8/12
+  [rule_only_ctup_o_dec18_s4] Early stop at epoch 14 (best epoch 2)
+
+  Best val F1: 0.5447
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctup_o_dec18_rule_only_s4.pt

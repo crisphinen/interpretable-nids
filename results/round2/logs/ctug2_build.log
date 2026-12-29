@@ -1,0 +1,30 @@
+pool: 3,033,537 known ({'Benign': 1000000, 'DDoS': 1000000, 'Okiru': 1000000, 'C&C-HeartBeat': 33537}), 32,344 unknown
+  Benign         pool 1,000,000 flows,  182,379 groups, largest group 66.6% of the class -> train
+  C&C-HeartBeat  pool    33,537 flows,   26,226 groups, largest group 3.8% of the class -> val
+  DDoS           pool 1,000,000 flows,  194,391 groups, largest group 26.3% of the class -> train
+  Okiru          pool 1,000,000 flows,    4,889 groups, largest group 77.3% of the class -> train
+grouped on 57 numeric + 3 categorical: 407,743 groups, pool flows train/val/test 0.77/0.05/0.18; selected 28 numeric features
+saved data/ctug2/ (31 features; NeSy restores ['resp_pkts'])
+{
+ "partition_sizes": {
+  "train": 64400,
+  "val": 13800,
+  "test": 13800
+ },
+ "residual_overlap": {
+  "model_inputs": {
+   "val": 0.0,
+   "test": 0.0,
+   "val_test": 0.0
+  },
+  "nesy_inputs": {
+   "val": 0.0,
+   "test": 0.0,
+   "val_test": 0.0
+  }
+ }
+}
+train {'Benign': (16100, 3337, 0.739, 0.047), 'C&C-HeartBeat': (16100, 13707, 0.002, 0.0), 'DDoS': (16100, 5212, 0.512, 0.672), 'Okiru': (16100, 104, 0.866, 0.992), '_all': (None, 22329, 0, 0.428)}
+val {'Benign': (3450, 2506, 0.231, 0.0), 'C&C-HeartBeat': (3450, 2368, 0.207, 0.0), 'DDoS': (3450, 1475, 0.353, 0.571), 'Okiru': (3450, 167, 0.582, 0.955), '_all': (None, 6505, 0, 0.381)}
+test {'Benign': (3450, 3137, 0.012, 0.0), 'C&C-HeartBeat': (3450, 2867, 0.007, 0.0), 'DDoS': (3450, 305, 0.403, 0.733), 'Okiru': (3450, 46, 0.561, 0.988), '_all': (None, 6346, 0, 0.43)}
+unknown overlap with known train: 0.0258

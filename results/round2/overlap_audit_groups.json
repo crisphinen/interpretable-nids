@@ -1,0 +1,1090 @@
+{
+  "ctup_jul18": {
+    "n_train": 64400,
+    "n_test_known": 13800,
+    "n_unknown": 32344,
+    "model_inputs": {
+      "n_columns": 34,
+      "exact": {
+        "same_class_mean_over_classes": 0.2872463768115942,
+        "same_class_pooled": 0.2872463768115942,
+        "other_class_only": 0.0,
+        "any_class": 0.2872463768115942,
+        "per_class": {
+          "Benign": 0.0953623188405797,
+          "C&C-HeartBeat": 0.05478260869565217,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.3721014492753623,
+        "same_class_pooled": 0.3721014492753623,
+        "other_class_only": 0.0,
+        "any_class": 0.3721014492753623,
+        "per_class": {
+          "Benign": 0.0953623188405797,
+          "C&C-HeartBeat": 0.39420289855072466,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.028815236210734604,
+        "equal_family": 0.004708140739056856,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.042373266651511705
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 35,
+      "exact": {
+        "same_class_mean_over_classes": 0.2872463768115942,
+        "same_class_pooled": 0.2872463768115942,
+        "other_class_only": 0.0,
+        "any_class": 0.2872463768115942,
+        "per_class": {
+          "Benign": 0.0953623188405797,
+          "C&C-HeartBeat": 0.05478260869565217,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.3721014492753623,
+        "same_class_pooled": 0.3721014492753623,
+        "other_class_only": 0.0,
+        "any_class": 0.3721014492753623,
+        "per_class": {
+          "Benign": 0.0953623188405797,
+          "C&C-HeartBeat": 0.39420289855072466,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.028815236210734604,
+        "equal_family": 0.004708140739056856,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.042373266651511705
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ctup_sep18": {
+    "n_train": 64400,
+    "n_test_known": 13800,
+    "n_unknown": 32344,
+    "model_inputs": {
+      "n_columns": 33,
+      "exact": {
+        "same_class_mean_over_classes": 0.006884057971014493,
+        "same_class_pooled": 0.006884057971014493,
+        "other_class_only": 0.0,
+        "any_class": 0.006884057971014493,
+        "per_class": {
+          "Benign": 0.02753623188405797,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.006884057971014493,
+        "same_class_pooled": 0.006884057971014493,
+        "other_class_only": 0.0,
+        "any_class": 0.006884057971014493,
+        "per_class": {
+          "Benign": 0.02753623188405797,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.03271085827355924,
+        "equal_family": 0.00534464903639716,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.048101841327574446
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 34,
+      "exact": {
+        "same_class_mean_over_classes": 0.006884057971014493,
+        "same_class_pooled": 0.006884057971014493,
+        "other_class_only": 0.0,
+        "any_class": 0.006884057971014493,
+        "per_class": {
+          "Benign": 0.02753623188405797,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.006884057971014493,
+        "same_class_pooled": 0.006884057971014493,
+        "other_class_only": 0.0,
+        "any_class": 0.006884057971014493,
+        "per_class": {
+          "Benign": 0.02753623188405797,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.03271085827355924,
+        "equal_family": 0.00534464903639716,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.048101841327574446
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ctup_dec18": {
+    "n_train": 58652,
+    "n_test_known": 13800,
+    "n_unknown": 32344,
+    "model_inputs": {
+      "n_columns": 35,
+      "exact": {
+        "same_class_mean_over_classes": 0.2692753623188406,
+        "same_class_pooled": 0.2692753623188406,
+        "other_class_only": 0.034420289855072464,
+        "any_class": 0.30369565217391303,
+        "per_class": {
+          "Benign": 0.0017391304347826088,
+          "C&C-HeartBeat": 0.08144927536231884,
+          "DDoS": 0.0,
+          "Okiru": 0.9939130434782608
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.3897101449275362,
+        "same_class_pooled": 0.38971014492753625,
+        "other_class_only": 0.034420289855072464,
+        "any_class": 0.4241304347826087,
+        "per_class": {
+          "Benign": 0.0017391304347826088,
+          "C&C-HeartBeat": 0.5631884057971015,
+          "DDoS": 0.0,
+          "Okiru": 0.9939130434782608
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.0065236210734603015,
+        "equal_family": 0.0010658988153873356,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.00959308933848602
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 35,
+      "exact": {
+        "same_class_mean_over_classes": 0.2692753623188406,
+        "same_class_pooled": 0.2692753623188406,
+        "other_class_only": 0.034420289855072464,
+        "any_class": 0.30369565217391303,
+        "per_class": {
+          "Benign": 0.0017391304347826088,
+          "C&C-HeartBeat": 0.08144927536231884,
+          "DDoS": 0.0,
+          "Okiru": 0.9939130434782608
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.3897101449275362,
+        "same_class_pooled": 0.38971014492753625,
+        "other_class_only": 0.034420289855072464,
+        "any_class": 0.4241304347826087,
+        "per_class": {
+          "Benign": 0.0017391304347826088,
+          "C&C-HeartBeat": 0.5631884057971015,
+          "DDoS": 0.0,
+          "Okiru": 0.9939130434782608
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.0065236210734603015,
+        "equal_family": 0.0010658988153873356,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.00959308933848602
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ctud_h198": {
+    "n_train": 62999,
+    "n_test_known": 13800,
+    "n_unknown": 32344,
+    "model_inputs": {
+      "n_columns": 36,
+      "exact": {
+        "same_class_mean_over_classes": 0.2564492753623189,
+        "same_class_pooled": 0.2564492753623188,
+        "other_class_only": 0.0,
+        "any_class": 0.2564492753623188,
+        "per_class": {
+          "Benign": 0.0002898550724637681,
+          "C&C-HeartBeat": 0.02666666666666667,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.417463768115942,
+        "same_class_pooled": 0.41746376811594205,
+        "other_class_only": 0.0,
+        "any_class": 0.41746376811594205,
+        "per_class": {
+          "Benign": 0.0005797101449275362,
+          "C&C-HeartBeat": 0.6704347826086956,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.0076984912193915405,
+        "equal_family": 0.0012578616352201257,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.011320754716981131
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 37,
+      "exact": {
+        "same_class_mean_over_classes": 0.2564492753623189,
+        "same_class_pooled": 0.2564492753623188,
+        "other_class_only": 0.0,
+        "any_class": 0.2564492753623188,
+        "per_class": {
+          "Benign": 0.0002898550724637681,
+          "C&C-HeartBeat": 0.02666666666666667,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.417463768115942,
+        "same_class_pooled": 0.41746376811594205,
+        "other_class_only": 0.0,
+        "any_class": 0.41746376811594205,
+        "per_class": {
+          "Benign": 0.0005797101449275362,
+          "C&C-HeartBeat": 0.6704347826086956,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.0076984912193915405,
+        "equal_family": 0.0012578616352201257,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.011320754716981131
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ctud_h111": {
+    "n_train": 64400,
+    "n_test_known": 13800,
+    "n_unknown": 32344,
+    "model_inputs": {
+      "n_columns": 33,
+      "exact": {
+        "same_class_mean_over_classes": 7.246376811594203e-05,
+        "same_class_pooled": 7.246376811594203e-05,
+        "other_class_only": 0.0,
+        "any_class": 7.246376811594203e-05,
+        "per_class": {
+          "Benign": 0.0002898550724637681,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 7.246376811594203e-05,
+        "same_class_pooled": 7.246376811594203e-05,
+        "other_class_only": 0.0,
+        "any_class": 7.246376811594203e-05,
+        "per_class": {
+          "Benign": 0.0002898550724637681,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.03271085827355924,
+        "equal_family": 0.00534464903639716,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.048101841327574446
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 34,
+      "exact": {
+        "same_class_mean_over_classes": 7.246376811594203e-05,
+        "same_class_pooled": 7.246376811594203e-05,
+        "other_class_only": 0.0,
+        "any_class": 7.246376811594203e-05,
+        "per_class": {
+          "Benign": 0.0002898550724637681,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 7.246376811594203e-05,
+        "same_class_pooled": 7.246376811594203e-05,
+        "other_class_only": 0.0,
+        "any_class": 7.246376811594203e-05,
+        "per_class": {
+          "Benign": 0.0002898550724637681,
+          "C&C-HeartBeat": 0.0,
+          "DDoS": 0.0,
+          "Okiru": 0.0
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.03271085827355924,
+        "equal_family": 0.00534464903639716,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.048101841327574446
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ctud_h108": {
+    "n_train": 64400,
+    "n_test_known": 13401,
+    "n_unknown": 32344,
+    "model_inputs": {
+      "n_columns": 34,
+      "exact": {
+        "same_class_mean_over_classes": 0.321419563079817,
+        "same_class_pooled": 0.3240802925154839,
+        "other_class_only": 0.0,
+        "any_class": 0.3240802925154839,
+        "per_class": {
+          "Benign": 0.232055063913471,
+          "C&C-HeartBeat": 0.05478260869565217,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.4063565758910122,
+        "same_class_pooled": 0.41153645250354454,
+        "other_class_only": 0.0,
+        "any_class": 0.41153645250354454,
+        "per_class": {
+          "Benign": 0.23238282530317927,
+          "C&C-HeartBeat": 0.39420289855072466,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.028815236210734604,
+        "equal_family": 0.004708140739056856,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.042373266651511705
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 35,
+      "exact": {
+        "same_class_mean_over_classes": 0.321419563079817,
+        "same_class_pooled": 0.3240802925154839,
+        "other_class_only": 0.0,
+        "any_class": 0.3240802925154839,
+        "per_class": {
+          "Benign": 0.232055063913471,
+          "C&C-HeartBeat": 0.05478260869565217,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.4063565758910122,
+        "same_class_pooled": 0.41153645250354454,
+        "other_class_only": 0.0,
+        "any_class": 0.41153645250354454,
+        "per_class": {
+          "Benign": 0.23238282530317927,
+          "C&C-HeartBeat": 0.39420289855072466,
+          "DDoS": 0.0,
+          "Okiru": 0.998840579710145
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.028815236210734604,
+        "equal_family": 0.004708140739056856,
+        "per_family": {
+          "C&C": {
+            "n": 21995,
+            "share": 0.042373266651511705
+          },
+          "Attack": {
+            "n": 9398,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-Attack": {
+            "n": 834,
+            "share": 0.0
+          },
+          "C&C-FileDownload": {
+            "n": 53,
+            "share": 0.0
+          },
+          "C&C-Torii": {
+            "n": 30,
+            "share": 0.0
+          },
+          "C&C-Mirai": {
+            "n": 2,
+            "share": 0.0
+          },
+          "C&C-HeartBeat-FileDownload": {
+            "n": 11,
+            "share": 0.0
+          },
+          "FileDownload": {
+            "n": 18,
+            "share": 0.0
+          },
+          "Okiru-Attack": {
+            "n": 3,
+            "share": 0.0
+          }
+        }
+      }
+    }
+  },
+  "tond_a30": {
+    "n_train": 175000,
+    "n_test_known": 37500,
+    "n_unknown": 373857,
+    "model_inputs": {
+      "n_columns": 23,
+      "exact": {
+        "same_class_mean_over_classes": 0.37872,
+        "same_class_pooled": 0.37872,
+        "other_class_only": 0.0013866666666666667,
+        "any_class": 0.38010666666666665,
+        "per_class": {
+          "normal": 0.3052,
+          "scanning": 0.8616,
+          "ddos": 0.3252,
+          "password": 0.3878666666666667,
+          "injection": 0.013733333333333334
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.7434933333333333,
+        "same_class_pooled": 0.7434933333333333,
+        "other_class_only": 0.00248,
+        "any_class": 0.7459733333333334,
+        "per_class": {
+          "normal": 0.48,
+          "scanning": 0.9588,
+          "ddos": 0.8686666666666667,
+          "password": 0.9324,
+          "injection": 0.4776
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.5405435768221539,
+        "equal_family": 0.45030187526971244,
+        "per_family": {
+          "dos": {
+            "n": 100000,
+            "share": 0.4958
+          },
+          "xss": {
+            "n": 100000,
+            "share": 0.02508
+          },
+          "backdoor": {
+            "n": 100000,
+            "share": 0.89253
+          },
+          "ransomware": {
+            "n": 72805,
+            "share": 0.8342970949797404
+          },
+          "mitm": {
+            "n": 1052,
+            "share": 0.0038022813688212928
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 23,
+      "exact": {
+        "same_class_mean_over_classes": 0.37872,
+        "same_class_pooled": 0.37872,
+        "other_class_only": 0.0013866666666666667,
+        "any_class": 0.38010666666666665,
+        "per_class": {
+          "normal": 0.3052,
+          "scanning": 0.8616,
+          "ddos": 0.3252,
+          "password": 0.3878666666666667,
+          "injection": 0.013733333333333334
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.7434933333333333,
+        "same_class_pooled": 0.7434933333333333,
+        "other_class_only": 0.00248,
+        "any_class": 0.7459733333333334,
+        "per_class": {
+          "normal": 0.48,
+          "scanning": 0.9588,
+          "ddos": 0.8686666666666667,
+          "password": 0.9324,
+          "injection": 0.4776
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.5405435768221539,
+        "equal_family": 0.45030187526971244,
+        "per_family": {
+          "dos": {
+            "n": 100000,
+            "share": 0.4958
+          },
+          "xss": {
+            "n": 100000,
+            "share": 0.02508
+          },
+          "backdoor": {
+            "n": 100000,
+            "share": 0.89253
+          },
+          "ransomware": {
+            "n": 72805,
+            "share": 0.8342970949797404
+          },
+          "mitm": {
+            "n": 1052,
+            "share": 0.0038022813688212928
+          }
+        }
+      }
+    }
+  },
+  "tond_a31": {
+    "n_train": 175000,
+    "n_test_known": 37500,
+    "n_unknown": 373857,
+    "model_inputs": {
+      "n_columns": 23,
+      "exact": {
+        "same_class_mean_over_classes": 0.3604,
+        "same_class_pooled": 0.3604,
+        "other_class_only": 0.002426666666666667,
+        "any_class": 0.3628266666666667,
+        "per_class": {
+          "normal": 0.3217333333333333,
+          "scanning": 0.8384,
+          "ddos": 0.33013333333333333,
+          "password": 0.30293333333333333,
+          "injection": 0.0088
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.7673333333333334,
+        "same_class_pooled": 0.7673333333333333,
+        "other_class_only": 0.0029066666666666668,
+        "any_class": 0.77024,
+        "per_class": {
+          "normal": 0.46426666666666666,
+          "scanning": 0.9481333333333334,
+          "ddos": 0.8372,
+          "password": 0.9542666666666667,
+          "injection": 0.6328
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.5598397248145681,
+        "equal_family": 0.4648099572042931,
+        "per_family": {
+          "dos": {
+            "n": 100000,
+            "share": 0.52663
+          },
+          "xss": {
+            "n": 100000,
+            "share": 0.02521
+          },
+          "backdoor": {
+            "n": 100000,
+            "share": 0.93013
+          },
+          "ransomware": {
+            "n": 72805,
+            "share": 0.8392280749948493
+          },
+          "mitm": {
+            "n": 1052,
+            "share": 0.0028517110266159697
+          }
+        }
+      }
+    },
+    "nesy_inputs": {
+      "n_columns": 23,
+      "exact": {
+        "same_class_mean_over_classes": 0.3604,
+        "same_class_pooled": 0.3604,
+        "other_class_only": 0.002426666666666667,
+        "any_class": 0.3628266666666667,
+        "per_class": {
+          "normal": 0.3217333333333333,
+          "scanning": 0.8384,
+          "ddos": 0.33013333333333333,
+          "password": 0.30293333333333333,
+          "injection": 0.0088
+        }
+      },
+      "rounded4": {
+        "same_class_mean_over_classes": 0.7673333333333334,
+        "same_class_pooled": 0.7673333333333333,
+        "other_class_only": 0.0029066666666666668,
+        "any_class": 0.77024,
+        "per_class": {
+          "normal": 0.46426666666666666,
+          "scanning": 0.9481333333333334,
+          "ddos": 0.8372,
+          "password": 0.9542666666666667,
+          "injection": 0.6328
+        }
+      },
+      "unknown_in_known_train": {
+        "all": 0.5598397248145681,
+        "equal_family": 0.4648099572042931,
+        "per_family": {
+          "dos": {
+            "n": 100000,
+            "share": 0.52663
+          },
+          "xss": {
+            "n": 100000,
+            "share": 0.02521
+          },
+          "backdoor": {
+            "n": 100000,
+            "share": 0.93013
+          },
+          "ransomware": {
+            "n": 72805,
+            "share": 0.8392280749948493
+          },
+          "mitm": {
+            "n": 1052,
+            "share": 0.0028517110266159697
+          }
+        }
+      }
+    }
+  }
+}

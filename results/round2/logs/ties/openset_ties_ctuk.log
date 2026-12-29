@@ -1,0 +1,14 @@
+[ctuk] MLPBaseline    known rej   4.9 ->   5.6% | recall pooled 0.641 -> 0.641, eq-fam 0.881 -> 0.881 | macro-F1 0.765 -> 0.762 | q 0.63
+[ctuk] JointCBM_g0    known rej   5.0 ->   5.3% | recall pooled 0.410 -> 0.410, eq-fam 0.514 -> 0.514 | macro-F1 0.654 -> 0.652 | q 0.24
+[ctuk] JointCBM_g0.1  known rej   5.0 ->   5.3% | recall pooled 0.393 -> 0.393, eq-fam 0.398 -> 0.398 | macro-F1 0.642 -> 0.640 | q 0.18
+[ctuk] JointCBM_g0.5  known rej   5.5 ->   5.5% | recall pooled 0.511 -> 0.511, eq-fam 0.435 -> 0.435 | macro-F1 0.692 -> 0.692 | q 0.03
+[ctuk] JointCBM_g1.0  known rej   5.6 ->   5.6% | recall pooled 0.546 -> 0.546, eq-fam 0.441 -> 0.441 | macro-F1 0.705 -> 0.705 | q 0.11
+[ctuk] SequentialCBM  known rej   5.8 ->   5.8% | recall pooled 0.617 -> 0.617, eq-fam 0.489 -> 0.489 | macro-F1 0.489 -> 0.489 | q 0.20
+[ctuk] HybridCBM      known rej   5.6 ->   5.7% | recall pooled 0.414 -> 0.414, eq-fam 0.351 -> 0.351 | macro-F1 0.646 -> 0.646 | q 0.05
+[ctuk] PostHocCBM     known rej   5.2 ->   5.6% | recall pooled 0.523 -> 0.523, eq-fam 0.350 -> 0.350 | macro-F1 0.466 -> 0.464 | q 0.23
+[ctuk] NeSy           known rej   4.8 ->   5.5% | recall pooled 0.682 -> 0.719, eq-fam 0.827 -> 0.836 | macro-F1 0.788 -> 0.797 | q 0.54  <==
+[ctuk] NeSy_a0.1      known rej   4.6 ->   5.4% | recall pooled 0.682 -> 0.737, eq-fam 0.818 -> 0.832 | macro-F1 0.792 -> 0.805 | q 0.55  <==
+[ctuk] RuleOnly       known rej   3.8 ->   5.3% | recall pooled 0.605 -> 0.606, eq-fam 0.768 -> 0.768 | macro-F1 0.495 -> 0.488 | q 0.48  <==
+[ctuk] DT             known rej   2.6 ->   4.9% | recall pooled 0.375 -> 0.375, eq-fam 0.602 -> 0.602 | macro-F1 0.663 -> 0.657 | q 0.27  <==
+[ctuk] RF             known rej   1.7 ->   4.7% | recall pooled 0.645 -> 0.645, eq-fam 0.743 -> 0.743 | macro-F1 0.797 -> 0.788 | q 0.37  <==
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/openset_ties.json

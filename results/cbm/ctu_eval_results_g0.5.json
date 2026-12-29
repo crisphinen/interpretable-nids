@@ -1,0 +1,35 @@
+{
+  "JointCBM": {
+    "model": "JointCBM",
+    "dataset": "ctu",
+    "weighted_f1": 0.9326813923487575,
+    "concept_accuracies": {
+      "is_beaconing": 0.861304347826087,
+      "is_high_rate": 0.922536231884058,
+      "is_syn_heavy": 0.8244927536231884,
+      "is_short_connection": 0.9978260869565218,
+      "is_persistent": 0.8315942028985507,
+      "is_asymmetric": 0.946376811594203,
+      "is_single_packet_probe": 0.9627536231884058,
+      "is_incomplete_handshake": 0.9955797101449275
+    },
+    "mean_concept_accuracy": 0.9178079710144929,
+    "ood_auroc": 0.8825874,
+    "tpr_at_5pct_fpr": 0.6127,
+    "energy_auroc": 0.64071344,
+    "tau": 22.730845011835665,
+    "unk_rejection_rate": 0.6108,
+    "known_rejection_rate": 0.0546,
+    "intervention_base_acc": 0.9331884057971015,
+    "intervention_deltas": {
+      "is_beaconing": -0.044057971014492825,
+      "is_high_rate": 0.0,
+      "is_syn_heavy": -0.0327536231884058,
+      "is_short_connection": 0.0,
+      "is_persistent": 0.0,
+      "is_asymmetric": -0.003043478260869592,
+      "is_single_packet_probe": 0.0,
+      "is_incomplete_handshake": -0.00021739130434783593
+    }
+  }
+}

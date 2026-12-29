@@ -1,0 +1,40 @@
+[ctuk] A': held-out flows whose declared pattern occurs in known training: pooled 0.97, equal-family 0.97; in a common pattern (>=1% of known training, 11 patterns): pooled 0.41, equal-family 0.54
+[ctuk] A': MLPBaseline    recall at tau: common pattern 0.306, rare 0.872; seen 0.629, unseen 1.000 (all 0.641)
+[ctuk] A': JointCBM_g0    recall at tau: common pattern 0.275, rare 0.502; seen 0.402, unseen 0.648 (all 0.410)
+[ctuk] A': SequentialCBM  recall at tau: common pattern 0.434, rare 0.742; seen 0.609, unseen 0.842 (all 0.617)
+[ctuk] A': HybridCBM      recall at tau: common pattern 0.387, rare 0.431; seen 0.401, unseen 0.803 (all 0.414)
+[ctuk] A': NeSy           recall at tau: common pattern 0.398, rare 0.940; seen 0.710, unseen 1.000 (all 0.719); own rule patterns seen 0.96, recall seen 0.708 / unseen 1.000
+[ctuk] A': families, share in common patterns vs JointCBM_g0 recall: Spearman -0.62 (p=0.075, n=9)
+[ctuk] A': families, share in common patterns vs SequentialCBM recall: Spearman -0.82 (p=0.007, n=9)
+[ctuk] A': families, share in common patterns vs NeSy recall: Spearman +0.23 (p=0.558, n=9)
+[ctuk] A': families, share in common patterns vs MLPBaseline recall: Spearman +0.35 (p=0.361, n=9)
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/concept_fidelity_ctuk.json
+[cicr] A': held-out flows whose declared pattern occurs in known training: pooled 0.99, equal-family 0.99; in a common pattern (>=1% of known training, 14 patterns): pooled 0.76, equal-family 0.76
+[cicr] A': MLPBaseline    recall at tau: common pattern 0.414, rare 0.872; seen 0.519, unseen 0.994 (all 0.524)
+[cicr] A': JointCBM_g0    recall at tau: common pattern 0.241, rare 0.752; seen 0.358, unseen 0.954 (all 0.364)
+[cicr] A': SequentialCBM  recall at tau: common pattern 0.036, rare 0.579; seen 0.162, unseen 0.739 (all 0.167)
+[cicr] A': HybridCBM      recall at tau: common pattern 0.071, rare 0.448; seen 0.155, unseen 0.846 (all 0.162)
+[cicr] A': NeSy           recall at tau: common pattern 0.106, rare 0.567; seen 0.210, unseen 0.926 (all 0.217); own rule patterns seen 0.99, recall seen 0.210 / unseen 0.999
+[cicr] A': families, share in common patterns vs JointCBM_g0 recall: Spearman -0.51 (p=0.005, n=29)
+[cicr] A': families, share in common patterns vs SequentialCBM recall: Spearman -0.70 (p=0.000, n=29)
+[cicr] A': families, share in common patterns vs NeSy recall: Spearman -0.65 (p=0.000, n=29)
+[cicr] A': families, share in common patterns vs MLPBaseline recall: Spearman -0.54 (p=0.002, n=29)
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/concept_fidelity_cicr.json
+[ton] A': held-out flows whose declared pattern occurs in known training: pooled 1.00, equal-family 1.00; in a common pattern (>=1% of known training, 17 patterns): pooled 0.97, equal-family 0.97
+[ton] A': MLPBaseline    recall at tau: common pattern 0.088, rare 0.285; seen 0.093, unseen n/a (all 0.093)
+[ton] A': JointCBM_g0    recall at tau: common pattern 0.040, rare 0.089; seen 0.041, unseen n/a (all 0.041)
+[ton] A': SequentialCBM  recall at tau: common pattern 0.005, rare 0.432; seen 0.016, unseen n/a (all 0.016)
+[ton] A': HybridCBM      recall at tau: common pattern 0.004, rare 0.358; seen 0.014, unseen n/a (all 0.014)
+[ton] A': families, share in common patterns vs JointCBM_g0 recall: Spearman -0.10 (p=0.873, n=5)
+[ton] A': families, share in common patterns vs SequentialCBM recall: Spearman -0.10 (p=0.873, n=5)
+[ton] A': families, share in common patterns vs MLPBaseline recall: Spearman -0.10 (p=0.873, n=5)
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/concept_fidelity_ton.json
+[ctuk_zv] A': held-out flows whose declared pattern occurs in known training: pooled 1.00, equal-family 0.95; in a common pattern (>=1% of known training, 5 patterns): pooled 0.36, equal-family 0.21
+[ctuk_zv] A': MLPBaseline    recall at tau: common pattern 0.204, rare 0.884; seen 0.640, unseen 1.000 (all 0.641)
+[ctuk_zv] A': JointCBM_g0    recall at tau: common pattern 0.053, rare 0.842; seen 0.559, unseen 1.000 (all 0.560)
+[ctuk_zv] A': SequentialCBM  recall at tau: common pattern 0.023, rare 0.852; seen 0.555, unseen 1.000 (all 0.556)
+[ctuk_zv] A': HybridCBM      recall at tau: common pattern 0.040, rare 0.831; seen 0.547, unseen 1.000 (all 0.548)
+[ctuk_zv] A': families, share in common patterns vs JointCBM_g0 recall: Spearman -0.80 (p=0.010, n=9)
+[ctuk_zv] A': families, share in common patterns vs SequentialCBM recall: Spearman -0.82 (p=0.007, n=9)
+[ctuk_zv] A': families, share in common patterns vs MLPBaseline recall: Spearman -0.36 (p=0.344, n=9)
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/concept_fidelity_ctuk_zv.json

@@ -1,0 +1,68 @@
+
+============================================================
+  NeSy-NIDS Evaluation - ctud_h197  model=rule_only
+============================================================
+
+Loading checkpoint: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctud_h197_rule_only_s2.pt
+Loading data...
+
+  Known val samples: 13800   train: 64400   test_known: 10350
+  Unknown (OOD) samples: 10000
+
+Computing metrics...
+
+============================================================
+  Results - CTUD_H197  rule_only  seed=2
+============================================================
+  Known F1 (weighted)    : 0.5807  (test_known: 0.4691)
+  OOD AUROC (Mahal)       : 0.9227
+  OOD AUROC (Energy)      : 0.4719
+  OOD AUROC (Comb-Avg)    : 0.8210
+  OOD AUROC (Comb-Max)    : 0.9040
+  OOD AUROC (Comb-Ada)    : 0.8210  (w_s=0.50, w_e=0.50)
+  TPR @ 5% FPR (Mahal)    : 0.7878
+  TPR @ 5% FPR (Comb-Avg) : 0.3602
+  Threshold tau           : 1.0935
+  Unk rejection rate      : 25.1%
+  Known rejection rate    : 2.3%
+  Mean rule crispness    : 1.0000  (soft, within 0.1: 0.9681)
+
+------------------------------------------------------------
+  Rule Analysis (k=10.0)
+------------------------------------------------------------
+
+  Rule                              Crisp   DAcc(hi)   DAcc(lo)
+  --------------------------------------------------------------
+  ddos_high_rate                    1.000    -0.0230    -0.1046
+  cc_heartbeat_beaconing            1.000    -0.2001    -0.1305
+  benign_single_probe               1.000    -0.1859    -0.0191
+  okiru_low_rate                    1.000    +0.0001    -0.1267
+  asymmetric_flood                  1.000    -0.0459    -0.1780
+  persistent_connection             1.000    -0.0664    +0.0000
+  incomplete_handshake              1.000    -0.1762    -0.2235
+  ddos_short_burst                  1.000    -0.0229    -0.1046
+
+  Rule class selectivity (mean activation per class at k=10.0):
+  Rule                                Benign  C&C-HeartB        DDoS       Okiru
+  --------------------------------------------------------------------------------
+  ddos_high_rate                       0.001       0.003       0.700       0.282
+  cc_heartbeat_beaconing               0.289       0.895       0.205       0.000
+  benign_single_probe                  0.852       0.413       0.193       0.715
+  okiru_low_rate                       0.998       0.996       0.239       0.718
+  asymmetric_flood                     0.997       0.876       0.818       1.000
+  persistent_connection                0.146       0.397       0.083       0.000
+  incomplete_handshake                 0.288       0.897       0.004       0.003
+  ddos_short_burst                     0.001       0.003       0.700       0.282
+
+  Learned thresholds:
+    ddos_high_rate                : feat[11]gttheta=1000.000
+    cc_heartbeat_beaconing        : feat[9]gttheta=0.756, feat[9]lttheta=8.088, feat[11]gttheta=-0.881, feat[11]lttheta=5.952
+    benign_single_probe           : feat[12]lttheta=1.475, feat[11]lttheta=100.000
+    okiru_low_rate                : feat[11]lttheta=500.000, feat[17]lttheta=3.429
+    asymmetric_flood              : feat[32]lttheta=0.506, feat[12]gttheta=0.451
+    persistent_connection         : feat[17]gttheta=1.947
+    incomplete_handshake          : feat[6]gttheta=2.129, feat[23]lttheta=1.808
+    ddos_short_burst              : feat[11]gttheta=1000.000, feat[17]lttheta=0.947
+
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctud_h197_rule_only_s2_eval.json
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctud_h197_rule_only_s2_selectivity.json

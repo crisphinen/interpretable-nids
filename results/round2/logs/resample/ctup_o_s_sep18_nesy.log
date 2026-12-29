@@ -1,0 +1,32 @@
+[ctup_o_s_sep18] train nesy la=0 seed=0
+[ctup_o_s_sep18] done  nesy la=0 seed=0
+[ctup_o_s_sep18] train nesy la=0.1 seed=0
+[ctup_o_s_sep18] done  nesy la=0.1 seed=0
+[ctup_o_s_sep18] train rule_only la=0 seed=0
+[ctup_o_s_sep18] done  rule_only la=0 seed=0
+[ctup_o_s_sep18] train nesy la=0 seed=1
+[ctup_o_s_sep18] done  nesy la=0 seed=1
+[ctup_o_s_sep18] train nesy la=0.1 seed=1
+[ctup_o_s_sep18] done  nesy la=0.1 seed=1
+[ctup_o_s_sep18] train rule_only la=0 seed=1
+[ctup_o_s_sep18] done  rule_only la=0 seed=1
+[ctup_o_s_sep18] train nesy la=0 seed=2
+[ctup_o_s_sep18] done  nesy la=0 seed=2
+[ctup_o_s_sep18] train nesy la=0.1 seed=2
+[ctup_o_s_sep18] done  nesy la=0.1 seed=2
+[ctup_o_s_sep18] train rule_only la=0 seed=2
+[ctup_o_s_sep18] done  rule_only la=0 seed=2
+[ctup_o_s_sep18] train nesy la=0 seed=3
+[ctup_o_s_sep18] done  nesy la=0 seed=3
+[ctup_o_s_sep18] train nesy la=0.1 seed=3
+[ctup_o_s_sep18] done  nesy la=0.1 seed=3
+[ctup_o_s_sep18] train rule_only la=0 seed=3
+[ctup_o_s_sep18] done  rule_only la=0 seed=3
+[ctup_o_s_sep18] train nesy la=0 seed=4
+[ctup_o_s_sep18] done  nesy la=0 seed=4
+[ctup_o_s_sep18] train nesy la=0.1 seed=4
+[ctup_o_s_sep18] done  nesy la=0.1 seed=4
+[ctup_o_s_sep18] train rule_only la=0 seed=4
+[ctup_o_s_sep18] done  rule_only la=0 seed=4
+KFS CONTROL (NeSy) COMPLETE
+[ctup_o_s_sep18] nesy COMPLETE

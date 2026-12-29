@@ -1,0 +1,122 @@
+[
+  {
+    "model": "nesy",
+    "variant": "main",
+    "seed": 0,
+    "auroc_mahal": 0.52669804,
+    "tpr5": 0.004308440123729562,
+    "auroc_energy": 0.51949614,
+    "auroc_comb": 0.5183804,
+    "auroc_comb_testnorm": 0.51837418,
+    "auroc_hamming": 0.52665728,
+    "auroc_jaccard": 0.52669384
+  },
+  {
+    "model": "nesy",
+    "variant": "main",
+    "seed": 1,
+    "auroc_mahal": 0.4437012,
+    "tpr5": 0.02761820592134335,
+    "auroc_energy": 0.55443194,
+    "auroc_comb": 0.55219712,
+    "auroc_comb_testnorm": 0.55220506,
+    "auroc_hamming": 0.44869104,
+    "auroc_jaccard": 0.44857406
+  },
+  {
+    "model": "nesy",
+    "variant": "main",
+    "seed": 2,
+    "auroc_mahal": 0.49079504,
+    "tpr5": 0.006517896597437031,
+    "auroc_energy": 0.7092726,
+    "auroc_comb": 0.70438296,
+    "auroc_comb_testnorm": 0.70475806,
+    "auroc_hamming": 0.4908,
+    "auroc_jaccard": 0.5
+  },
+  {
+    "model": "nesy",
+    "variant": "main",
+    "seed": 3,
+    "auroc_mahal": 0.49911708000000005,
+    "tpr5": 0.004971277065841803,
+    "auroc_energy": 0.5138161600000001,
+    "auroc_comb": 0.52853372,
+    "auroc_comb_testnorm": 0.52927406,
+    "auroc_hamming": 0.49430584,
+    "auroc_jaccard": 0.49447620000000003
+  },
+  {
+    "model": "nesy",
+    "variant": "main",
+    "seed": 4,
+    "auroc_mahal": 0.4883879,
+    "tpr5": 0.009058771542200618,
+    "auroc_energy": 0.59762608,
+    "auroc_comb": 0.58794048,
+    "auroc_comb_testnorm": 0.58767372,
+    "auroc_hamming": 0.48460674,
+    "auroc_jaccard": 0.47851988
+  },
+  {
+    "model": "rule_only",
+    "variant": "main",
+    "seed": 0,
+    "auroc_mahal": 0.46006630000000004,
+    "tpr5": 0.007954043305346884,
+    "auroc_energy": 0.39420762,
+    "auroc_comb": 0.39288226,
+    "auroc_comb_testnorm": 0.39285117999999997,
+    "auroc_hamming": 0.4600133,
+    "auroc_jaccard": 0.46002194
+  },
+  {
+    "model": "rule_only",
+    "variant": "main",
+    "seed": 1,
+    "auroc_mahal": 0.35639066,
+    "tpr5": 0.020437472381794077,
+    "auroc_energy": 0.4216419,
+    "auroc_comb": 0.41430511999999997,
+    "auroc_comb_testnorm": 0.41481940000000006,
+    "auroc_hamming": 0.44988306,
+    "auroc_jaccard": 0.44882768
+  },
+  {
+    "model": "rule_only",
+    "variant": "main",
+    "seed": 2,
+    "auroc_mahal": 0.44835672000000004,
+    "tpr5": 0.016681396376491384,
+    "auroc_energy": 0.52416138,
+    "auroc_comb": 0.51618946,
+    "auroc_comb_testnorm": 0.51619926,
+    "auroc_hamming": 0.44843888000000004,
+    "auroc_jaccard": 0.44839564000000004
+  },
+  {
+    "model": "rule_only",
+    "variant": "main",
+    "seed": 3,
+    "auroc_mahal": 0.46720294,
+    "tpr5": 0.0410958904109589,
+    "auroc_energy": 0.4708552,
+    "auroc_comb": 0.5041223,
+    "auroc_comb_testnorm": 0.50319154,
+    "auroc_hamming": 0.4537449,
+    "auroc_jaccard": 0.45357626
+  },
+  {
+    "model": "rule_only",
+    "variant": "main",
+    "seed": 4,
+    "auroc_mahal": 0.45733088,
+    "tpr5": 0.009721608484312859,
+    "auroc_energy": 0.49750695999999994,
+    "auroc_comb": 0.49707031999999995,
+    "auroc_comb_testnorm": 0.49706308,
+    "auroc_hamming": 0.45740302,
+    "auroc_jaccard": 0.45740196
+  }
+]

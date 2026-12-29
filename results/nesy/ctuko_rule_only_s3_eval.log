@@ -1,0 +1,68 @@
+
+============================================================
+  NeSy-NIDS Evaluation - ctuko  model=rule_only
+============================================================
+
+Loading checkpoint: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctuko_rule_only_s3.pt
+Loading data...
+
+  Known val samples: 13800   train: 64400   test_known: 13800
+  Unknown (OOD) samples: 10000
+
+Computing metrics...
+
+============================================================
+  Results - CTUKO  rule_only  seed=3
+============================================================
+  Known F1 (weighted)    : 0.5658  (test_known: 0.5644)
+  OOD AUROC (Mahal)       : 0.8788
+  OOD AUROC (Energy)      : 0.4167
+  OOD AUROC (Comb-Avg)    : 0.5566
+  OOD AUROC (Comb-Max)    : 0.5374
+  OOD AUROC (Comb-Ada)    : 0.5566  (w_s=0.50, w_e=0.50)
+  TPR @ 5% FPR (Mahal)    : 0.4418
+  TPR @ 5% FPR (Comb-Avg) : 0.4530
+  Threshold tau           : 0.3091
+  Unk rejection rate      : 45.3%
+  Known rejection rate    : 3.6%
+  Mean rule crispness    : 1.0000  (soft, within 0.1: 0.9688)
+
+------------------------------------------------------------
+  Rule Analysis (k=10.0)
+------------------------------------------------------------
+
+  Rule                              Crisp   DAcc(hi)   DAcc(lo)
+  --------------------------------------------------------------
+  ddos_high_rate                    1.000    -0.0043    +0.0000
+  cc_heartbeat_beaconing            1.000    -0.1793    -0.1619
+  benign_single_probe               1.000    -0.0693    -0.0001
+  okiru_low_rate                    1.000    -0.1216    -0.0075
+  asymmetric_flood                  1.000    +0.0001    -0.1228
+  persistent_connection             1.000    -0.0982    +0.0001
+  incomplete_handshake              1.000    -0.1890    -0.2203
+  ddos_short_burst                  1.000    -0.0046    +0.0000
+
+  Rule class selectivity (mean activation per class at k=10.0):
+  Rule                                Benign  C&C-HeartB        DDoS       Okiru
+  --------------------------------------------------------------------------------
+  ddos_high_rate                       0.000       0.001       0.701       0.214
+  cc_heartbeat_beaconing               0.268       0.870       0.213       0.000
+  benign_single_probe                  0.864       0.445       0.192       0.784
+  okiru_low_rate                       0.998       0.998       0.237       0.786
+  asymmetric_flood                     0.135       0.551       0.807       0.216
+  persistent_connection                0.134       0.388       0.076       0.000
+  incomplete_handshake                 0.266       0.870       0.005       0.002
+  ddos_short_burst                     0.000       0.001       0.701       0.214
+
+  Learned thresholds:
+    ddos_high_rate                : feat[10]gttheta=1000.000
+    cc_heartbeat_beaconing        : feat[6]gttheta=0.541, feat[6]lttheta=9.307, feat[10]gttheta=-0.951, feat[10]lttheta=6.385
+    benign_single_probe           : feat[9]lttheta=1.560, feat[10]lttheta=100.000
+    okiru_low_rate                : feat[10]lttheta=500.000, feat[23]lttheta=3.441
+    asymmetric_flood              : feat[8]lttheta=1.078, feat[9]gttheta=1.637
+    persistent_connection         : feat[23]gttheta=2.661
+    incomplete_handshake          : feat[21]gttheta=2.021, feat[29]lttheta=1.545
+    ddos_short_burst              : feat[10]gttheta=1000.000, feat[23]lttheta=0.490
+
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctuko_rule_only_s3_eval.json
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctuko_rule_only_s3_selectivity.json

@@ -1,0 +1,175 @@
+[ctup_s_jul18] MLPBaseline    orig rej  64.2% rec 0.64/0.88 | rand10 rej   5.0% rec 0.18/0.18 | rand2 rej   4.6% rec 0.18/0.18
+[ctup_s_jul18] JointCBM_g0    orig rej  52.5% rec 0.60/0.62 | rand10 rej   5.0% rec 0.23/0.23 | rand2 rej   5.4% rec 0.23/0.23
+[ctup_s_jul18] JointCBM_g0.1  orig rej  40.4% rec 0.58/0.57 | rand10 rej   5.1% rec 0.28/0.27 | rand2 rej   5.5% rec 0.29/0.27
+[ctup_s_jul18] JointCBM_g0.5  orig rej  55.5% rec 0.66/0.61 | rand10 rej   5.0% rec 0.39/0.22 | rand2 rej   5.3% rec 0.39/0.22
+[ctup_s_jul18] JointCBM_g1.0  orig rej  56.5% rec 0.66/0.59 | rand10 rej   5.0% rec 0.23/0.18 | rand2 rej   5.1% rec 0.23/0.19
+[ctup_s_jul18] SequentialCBM  orig rej   3.1% rec 0.51/0.42 | rand10 rej   5.2% rec 0.70/0.55 | rand2 rej   6.5% rec 0.70/0.55
+[ctup_s_jul18] HybridCBM      orig rej  28.9% rec 0.43/0.30 | rand10 rej   5.0% rec 0.04/0.02 | rand2 rej   4.8% rec 0.04/0.02
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctup_s_jul18] PostHocCBM     orig rej  29.3% rec 0.56/0.50 | rand10 rej   5.0% rec 0.06/0.05 | rand2 rej   5.2% rec 0.06/0.05
+[ctup_s_jul18] NeSy           orig rej   6.9% rec 0.70/0.80 | rand10 rej   5.1% rec 0.67/0.78 | rand2 rej   6.3% rec 0.69/0.79
+[ctup_s_jul18] NeSy_a0.1      orig rej   7.3% rec 0.67/0.81 | rand10 rej   5.1% rec 0.57/0.66 | rand2 rej   6.4% rec 0.64/0.73
+[ctup_s_jul18] RuleOnly       orig rej  13.1% rec 0.58/0.74 | rand10 rej   5.3% rec 0.42/0.55 | rand2 rej   6.0% rec 0.48/0.62
+[ctup_s_jul18] DT             orig rej  46.8% rec 0.49/0.67 | rand10 rej   5.3% rec 0.32/0.58 | rand2 rej   5.6% rec 0.32/0.58
+[ctup_s_jul18] RF             orig rej  16.2% rec 0.65/0.74 | rand10 rej   5.0% rec 0.57/0.69 | rand2 rej   4.6% rec 0.57/0.69
+[ctup_s_sep18] MLPBaseline    orig rej 100.0% rec 0.72/0.86 | rand10 rej   4.9% rec 0.18/0.28 | rand2 rej   5.4% rec 0.19/0.29
+[ctup_s_sep18] JointCBM_g0    orig rej  84.5% rec 0.63/0.78 | rand10 rej   4.9% rec 0.18/0.16 | rand2 rej   5.9% rec 0.18/0.17
+[ctup_s_sep18] JointCBM_g0.1  orig rej  86.8% rec 0.63/0.74 | rand10 rej   5.0% rec 0.13/0.10 | rand2 rej   5.3% rec 0.13/0.11
+[ctup_s_sep18] JointCBM_g0.5  orig rej  98.3% rec 0.66/0.79 | rand10 rej   4.8% rec 0.08/0.03 | rand2 rej   5.4% rec 0.09/0.04
+[ctup_s_sep18] JointCBM_g1.0  orig rej  97.5% rec 0.61/0.78 | rand10 rej   4.9% rec 0.14/0.26 | rand2 rej   5.4% rec 0.15/0.27
+[ctup_s_sep18] SequentialCBM  orig rej  94.1% rec 0.81/0.75 | rand10 rej   4.8% rec 0.04/0.07 | rand2 rej   5.1% rec 0.04/0.07
+[ctup_s_sep18] HybridCBM      orig rej  28.3% rec 0.39/0.25 | rand10 rej   5.1% rec 0.17/0.12 | rand2 rej   5.6% rec 0.17/0.12
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/home/ngari/miniconda3/envs/nids/lib/python3.10/site-packages/sklearn/linear_model/_logistic.py:473: ConvergenceWarning: lbfgs failed to converge after 200 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=200).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[ctup_s_sep18] PostHocCBM     orig rej  33.7% rec 0.56/0.39 | rand10 rej   5.1% rec 0.07/0.04 | rand2 rej   5.2% rec 0.08/0.04
+[ctup_s_sep18] NeSy           orig rej  85.3% rec 0.68/0.79 | rand10 rej   5.1% rec 0.00/0.00 | rand2 rej   6.7% rec 0.01/0.00
+[ctup_s_sep18] NeSy_a0.1      orig rej  85.3% rec 0.68/0.80 | rand10 rej   5.1% rec 0.00/0.00 | rand2 rej   6.7% rec 0.01/0.00
+[ctup_s_sep18] RuleOnly       orig rej  83.2% rec 0.67/0.79 | rand10 rej   5.1% rec 0.00/0.00 | rand2 rej   6.4% rec 0.00/0.00
+[ctup_s_sep18] DT             orig rej  15.5% rec 0.52/0.68 | rand10 rej   5.0% rec 0.40/0.61 | rand2 rej   5.7% rec 0.42/0.62
+[ctup_s_sep18] RF             orig rej  92.9% rec 0.71/0.79 | rand10 rej   4.8% rec 0.47/0.49 | rand2 rej   5.4% rec 0.48/0.51
+[ctup_s_dec18] MLPBaseline    orig rej  31.8% rec 0.77/0.92 per 0.29 | rand10 rej   5.1% rec 0.00/0.01 per 0.00 | rand2 rej   4.8% rec 0.00/0.01 per 0.00
+[ctup_s_dec18] JointCBM_g0    orig rej  41.2% rec 0.49/0.45 per 0.56 | rand10 rej   4.8% rec 0.15/0.15 per 0.08 | rand2 rej   6.0% rec 0.16/0.16 per 0.09
+[ctup_s_dec18] JointCBM_g0.1  orig rej  45.4% rec 0.53/0.46 per 0.60 | rand10 rej   4.8% rec 0.11/0.10 per 0.04 | rand2 rej   6.0% rec 0.12/0.11 per 0.05
+[ctup_s_dec18] JointCBM_g0.5  orig rej  45.3% rec 0.58/0.55 per 0.58 | rand10 rej   4.8% rec 0.10/0.12 per 0.08 | rand2 rej   5.9% rec 0.12/0.13 per 0.09
+[ctup_s_dec18] JointCBM_g1.0  orig rej  46.2% rec 0.56/0.50 per 0.60 | rand10 rej   5.1% rec 0.11/0.11 per 0.10 | rand2 rej   5.4% rec 0.12/0.12 per 0.11
+[ctup_s_dec18] SequentialCBM  orig rej  52.9% rec 0.63/0.51 per 0.81 | rand10 rej   5.0% rec 0.26/0.23 per 0.11 | rand2 rej   5.1% rec 0.26/0.23 per 0.10
+[ctup_s_dec18] HybridCBM      orig rej  48.8% rec 0.58/0.52 per 0.77 | rand10 rej   4.7% rec 0.28/0.30 per 0.18 | rand2 rej   5.0% rec 0.29/0.30 per 0.19
+[ctup_s_dec18] PostHocCBM     orig rej  48.5% rec 0.62/0.69 per 0.74 | rand10 rej   4.9% rec 0.19/0.29 per 0.07 | rand2 rej   5.3% rec 0.19/0.30 per 0.08
+[ctup_s_dec18] NeSy           orig rej  23.5% rec 0.71/0.82 per 0.27 | rand10 rej   4.9% rec 0.27/0.29 per 0.08 | rand2 rej   5.0% rec 0.28/0.31 per 0.09
+[ctup_s_dec18] NeSy_a0.1      orig rej  24.6% rec 0.72/0.83 per 0.27 | rand10 rej   5.0% rec 0.48/0.47 per 0.18 | rand2 rej   5.1% rec 0.48/0.47 per 0.18
+[ctup_s_dec18] RuleOnly       orig rej  25.5% rec 0.64/0.78 per 0.26 | rand10 rej   5.1% rec 0.07/0.08 per 0.05 | rand2 rej   5.2% rec 0.07/0.08 per 0.05
+[ctup_s_dec18] DT             orig rej  25.3% rec 0.65/0.79 per 0.28 | rand10 rej   5.3% rec 0.36/0.54 per 0.28 | rand2 rej   5.6% rec 0.36/0.54 per 0.28
+[ctup_s_dec18] RF             orig rej   5.2% rec 0.09/0.37 per 0.15 | rand10 rej   5.1% rec 0.16/0.40 per 0.19 | rand2 rej   5.8% rec 0.16/0.40 per 0.19
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/period_recalibrate_strict.json

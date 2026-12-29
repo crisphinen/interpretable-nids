@@ -1,0 +1,98 @@
+  Train: (175000, 39), Val: (37500, 39)
+  Features: 39, Classes: 5, Concepts: 8
+[cicr] skip cicr_CNN1D_s0.pt
+[cicr] skip cicr_CNN1D_s1.pt
+[cicr] skip cicr_CNN1D_s2.pt
+[cicr] skip cicr_CNN1D_s3.pt
+[cicr] skip cicr_CNN1D_s4.pt
+[cicr] skip cicr_LSTM_s0.pt
+[cicr] skip cicr_LSTM_s1.pt
+[cicr] skip cicr_LSTM_s2.pt
+[cicr] skip cicr_LSTM_s3.pt
+[cicr] skip cicr_LSTM_s4.pt
+[cicr] MLPBaseline s0: wF1 0.8180 acc 0.8196 mP 0.824 mR 0.820 mF1 0.818 | AUROC 0.8099 TPR tie 0.5258 (paper rule 0.5258) | at tau: rej 0.052 eqfam recall 0.519 | stored AUROC 0.8099 TPR 0.5258
+[cicr] MLPBaseline s1: wF1 0.8196 acc 0.8225 mP 0.831 mR 0.822 mF1 0.820 | AUROC 0.8084 TPR tie 0.5201 (paper rule 0.5201) | at tau: rej 0.051 eqfam recall 0.513 | stored AUROC 0.8084 TPR 0.5201
+[cicr] MLPBaseline s2: wF1 0.8187 acc 0.8213 mP 0.829 mR 0.821 mF1 0.819 | AUROC 0.8134 TPR tie 0.5571 (paper rule 0.5571) | at tau: rej 0.055 eqfam recall 0.550 | stored AUROC 0.8134 TPR 0.5571
+[cicr] MLPBaseline s3: wF1 0.8188 acc 0.8217 mP 0.832 mR 0.822 mF1 0.819 | AUROC 0.8091 TPR tie 0.5455 (paper rule 0.5455) | at tau: rej 0.051 eqfam recall 0.540 | stored AUROC 0.8091 TPR 0.5455
+[cicr] MLPBaseline s4: wF1 0.8179 acc 0.8204 mP 0.827 mR 0.820 mF1 0.818 | AUROC 0.7921 TPR tie 0.4313 (paper rule 0.4313) | at tau: rej 0.052 eqfam recall 0.435 | stored AUROC 0.7921 TPR 0.4313
+[cicr] MLPBaseline: auroc=0.807±0.007 tpr5_tie=0.516±0.044 tpr5_paper=0.516±0.044 accuracy=0.821±0.001 w_precision=0.829±0.003 w_recall=0.821±0.001 w_f1=0.819±0.001 m_precision=0.829±0.003 m_recall=0.821±0.001 m_f1=0.819±0.001 known_rej=0.052±0.001 eqfam_recall=0.511±0.040 pooled_recall=0.524±0.042 unknown_precision=0.994±0.000 macro_f1=0.267±0.019 eqfam_auroc=0.806±0.007
+[cicr] CNN1D       s0: wF1 0.8232 acc 0.8252 mP 0.831 mR 0.825 mF1 0.823 | AUROC 0.8044 TPR tie 0.5456 (paper rule 0.5456) | at tau: rej 0.047 eqfam recall 0.537
+[cicr] CNN1D       s1: wF1 0.8158 acc 0.8186 mP 0.828 mR 0.819 mF1 0.816 | AUROC 0.8136 TPR tie 0.5585 (paper rule 0.5585) | at tau: rej 0.050 eqfam recall 0.552
+[cicr] CNN1D       s2: wF1 0.8213 acc 0.8239 mP 0.837 mR 0.824 mF1 0.821 | AUROC 0.8142 TPR tie 0.5606 (paper rule 0.5606) | at tau: rej 0.051 eqfam recall 0.555
+[cicr] CNN1D       s3: wF1 0.8167 acc 0.8186 mP 0.827 mR 0.819 mF1 0.817 | AUROC 0.8170 TPR tie 0.5606 (paper rule 0.5606) | at tau: rej 0.048 eqfam recall 0.551
+[cicr] CNN1D       s4: wF1 0.8237 acc 0.8256 mP 0.833 mR 0.826 mF1 0.824 | AUROC 0.8076 TPR tie 0.5497 (paper rule 0.5497) | at tau: rej 0.049 eqfam recall 0.545
+[cicr] CNN1D: auroc=0.811±0.005 tpr5_tie=0.555±0.006 tpr5_paper=0.555±0.006 accuracy=0.822±0.003 w_precision=0.831±0.004 w_recall=0.822±0.003 w_f1=0.820±0.003 m_precision=0.831±0.004 m_recall=0.822±0.003 m_f1=0.820±0.003 known_rej=0.049±0.001 eqfam_recall=0.548±0.006 pooled_recall=0.560±0.006 unknown_precision=0.995±0.000 macro_f1=0.291±0.002 eqfam_auroc=0.810±0.005
+[cicr] LSTM        s0: wF1 0.8113 acc 0.8136 mP 0.819 mR 0.814 mF1 0.811 | AUROC 0.7959 TPR tie 0.4640 (paper rule 0.4640) | at tau: rej 0.056 eqfam recall 0.461
+[cicr] LSTM        s1: wF1 0.8134 acc 0.8152 mP 0.820 mR 0.815 mF1 0.813 | AUROC 0.8094 TPR tie 0.5390 (paper rule 0.5390) | at tau: rej 0.055 eqfam recall 0.534
+[cicr] LSTM        s2: wF1 0.8112 acc 0.8124 mP 0.814 mR 0.812 mF1 0.811 | AUROC 0.8120 TPR tie 0.4897 (paper rule 0.4897) | at tau: rej 0.057 eqfam recall 0.488
+[cicr] LSTM        s3: wF1 0.8139 acc 0.8157 mP 0.817 mR 0.816 mF1 0.814 | AUROC 0.8118 TPR tie 0.5118 (paper rule 0.5118) | at tau: rej 0.055 eqfam recall 0.508
+[cicr] LSTM        s4: wF1 0.8175 acc 0.8198 mP 0.825 mR 0.820 mF1 0.818 | AUROC 0.8029 TPR tie 0.5013 (paper rule 0.5013) | at tau: rej 0.056 eqfam recall 0.497
+[cicr] LSTM: auroc=0.806±0.006 tpr5_tie=0.501±0.025 tpr5_paper=0.501±0.025 accuracy=0.815±0.003 w_precision=0.819±0.004 w_recall=0.815±0.003 w_f1=0.813±0.002 m_precision=0.819±0.004 m_recall=0.815±0.003 m_f1=0.813±0.002 known_rej=0.056±0.001 eqfam_recall=0.497±0.024 pooled_recall=0.510±0.026 unknown_precision=0.994±0.000 macro_f1=0.268±0.010 eqfam_auroc=0.803±0.007
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/conventional_cicr.json
+  Train: (175000, 23), Val: (37500, 23)
+  Features: 23, Classes: 5, Concepts: 8
+    [ton-CNN1D-s0] Epoch   1/50  loss=0.5711  val_f1=0.7228  patience=0/10
+    [ton-CNN1D-s0] Epoch  10/50  loss=0.3416  val_f1=0.4996  patience=8/10
+    [ton-CNN1D-s0] Early stop at epoch 12 (best epoch 2)
+[ton] trained CNN1D s0
+    [ton-CNN1D-s1] Epoch   1/50  loss=0.5712  val_f1=0.8336  patience=0/10
+    [ton-CNN1D-s1] Epoch  10/50  loss=0.3425  val_f1=0.4973  patience=9/10
+    [ton-CNN1D-s1] Early stop at epoch 11 (best epoch 1)
+[ton] trained CNN1D s1
+    [ton-CNN1D-s2] Epoch   1/50  loss=0.5742  val_f1=0.6929  patience=0/10
+    [ton-CNN1D-s2] Epoch  10/50  loss=0.3378  val_f1=0.5047  patience=9/10
+    [ton-CNN1D-s2] Early stop at epoch 11 (best epoch 1)
+[ton] trained CNN1D s2
+    [ton-CNN1D-s3] Epoch   1/50  loss=0.5655  val_f1=0.6758  patience=0/10
+    [ton-CNN1D-s3] Epoch  10/50  loss=0.3422  val_f1=0.5415  patience=8/10
+    [ton-CNN1D-s3] Early stop at epoch 12 (best epoch 2)
+[ton] trained CNN1D s3
+    [ton-CNN1D-s4] Epoch   1/50  loss=0.5847  val_f1=0.6867  patience=0/10
+    [ton-CNN1D-s4] Epoch  10/50  loss=0.3378  val_f1=0.4903  patience=8/10
+    [ton-CNN1D-s4] Early stop at epoch 12 (best epoch 2)
+[ton] trained CNN1D s4
+    [ton-LSTM-s0] Epoch   1/50  loss=1.1258  val_f1=0.6079  patience=0/10
+    [ton-LSTM-s0] Epoch  10/50  loss=0.5577  val_f1=0.7557  patience=0/10
+    [ton-LSTM-s0] Epoch  20/50  loss=0.5062  val_f1=0.6720  patience=4/10
+    [ton-LSTM-s0] Epoch  30/50  loss=0.4691  val_f1=0.7685  patience=6/10
+    [ton-LSTM-s0] Early stop at epoch 34 (best epoch 24)
+[ton] trained LSTM s0
+    [ton-LSTM-s1] Epoch   1/50  loss=1.0753  val_f1=0.5922  patience=0/10
+    [ton-LSTM-s1] Epoch  10/50  loss=0.5451  val_f1=0.7033  patience=7/10
+    [ton-LSTM-s1] Early stop at epoch 13 (best epoch 3)
+[ton] trained LSTM s1
+    [ton-LSTM-s2] Epoch   1/50  loss=1.0856  val_f1=0.5801  patience=0/10
+    [ton-LSTM-s2] Epoch  10/50  loss=0.5473  val_f1=0.6959  patience=2/10
+    [ton-LSTM-s2] Epoch  20/50  loss=0.4965  val_f1=0.7691  patience=1/10
+    [ton-LSTM-s2] Epoch  30/50  loss=0.4630  val_f1=0.7770  patience=7/10
+    [ton-LSTM-s2] Early stop at epoch 33 (best epoch 23)
+[ton] trained LSTM s2
+    [ton-LSTM-s3] Epoch   1/50  loss=1.0767  val_f1=0.4044  patience=0/10
+    [ton-LSTM-s3] Epoch  10/50  loss=0.5495  val_f1=0.7480  patience=3/10
+    [ton-LSTM-s3] Epoch  20/50  loss=0.4983  val_f1=0.6964  patience=4/10
+    [ton-LSTM-s3] Early stop at epoch 26 (best epoch 16)
+[ton] trained LSTM s3
+    [ton-LSTM-s4] Epoch   1/50  loss=1.1164  val_f1=0.6338  patience=0/10
+    [ton-LSTM-s4] Epoch  10/50  loss=0.5510  val_f1=0.6596  patience=3/10
+    [ton-LSTM-s4] Epoch  20/50  loss=0.4958  val_f1=0.7272  patience=2/10
+    [ton-LSTM-s4] Early stop at epoch 28 (best epoch 18)
+[ton] trained LSTM s4
+[ton] MLPBaseline s0: wF1 0.9059 acc 0.9066 mP 0.910 mR 0.907 mF1 0.906 | AUROC 0.5392 TPR tie 0.1335 (paper rule 0.1335) | at tau: rej 0.052 eqfam recall 0.158
+[ton] MLPBaseline s1: wF1 0.9050 acc 0.9060 mP 0.910 mR 0.906 mF1 0.905 | AUROC 0.5191 TPR tie 0.1428 (paper rule 0.1428) | at tau: rej 0.046 eqfam recall 0.169
+[ton] MLPBaseline s2: wF1 0.9097 acc 0.9099 mP 0.912 mR 0.910 mF1 0.910 | AUROC 0.5313 TPR tie 0.1385 (paper rule 0.1385) | at tau: rej 0.046 eqfam recall 0.165
+[ton] MLPBaseline s3: wF1 0.8350 acc 0.8348 mP 0.838 mR 0.835 mF1 0.835 | AUROC 0.5850 TPR tie 0.0520 (paper rule 0.0520) | at tau: rej 0.050 eqfam recall 0.083
+[ton] MLPBaseline s4: wF1 0.8263 acc 0.8269 mP 0.830 mR 0.827 mF1 0.826 | AUROC 0.5832 TPR tie 0.0467 (paper rule 0.0467) | at tau: rej 0.053 eqfam recall 0.077
+[ton] MLPBaseline: auroc=0.552±0.027 tpr5_tie=0.103±0.044 tpr5_paper=0.103±0.044 accuracy=0.877±0.038 w_precision=0.880±0.038 w_recall=0.877±0.038 w_f1=0.876±0.037 m_precision=0.880±0.038 m_recall=0.877±0.038 m_f1=0.876±0.037 known_rej=0.049±0.003 eqfam_recall=0.130±0.041 pooled_recall=0.093±0.043 unknown_precision=0.795±0.098 macro_f1=0.439±0.050 eqfam_auroc=0.595±0.023
+[ton] CNN1D       s0: wF1 0.7792 acc 0.7856 mP 0.825 mR 0.786 mF1 0.779 | AUROC 0.5975 TPR tie 0.0865 (paper rule 0.0865) | at tau: rej 0.053 eqfam recall 0.115
+[ton] CNN1D       s1: wF1 0.8310 acc 0.8333 mP 0.861 mR 0.833 mF1 0.831 | AUROC 0.6352 TPR tie 0.1802 (paper rule 0.1802) | at tau: rej 0.053 eqfam recall 0.174
+[ton] CNN1D       s2: wF1 0.6951 acc 0.6924 mP 0.728 mR 0.692 mF1 0.695 | AUROC 0.5910 TPR tie 0.0702 (paper rule 0.0702) | at tau: rej 0.050 eqfam recall 0.105
+[ton] CNN1D       s3: wF1 0.8359 acc 0.8393 mP 0.870 mR 0.839 mF1 0.836 | AUROC 0.6215 TPR tie 0.1655 (paper rule 0.1655) | at tau: rej 0.051 eqfam recall 0.196
+[ton] CNN1D       s4: wF1 0.7069 acc 0.7125 mP 0.784 mR 0.712 mF1 0.707 | AUROC 0.6292 TPR tie 0.0989 (paper rule 0.0989) | at tau: rej 0.052 eqfam recall 0.123
+[ton] CNN1D: auroc=0.615±0.018 tpr5_tie=0.120±0.044 tpr5_paper=0.120±0.044 accuracy=0.773±0.061 w_precision=0.814±0.052 w_recall=0.773±0.061 w_f1=0.770±0.060 m_precision=0.814±0.052 m_recall=0.773±0.061 m_f1=0.770±0.060 known_rej=0.052±0.001 eqfam_recall=0.143±0.036 pooled_recall=0.095±0.038 unknown_precision=0.807±0.062 macro_f1=0.417±0.062 eqfam_auroc=0.651±0.015
+[ton] LSTM        s0: wF1 0.7891 acc 0.7939 mP 0.819 mR 0.794 mF1 0.789 | AUROC 0.6554 TPR tie 0.1551 (paper rule 0.1551) | at tau: rej 0.047 eqfam recall 0.181
+[ton] LSTM        s1: wF1 0.7498 acc 0.7561 mP 0.803 mR 0.756 mF1 0.750 | AUROC 0.5381 TPR tie 0.0541 (paper rule 0.0541) | at tau: rej 0.053 eqfam recall 0.076
+[ton] LSTM        s2: wF1 0.7869 acc 0.7925 mP 0.818 mR 0.792 mF1 0.787 | AUROC 0.5516 TPR tie 0.0760 (paper rule 0.0760) | at tau: rej 0.048 eqfam recall 0.110
+[ton] LSTM        s3: wF1 0.7529 acc 0.7610 mP 0.793 mR 0.761 mF1 0.753 | AUROC 0.6210 TPR tie 0.1473 (paper rule 0.1473) | at tau: rej 0.048 eqfam recall 0.165
+[ton] LSTM        s4: wF1 0.7756 acc 0.7773 mP 0.793 mR 0.777 mF1 0.776 | AUROC 0.6320 TPR tie 0.2318 (paper rule 0.2318) | at tau: rej 0.046 eqfam recall 0.255
+[ton] LSTM: auroc=0.600±0.046 tpr5_tie=0.133±0.063 tpr5_paper=0.133±0.063 accuracy=0.776±0.016 w_precision=0.805±0.011 w_recall=0.776±0.016 w_f1=0.771±0.017 m_precision=0.805±0.011 m_recall=0.776±0.016 m_f1=0.771±0.017 known_rej=0.048±0.002 eqfam_recall=0.157±0.062 pooled_recall=0.118±0.066 unknown_precision=0.821±0.101 macro_f1=0.383±0.035 eqfam_auroc=0.632±0.041
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/conventional_ton.json

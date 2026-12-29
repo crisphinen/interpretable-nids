@@ -1,0 +1,50 @@
+[ctuk] MLPBaseline      AUROC full 0.875 drop_eval 0.879 drop_all 0.879 | TPR5 0.519 0.516 0.517 | check vs Table III 1.1e-03
+[ctuk] JointCBM_g0      AUROC full 0.823 drop_eval 0.831 drop_all 0.826 | TPR5 0.376 0.384 0.369 | check vs Table III 6.5e-04
+[ctuk] SequentialCBM    AUROC full 0.872 drop_eval 0.880 drop_all 0.875 | TPR5 0.552 0.562 0.392 | check vs Table III 2.2e-04
+[ctuk] HybridCBM        AUROC full 0.822 drop_eval 0.831 drop_all 0.830 | TPR5 0.461 0.463 0.417 | check vs Table III 2.0e-05
+[ctuk] NeSy             AUROC full 0.904 drop_eval 0.907 drop_all 0.906 | TPR5 0.535 0.541 0.543 | check vs Table III 0.0e+00
+[ctuk] NeSy_a0.1        AUROC full 0.909 drop_eval 0.912 drop_all 0.912 | TPR5 0.546 0.552 0.539 | check vs Table III 0.0e+00
+[ctuk] RuleOnly         AUROC full 0.870 drop_eval 0.873 drop_all 0.874 | TPR5 0.427 0.429 0.435 | check vs Table III 0.0e+00
+[ctuk] DirectPredicates AUROC full 0.890 drop_eval 0.900 drop_all 0.903 | TPR5 0.352 0.354 0.452 | check vs Table III 0.0e+00
+[ctuk] FixedRules       AUROC full 0.921 drop_eval 0.923 drop_all 0.924 | TPR5 0.631 0.641 0.641 | check vs Table III 0.0e+00
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/join_sensitivity.json
+[ctuk_r1] MLPBaseline      AUROC full 0.882 drop_eval 0.888 drop_all 0.882 | TPR5 0.517 0.516 0.516 | check vs Table III 9.4e-04
+[ctuk_r1] JointCBM_g0      AUROC full 0.799 drop_eval 0.811 drop_all 0.814 | TPR5 0.255 0.263 0.260 | check vs Table III 2.7e-04
+[ctuk_r1] SequentialCBM    AUROC full 0.896 drop_eval 0.905 drop_all 0.899 | TPR5 0.615 0.628 0.417 | check vs Table III 2.0e-04
+[ctuk_r1] HybridCBM        AUROC full 0.834 drop_eval 0.847 drop_all 0.852 | TPR5 0.453 0.455 0.420 | check vs Table III 7.3e-05
+[ctuk_r1] NeSy             AUROC full 0.900 drop_eval 0.904 drop_all 0.903 | TPR5 0.533 0.544 0.542 | check vs Table III 0.0e+00
+[ctuk_r1] NeSy_a0.1        AUROC full 0.894 drop_eval 0.897 drop_all 0.898 | TPR5 0.486 0.491 0.489 | check vs Table III 0.0e+00
+[ctuk_r1] RuleOnly         AUROC full 0.873 drop_eval 0.877 drop_all 0.877 | TPR5 0.438 0.439 0.439 | check vs Table III 0.0e+00
+[ctuk_r1] DirectPredicates AUROC full 0.887 drop_eval 0.900 drop_all 0.904 | TPR5 0.358 0.360 0.454 | check vs Table III 0.0e+00
+[ctuk_r1] FixedRules       AUROC full 0.924 drop_eval 0.926 drop_all 0.927 | TPR5 0.676 0.697 0.697 | check vs Table III 0.0e+00
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/join_sensitivity.json
+[ctuk_r2] MLPBaseline      AUROC full 0.874 drop_eval 0.879 drop_all 0.880 | TPR5 0.497 0.496 0.496 | check vs Table III 2.9e-03
+[ctuk_r2] JointCBM_g0      AUROC full 0.817 drop_eval 0.824 drop_all 0.824 | TPR5 0.340 0.343 0.366 | check vs Table III 6.9e-05
+[ctuk_r2] SequentialCBM    AUROC full 0.898 drop_eval 0.905 drop_all 0.900 | TPR5 0.606 0.611 0.433 | check vs Table III 3.3e-04
+[ctuk_r2] HybridCBM        AUROC full 0.830 drop_eval 0.839 drop_all 0.840 | TPR5 0.426 0.429 0.420 | check vs Table III 5.0e-05
+[ctuk_r2] NeSy             AUROC full 0.894 drop_eval 0.895 drop_all 0.894 | TPR5 0.499 0.502 0.506 | check vs Table III 0.0e+00
+[ctuk_r2] NeSy_a0.1        AUROC full 0.904 drop_eval 0.906 drop_all 0.906 | TPR5 0.514 0.517 0.540 | check vs Table III 0.0e+00
+[ctuk_r2] RuleOnly         AUROC full 0.872 drop_eval 0.874 drop_all 0.874 | TPR5 0.427 0.428 0.434 | check vs Table III 0.0e+00
+[ctuk_r2] DirectPredicates AUROC full 0.894 drop_eval 0.900 drop_all 0.903 | TPR5 0.355 0.356 0.449 | check vs Table III 0.0e+00
+[ctuk_r2] FixedRules       AUROC full 0.925 drop_eval 0.926 drop_all 0.926 | TPR5 0.680 0.688 0.688 | check vs Table III 0.0e+00
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/join_sensitivity.json
+[ctuk_r3] MLPBaseline      AUROC full 0.870 drop_eval 0.874 drop_all 0.875 | TPR5 0.512 0.510 0.512 | check vs Table III 1.5e-03
+[ctuk_r3] JointCBM_g0      AUROC full 0.802 drop_eval 0.813 drop_all 0.806 | TPR5 0.288 0.295 0.297 | check vs Table III 3.4e-05
+[ctuk_r3] SequentialCBM    AUROC full 0.887 drop_eval 0.894 drop_all 0.890 | TPR5 0.618 0.628 0.449 | check vs Table III 9.1e-05
+[ctuk_r3] HybridCBM        AUROC full 0.856 drop_eval 0.866 drop_all 0.864 | TPR5 0.491 0.498 0.470 | check vs Table III 1.9e-04
+[ctuk_r3] NeSy             AUROC full 0.906 drop_eval 0.908 drop_all 0.909 | TPR5 0.577 0.589 0.575 | check vs Table III 0.0e+00
+[ctuk_r3] NeSy_a0.1        AUROC full 0.889 drop_eval 0.891 drop_all 0.889 | TPR5 0.501 0.508 0.507 | check vs Table III 0.0e+00
+[ctuk_r3] RuleOnly         AUROC full 0.868 drop_eval 0.870 drop_all 0.871 | TPR5 0.436 0.437 0.437 | check vs Table III 0.0e+00
+[ctuk_r3] DirectPredicates AUROC full 0.888 drop_eval 0.895 drop_all 0.897 | TPR5 0.361 0.362 0.453 | check vs Table III 0.0e+00
+[ctuk_r3] FixedRules       AUROC full 0.920 drop_eval 0.921 drop_all 0.921 | TPR5 0.673 0.694 0.694 | check vs Table III 0.0e+00
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/join_sensitivity.json
+[ctuk_r4] MLPBaseline      AUROC full 0.875 drop_eval 0.879 drop_all 0.878 | TPR5 0.513 0.511 0.511 | check vs Table III 4.4e-04
+[ctuk_r4] JointCBM_g0      AUROC full 0.790 drop_eval 0.800 drop_all 0.800 | TPR5 0.273 0.316 0.269 | check vs Table III 4.5e-05
+[ctuk_r4] SequentialCBM    AUROC full 0.736 drop_eval 0.745 drop_all 0.766 | TPR5 0.197 0.378 0.196 | check vs Table III 5.3e-04
+[ctuk_r4] HybridCBM        AUROC full 0.749 drop_eval 0.760 drop_all 0.757 | TPR5 0.289 0.346 0.312 | check vs Table III 5.2e-05
+[ctuk_r4] NeSy             AUROC full 0.904 drop_eval 0.906 drop_all 0.906 | TPR5 0.523 0.526 0.516 | check vs Table III 0.0e+00
+[ctuk_r4] NeSy_a0.1        AUROC full 0.896 drop_eval 0.898 drop_all 0.898 | TPR5 0.514 0.517 0.510 | check vs Table III 0.0e+00
+[ctuk_r4] RuleOnly         AUROC full 0.871 drop_eval 0.873 drop_all 0.873 | TPR5 0.433 0.434 0.434 | check vs Table III 0.0e+00
+[ctuk_r4] DirectPredicates AUROC full 0.886 drop_eval 0.898 drop_all 0.901 | TPR5 0.413 0.447 0.451 | check vs Table III 0.0e+00
+[ctuk_r4] FixedRules       AUROC full 0.924 drop_eval 0.925 drop_all 0.925 | TPR5 0.710 0.712 0.712 | check vs Table III 0.0e+00
+wrote /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/round2/join_sensitivity.json

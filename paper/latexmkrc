@@ -1,0 +1,9 @@
+# Overleaf: compile the other document first, so its section and table numbers are found.
+add_cus_dep('tex', 'aux', 0, 'external_aux');
+sub external_aux {
+    return 0 if $_[0] eq $root_filename;
+    # Two passes of plain pdflatex. It does not call latexmk, so the paper and
+    # supplement can cite each other without looping.
+    for (1 .. 2) { system("pdflatex -interaction=batchmode \"$_[0]\""); }
+    return (-e "$_[0].aux") ? 0 : 1;
+}

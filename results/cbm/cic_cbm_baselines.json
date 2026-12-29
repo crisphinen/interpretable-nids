@@ -1,0 +1,50 @@
+{
+  "DecisionTree": {
+    "test_f1": 0.814981351258469,
+    "ood_auroc": 0.80102124,
+    "tpr_at_5pct_fpr": 0.5458,
+    "depth": 15,
+    "n_leaves": 3204,
+    "top10_features": [
+      "syn_flag_number",
+      "number",
+      "https",
+      "std",
+      "fin_count",
+      "rate",
+      "max",
+      "time_to_live",
+      "iat",
+      "rst_count"
+    ],
+    "top10_importances": [
+      0.3423594775960702,
+      0.3334649601779868,
+      0.08494799129490123,
+      0.05128650735739293,
+      0.02323924172123549,
+      0.02072297164873628,
+      0.020038520801059403,
+      0.01932816414396511,
+      0.018953138164701882,
+      0.010161804216384204
+    ]
+  },
+  "PostHocCBM": {
+    "test_f1": 0.7174954709768594,
+    "ood_auroc": 0.63612612,
+    "tpr_at_5pct_fpr": 0.085,
+    "mean_concept_accuracy": 0.9826433333333333,
+    "concept_accuracies": {
+      "is_high_rate": 0.9874133333333334,
+      "is_syn_flood": 0.9995733333333333,
+      "is_udp_dominant": 0.9904,
+      "is_short_connection": 0.9389333333333333,
+      "is_large_payload": 0.9866933333333333,
+      "is_port_scan": 0.9986666666666667,
+      "is_high_variance": 0.9877333333333334,
+      "is_persistent": 0.9717333333333333
+    },
+    "note": "Post-hoc CBM: linear probes on frozen MLPBaseline embeddings. Concept accuracy reflects how well a frozen representation separates human-defined concepts vs JointCBM's end-to-end training."
+  }
+}

@@ -1,0 +1,32 @@
+[ctud_h195] train nesy la=0 seed=0
+[ctud_h195] done  nesy la=0 seed=0
+[ctud_h195] train nesy la=0.1 seed=0
+[ctud_h195] done  nesy la=0.1 seed=0
+[ctud_h195] train rule_only la=0 seed=0
+[ctud_h195] done  rule_only la=0 seed=0
+[ctud_h195] train nesy la=0 seed=1
+[ctud_h195] done  nesy la=0 seed=1
+[ctud_h195] train nesy la=0.1 seed=1
+[ctud_h195] done  nesy la=0.1 seed=1
+[ctud_h195] train rule_only la=0 seed=1
+[ctud_h195] done  rule_only la=0 seed=1
+[ctud_h195] train nesy la=0 seed=2
+[ctud_h195] done  nesy la=0 seed=2
+[ctud_h195] train nesy la=0.1 seed=2
+[ctud_h195] done  nesy la=0.1 seed=2
+[ctud_h195] train rule_only la=0 seed=2
+[ctud_h195] done  rule_only la=0 seed=2
+[ctud_h195] train nesy la=0 seed=3
+[ctud_h195] done  nesy la=0 seed=3
+[ctud_h195] train nesy la=0.1 seed=3
+[ctud_h195] done  nesy la=0.1 seed=3
+[ctud_h195] train rule_only la=0 seed=3
+[ctud_h195] done  rule_only la=0 seed=3
+[ctud_h195] train nesy la=0 seed=4
+[ctud_h195] done  nesy la=0 seed=4
+[ctud_h195] train nesy la=0.1 seed=4
+[ctud_h195] done  nesy la=0.1 seed=4
+[ctud_h195] train rule_only la=0 seed=4
+[ctud_h195] done  rule_only la=0 seed=4
+KFS CONTROL (NeSy) COMPLETE
+[ctud_h195] nesy COMPLETE

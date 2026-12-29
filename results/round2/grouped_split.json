@@ -1,0 +1,207 @@
+{
+  "partition_sizes": {
+    "train": 64400,
+    "val": 13800,
+    "test": 13800
+  },
+  "unknown_flows": 32344,
+  "per_partition": {
+    "train": {
+      "Benign": {
+        "flows": 16100,
+        "distinct_vectors": 13898,
+        "largest_vector_share": 0.055031055900621115,
+        "share_in_multiclass_vectors": 0.0004968944099378882
+      },
+      "C&C-HeartBeat": {
+        "flows": 16100,
+        "distinct_vectors": 13611,
+        "largest_vector_share": 0.0016149068322981366,
+        "share_in_multiclass_vectors": 0.0
+      },
+      "DDoS": {
+        "flows": 16100,
+        "distinct_vectors": 7209,
+        "largest_vector_share": 0.3250310559006211,
+        "share_in_multiclass_vectors": 0.5438509316770186
+      },
+      "Okiru": {
+        "flows": 16100,
+        "distinct_vectors": 856,
+        "largest_vector_share": 0.5415527950310559,
+        "share_in_multiclass_vectors": 0.9498136645962733
+      },
+      "_all": {
+        "distinct_vectors": 35519,
+        "share_in_multiclass_vectors": 0.3735403726708075
+      }
+    },
+    "val": {
+      "Benign": {
+        "flows": 3450,
+        "distinct_vectors": 206,
+        "largest_vector_share": 0.9402898550724638,
+        "share_in_multiclass_vectors": 0.0
+      },
+      "C&C-HeartBeat": {
+        "flows": 3450,
+        "distinct_vectors": 2902,
+        "largest_vector_share": 0.0052173913043478265,
+        "share_in_multiclass_vectors": 0.0
+      },
+      "DDoS": {
+        "flows": 3450,
+        "distinct_vectors": 474,
+        "largest_vector_share": 0.6446376811594203,
+        "share_in_multiclass_vectors": 0.8657971014492754
+      },
+      "Okiru": {
+        "flows": 3450,
+        "distinct_vectors": 44,
+        "largest_vector_share": 0.7286956521739131,
+        "share_in_multiclass_vectors": 0.9904347826086957
+      },
+      "_all": {
+        "distinct_vectors": 3615,
+        "share_in_multiclass_vectors": 0.46405797101449275
+      }
+    },
+    "test": {
+      "Benign": {
+        "flows": 3450,
+        "distinct_vectors": 1524,
+        "largest_vector_share": 0.5342028985507247,
+        "share_in_multiclass_vectors": 0.5342028985507247
+      },
+      "C&C-HeartBeat": {
+        "flows": 3450,
+        "distinct_vectors": 2352,
+        "largest_vector_share": 0.21217391304347827,
+        "share_in_multiclass_vectors": 0.0
+      },
+      "DDoS": {
+        "flows": 3450,
+        "distinct_vectors": 353,
+        "largest_vector_share": 0.7014492753623188,
+        "share_in_multiclass_vectors": 0.7034782608695652
+      },
+      "Okiru": {
+        "flows": 3450,
+        "distinct_vectors": 7,
+        "largest_vector_share": 0.8976811594202898,
+        "share_in_multiclass_vectors": 0.998840579710145
+      },
+      "_all": {
+        "distinct_vectors": 4233,
+        "share_in_multiclass_vectors": 0.5591304347826087
+      }
+    }
+  },
+  "residual_overlap": {
+    "model_inputs": {
+      "val": 0.0,
+      "test": 0.0,
+      "val_test": 0.0
+    },
+    "nesy_inputs": {
+      "val": 0.0,
+      "test": 0.0,
+      "val_test": 0.0
+    }
+  },
+  "unknown_overlap_with_known_train": {
+    "all": 0.027083848627256987,
+    "per_family": {
+      "C&C": {
+        "n": 21995,
+        "share": 0.03982723346215049
+      },
+      "Attack": {
+        "n": 9398,
+        "share": 0.0
+      },
+      "C&C-HeartBeat-Attack": {
+        "n": 834,
+        "share": 0.0
+      },
+      "C&C-FileDownload": {
+        "n": 53,
+        "share": 0.0
+      },
+      "C&C-Torii": {
+        "n": 30,
+        "share": 0.0
+      },
+      "C&C-Mirai": {
+        "n": 2,
+        "share": 0.0
+      },
+      "C&C-HeartBeat-FileDownload": {
+        "n": 11,
+        "share": 0.0
+      },
+      "FileDownload": {
+        "n": 18,
+        "share": 0.0
+      },
+      "Okiru-Attack": {
+        "n": 3,
+        "share": 0.0
+      }
+    }
+  },
+  "dataset": "ctug",
+  "pool_per_class": 1000000,
+  "pool_class_flows": {
+    "Benign": 1000000,
+    "DDoS": 1000000,
+    "Okiru": 1000000,
+    "C&C-HeartBeat": 33537
+  },
+  "iterations": [
+    {
+      "grouping_columns": 57,
+      "groups_in_pool": 407743,
+      "pool_flow_share": {
+        "train": 0.21902386554045658,
+        "val": 0.34532296787545363,
+        "test": 0.4356531665840898
+      },
+      "selected": [
+        "Telnet",
+        "Max",
+        "Magnitude",
+        "AVG",
+        "Min",
+        "Tot_sum",
+        "Number",
+        "Rate",
+        "Srate",
+        "syn_count",
+        "IAT",
+        "orig_pkt_rate",
+        "Time_To_Live",
+        "orig_byte_rate",
+        "cwr_flag_number",
+        "fin_count",
+        "orig_ip_bytes",
+        "psh_flag_number",
+        "fin_flag_number",
+        "rst_count",
+        "ack_count",
+        "rst_flag_number",
+        "ack_flag_number",
+        "duration",
+        "UDP",
+        "orig_pkts",
+        "Protocol_Type",
+        "is_tunnel",
+        "syn_flag_number",
+        "resp_pkts",
+        "resp_ip_bytes",
+        "direction",
+        "byte_ratio"
+      ]
+    }
+  ]
+}

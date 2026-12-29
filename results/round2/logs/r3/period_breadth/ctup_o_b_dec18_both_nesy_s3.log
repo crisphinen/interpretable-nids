@@ -1,0 +1,21 @@
+
+============================================================
+  NeSy-NIDS Training
+  dataset=ctup_o_b_dec18_both  model=nesy  seed=3  device=cuda:1
+  lambda_sparse=0.0  lambda_alpha=0.0
+============================================================
+
+Loading data...
+  Train: (19033, 33), Val: (4079, 33)
+  Classes: 4, Rules: 8
+  Parameters: 13,313
+  [nesy_ctup_o_b_dec18_both_s3] Epoch   1/60  k=1.3  loss=0.9208  val_f1=0.8271  patience=0/12  alpha=0.490
+  [nesy_ctup_o_b_dec18_both_s3] Epoch  10/60  k=4.0  loss=0.2970  val_f1=0.8378  patience=0/12  alpha=0.453
+  [nesy_ctup_o_b_dec18_both_s3] Epoch  20/60  k=7.0  loss=0.2713  val_f1=0.8384  patience=0/12  alpha=0.454
+  [nesy_ctup_o_b_dec18_both_s3] Epoch  30/60  k=10.0  loss=0.2557  val_f1=0.8588  patience=2/12  alpha=0.479
+  [nesy_ctup_o_b_dec18_both_s3] Epoch  40/60  k=10.0  loss=0.2372  val_f1=0.8595  patience=5/12  alpha=0.523
+  [nesy_ctup_o_b_dec18_both_s3] Epoch  50/60  k=10.0  loss=0.2216  val_f1=0.8587  patience=9/12  alpha=0.574
+  [nesy_ctup_o_b_dec18_both_s3] Epoch  60/60  k=10.0  loss=0.2121  val_f1=0.8642  patience=7/12  alpha=0.621
+
+  Best val F1: 0.8648
+  Saved: /mnt/4tbnvme/Ngari/projects/interpretable-nids/results/nesy/ctup_o_b_dec18_both_nesy_s3.pt
