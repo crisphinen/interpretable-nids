@@ -205,6 +205,7 @@ $PY -m cbm.run_multiseed --dataset ctuk_zv --seeds 5 --device cuda:0 \
 $PY -m round2.openset_all --datasets ctuk_zv --device cpu --save-scores
 $PY -m round2.concept_fidelity --datasets ctuk_zv --device cuda:0
 $PY -m round2.cross_corpus --device cuda:0                                     # train on one corpus, test on the other
+$PY -m round2.ton_s1_share                                                     # established connections among is_incomplete_handshake flows (Table II note)
 # fidelity and explanations (Section IV-E, Table XI)
 $PY -m round2.nesy_influence --datasets ctuk cicr --device cuda:0
 $PY -m round2.explain_flows --datasets ctuk cicr ton --device cpu

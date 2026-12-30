@@ -159,7 +159,7 @@ is temporally bimodal: a high-rate flood capture (September 2018, median Rate
 ${\approx}9.3{\times}10^{5}$\,pps) and near-zero-rate captures (December 2018 onward, median Rate
 ${<}1$), so the split trains on one regime and tests on the other, and every model scores F1 $0.00$
 on DDoS on every seed; with the main 31-feature list only two JointCBM $\gamma{=}0.5$ seeds keep DDoS
-(F1 $0.65$), so the cause is the label, not feature selection. Three other JointCBM runs ($\gamma{\ge}0.5$) collapse with that list (four-class F1 $0.34$--$0.39$). Four-class F1 falls from $0.933$ to
+(F1 $0.65$), so the loss comes from the label rather than the feature list. Three other JointCBM runs ($\gamma{\ge}0.5$) collapse with that list (four-class F1 $0.34$--$0.39$). Four-class F1 falls from $0.933$ to
 $0.646$--$0.648$ for every model but SequentialCBM (C\&C-HeartBeat also falls, from $0.998$ to about
 $0.79$), a temporal-generalisation cost rather than an interpretability one. On the three coherent
 families the JointCBM variants, HybridCBM and NeSy-NIDS match the MLP (Coh-3 $0.862$--$0.863$) while
@@ -240,9 +240,10 @@ $0.149$--$0.227$ on address .111. Main split for reference: F1 $0.566$--$0.933$,
 \end{table}
 
 Known-class classification fails for every model (Table~\ref{tab:device}). The held-out addresses' class traffic differs
-from the other addresses': two Benign and no DDoS test flows of .198, and one test flow of .111, have an
-exact same-class duplicate in training (Section~\ref{sec:device2}), and .198's $3{,}450$ Benign test
-flows are three distinct feature vectors. With the re-selected features every MLP, CBM and NeSy-NIDS
+from the other addresses'. Exact same-class duplicates in training vary by address and class. On .198, $26\%$ of the known
+test flows have one. Nearly all of these are Okiru ($99.9\%$ of its flows), whereas only one Benign flow (two at four decimals)
+and no DDoS flow has one. The share is $32\%$ on .108, and on .111 a single flow has one. The $3{,}450$ Benign test
+flows of .198 are three distinct feature vectors. With the re-selected features every MLP, CBM and NeSy-NIDS
 run scores F1 $0.00$ on .198's Benign (which the MLP labels Okiru) and on one more class, fixing
 weighted F1 at $0.417$, and below $0.03$ on .111's DDoS and Okiru (which the MLP labels
 C\&C-HeartBeat). AUROC then no longer isolates novel attack types: on .111 it is below $0.5$ in all
@@ -287,7 +288,7 @@ main 31-feature CTU list. TON\_IoT main split, models of this table: F1 $0.704$-
 
 On TON\_IoT the largest losses are on normal and password (address .30, MLP: normal $0.68$ vs.\
 $0.91$, password $0.59$ vs.\ $0.79$); address .31 matches the main split. The share of known test
-flows with an exact same-class training duplicate (features rounded to four decimals) is $0.84$ on
+flows that match a same-class training flow at four decimals is $0.84$ on
 the CTU and $0.88$ on the TON\_IoT main split, $0.42$, $0.00$ and $0.41$ on CTU addresses .198, .111
 and .108, and $0.74$ and $0.77$ on TON\_IoT addresses .30 and .31.
 
@@ -503,15 +504,12 @@ known class on the known-class validation split for the seed-0 model, the same d
 Fig.~\ref{fig:ruleactiv}. On CTU-IoT-23, several rules fire selectively but not deterministically
 (\texttt{cc\_\allowbreak heartbeat\_\allowbreak beaconing} at $0.78$ and \texttt{incomplete\_\allowbreak handshake} at
 $0.87$ on C\&C-HeartBeat, \texttt{asymmetric\_flood} at $0.81$ on DDoS and $0.13$ on Benign,
-\texttt{ddos\_high\_rate} at $0.70$ on DDoS and $0.21$ on Okiru), leaving within-class variance for Mahalanobis to work with; others fire across several classes
+\texttt{ddos\_high\_rate} at $0.70$ on DDoS and $0.21$ on Okiru). Others fire across several classes
 (\texttt{okiru\_low\_rate}: $0.79$ on Okiru but $0.87$ on Benign and $0.61$ on C\&C-HeartBeat). On CIC-IoT-2023 firing is
 near-deterministic (\texttt{syn\_\allowbreak flood\_\allowbreak ddos} at $1.00$ on DDoS-SYN,
-\texttt{benign\_low\_rate} at $0.97$ on Benign but also $0.91$ on Mirai), within-class variance is close to
-zero, and Mahalanobis has little to separate on (AUROC $0.647$). These two activation
-regimes coincide with the observed CTU-versus-CIC difference in Mahalanobis AUROC, but,
-as the main paper establishes, known-class activation geometry does not by itself govern
-detectability, so we report the pattern as descriptive, not causal
-(Fig.~\ref{fig:ruleactiv}).
+\texttt{benign\_low\_rate} at $0.97$ on Benign but also $0.91$ on Mirai), and within-class variance is close to
+zero. The main paper finds no consistent link between known-class geometry and AUROC. We therefore report
+this difference as descriptive only (Fig.~\ref{fig:ruleactiv}).
 
 \begin{figure}[t]
   \centering
@@ -519,9 +517,8 @@ detectability, so we report the pattern as descriptive, not causal
   \includegraphics[width=0.8\linewidth]{figures/rule_selectivity1_cic.pdf}
   \caption{Mean binarised rule activation, from \eqref{M-eq:binarise} in the main article, per known class on the
   known-class validation split (seed-0 model), CTU-IoT-23 (top) and CIC-IoT-2023 (bottom).
-  CTU rules fire selectively, leaving within-class variance for the Mahalanobis scorer; CIC
-  rules fire near-deterministically, so there is little to separate on. The pattern is
-  descriptive, not causal (Fig.~\ref{fig:confounding}).}
+  CTU rules fire selectively and CIC rules near-deterministically. The difference is
+  descriptive and does not explain the AUROC gap (Fig.~\ref{fig:confounding}).}
   \label{fig:ruleactiv}
 \end{figure}
 
@@ -684,10 +681,14 @@ forest drops are restored (\texttt{06\_\allowbreak make\_kfs\_\allowbreak splits
 \textbf{Per-split selection.} The same selection is re-run separately for each other CTU
 experiment: on the alternative known set's training rows, the earliest 70\% of the temporal split
 and each leave-one-family-out fold's reduced known set, so no held-out family or test-period flow
-informs its features. The alternative split draws its own class-balanced sample, the temporal split
+informs its features. The alternative split draws its own sample, the temporal split
 reorders the main split's sample by time, and the leave-one-family-out folds reuse the main split's
 rows; for the alternative and temporal splits, the main 31-feature list on the same rows is a
 control, and the accuracy, scorer and $\gamma$ conclusions hold under both, apart from three collapsed JointCBM runs (Section~\ref{sec:temporal}).
+
+\textbf{Alternative known sets.} The alternative CTU split exchanges C\&C-HeartBeat for C\&C. The alternative CIC split replaces DDoS-SYN\_Flood and Mirai-greeth\_flood with DDoS-ICMP\_Flood and Mirai-udpplain, respectively. The CIC concept thresholds are $z$-scores of the main split's scaler. The alternative CIC split and the CIC leave-one-family-out folds therefore keep that scaler, which was fitted on flows of the families they hold out. Likewise, the 31-feature control on the alternative CTU split uses a list selected with C\&C-HeartBeat known.
+
+\textbf{Class sizes.} Unless stated otherwise, splits use the main class sizes where enough flows exist. The alternative CTU split has $15{,}396$ C\&C training flows instead of $16{,}100$. With .198 or Dec 2018 held out, $14{,}699$ and $10{,}352$ C\&C-HeartBeat training flows remain. Some held-out hosts have fewer flows or classes in their test sets.
 
 \section{NeSy-NIDS Rule Bank and Initial Thresholds}
 \label{sec:rulebank}
@@ -808,9 +809,9 @@ straight-through estimator is not used in training.
 \section{Scorer Settings}
 \label{sec:scorers}
 Table~\ref{tab:scorers} lists how each OOD score is computed. Every setting was fixed in advance
-(the ODIN and $k$NN values are taken from prior work) and none was chosen using the held-out
+(the ODIN and $k$NN values follow main references [37] and [38]) and none was chosen using the held-out
 families; scorers are fitted on training vectors, and the combined score is normalised with
-known validation scores, so no test flow enters any scorer. Main Table~\ref{M-tab:scorer_arch} compares two scorers across architectures. Main Table~\ref{M-tab:ood_baselines} compares five post-hoc detectors on the MLP, and Table~\ref{tab:scorer} compares scorers on NeSy-NIDS.
+known validation scores, so no test flow enters any scorer. The TPR at exactly 5\% FPR refits the scorer on a second random draw of $20{,}000$ training vectors, separate from the AUROC's. Main Table~\ref{M-tab:scorer_arch} compares two scorers across architectures. Main Table~\ref{M-tab:ood_baselines} compares five post-hoc detectors on the MLP, and Table~\ref{tab:scorer} compares scorers on NeSy-NIDS.
 The 1D-CNN (kernel 3, max pooling, dense 128 and 64 units) and LSTM (dropout 0.1) of main Section~\ref{M-sec:eval} read the normalised features as a sequence.
 
 \begin{table}[h]
@@ -973,7 +974,7 @@ $1.7$--$2.6\%$ on CTU. Only differences below $0.025$ change direction. It is ev
 up to $3{,}000$ flows per held-out family, all families merged into one unknown class (9 on CTU, 29
 on CIC; main Table~\ref{M-tab:openset_agg}).
 
-The known rejection rate is close to target ($4.6$--$5.8\%$), and the coefficient of variation of $\tau$ across seeds is at most $0.11$ (CTU), $0.22$ (CIC) and $0.51$ (TON\_IoT). Table~\ref{tab:openset_all} gives the main models on the three corpora. Open-set macro-F1 is $0.46$--$0.81$ on CTU-IoT-23 and $0.13$--$0.29$ on CIC-IoT-2023, largely a prevalence effect. For NeSy-NIDS on CIC-IoT-2023 (Table~\ref{tab:confusion}, seed 0), $18.5\%$ of the $84{,}514$ unknown flows exceed $\tau$ under the strict rule ($19.3\%$ with tied flows counted at their rejection probability). The rest are absorbed into known classes, which they outnumber about $17{:}1$, so known-class precision collapses (Benign $\approx0.07$). Reweighting the same matrix to equal known and unknown totals, with all conditional rates unchanged, raises macro-F1 from $\approx0.14$ to $\approx0.51$, an arithmetic check rather than a better model. We therefore base the detection claim on the prevalence-free per-family AUROC (Table~\ref{tab:openset_perfam}).
+The known rejection rate is close to target ($4.6$--$5.8\%$), and the coefficient of variation of $\tau$ across seeds is at most $0.11$ (CTU), $0.22$ (CIC) and $0.51$ (TON\_IoT). Table~\ref{tab:openset_all} gives all trained models on the three corpora. On CTU-IoT-23, SequentialCBM, Post-hoc CBM and the rule-only model classify nearly every Benign flow as an attack, so they raise alarms on over $99\%$ of them. Open-set macro-F1 is $0.46$--$0.81$ on CTU-IoT-23 and $0.13$--$0.29$ on CIC-IoT-2023, largely a prevalence effect. For NeSy-NIDS on CIC-IoT-2023 (Table~\ref{tab:confusion}, seed 0), $18.5\%$ of the $84{,}514$ unknown flows exceed $\tau$ under the strict rule ($19.3\%$ with tied flows counted at their rejection probability). The rest are absorbed into known classes, which they outnumber about $17{:}1$, so known-class precision collapses (Benign $\approx0.07$). Reweighting the same matrix to equal known and unknown totals, with all conditional rates unchanged, raises macro-F1 from $\approx0.14$ to $\approx0.51$, an arithmetic check rather than a better model. We therefore base the detection claim on the prevalence-free per-family AUROC (Table~\ref{tab:openset_perfam}).
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1008,35 +1009,37 @@ below chance (CIC Mirai-greip\_flood $0.15$, DDoS-UDP\_Fragmentation $0.24$), is
 injection, scan and web families ($0.58$--$0.71$, recall ${\le}0.22$), and differs between the two
 models.
 
-\begin{table}[!htb]
+\begin{table*}[!t]
 \centering\footnotesize
-\caption{MLP, Concept, Rule and Tree Models at $\tau$}
+\caption{Trained Models at $\tau$}
 \label{tab:openset_all}
-\setlength{\tabcolsep}{2pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{l*{3}{cccc}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{l*{3}{ccccc}}
 \toprule
-& \multicolumn{4}{c}{CTU-IoT-23} & \multicolumn{4}{c}{CIC-IoT-2023} & \multicolumn{4}{c}{TON\_IoT} \\
-\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
-Model & Rej. & OS-F1 & AUROC & Rec. & Rej. & OS-F1 & AUROC & Rec. & Rej. & OS-F1 & AUROC & Rec. \\
+& \multicolumn{5}{c}{CTU-IoT-23} & \multicolumn{5}{c}{CIC-IoT-2023} & \multicolumn{5}{c}{TON\_IoT} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}
+Model & Rej. & Alarm & OS-F1 & AUROC & Rec. & Rej. & Alarm & OS-F1 & AUROC & Rec. & Rej. & Alarm & OS-F1 & AUROC & Rec. \\
 \midrule
-MLP                   & 5.6 & .762 & .948 & .88 & 5.2 & .267 & .806 & .51 & 4.9 & .439 & .595 & .13 \\
-JointCBM $\gamma{=}0$   & 5.3 & .652 & .818 & .51 & 5.2 & .198 & .722 & .36 & 4.7 & .416 & .653 & .06 \\
-JointCBM $\gamma{=}0.1$ & 5.3 & .640 & .748 & .40 & 5.3 & .195 & .706 & .35 & 4.9 & .415 & .656 & .05 \\
-JointCBM $\gamma{=}0.5$ & 5.5 & .692 & .785 & .43 & 5.3 & .189 & .706 & .33 & 4.8 & .419 & .664 & .05 \\
-JointCBM $\gamma{=}1.0$ & 5.6 & .705 & .706 & .44 & 5.2 & .198 & .703 & .36 & 4.7 & .400 & .660 & .02 \\
-SequentialCBM         & 5.8 & .489 & .746 & .49 & 5.0 & .135 & .673 & .16 & 4.9 & .298 & .615 & .02 \\
-HybridCBM             & 5.7 & .646 & .664 & .35 & 5.2 & .131 & .676 & .16 & 4.8 & .418 & .626 & .02 \\
-Post-hoc CBM          & 5.6 & .464 & .750 & .35 & 5.3 & .151 & .663 & .21 & 4.6 & .336 & .625 & .03 \\
-NeSy-NIDS             & 5.5 & .797 & .962 & .84 & 5.0 & .148 & .641 & .21 & 5.0 & .452 & .509 & .08 \\
-NeSy ($\alpha$-reg)   & 5.4 & .805 & .962 & .83 & 5.1 & .145 & .667 & .20 & -- & -- & -- & -- \\
-Rule-only             & 5.3 & .488 & .942 & .77 & 5.0 & .142 & .662 & .18 & 4.8 & .153 & .451 & .04 \\
-DT                    & 4.9 & .657 & .848 & .60 & 4.9 & .289 & .808 & .54 & 5.5 & .464 & .685 & .19 \\
-RF                    & 4.7 & .788 & .858 & .74 & 4.8 & .145 & .704 & .18 & 5.0 & .623 & .874 & .46 \\
+MLP                   & 5.6 & 6.7 & .762 & .948 & .88 & 5.2 & 24.6 & .267 & .806 & .51 & 4.9 & 22.1 & .439 & .595 & .13 \\
+1D-CNN                & 5.2 & 6.3 & .786 & .927 & .80 & 4.9 & 27.6 & .291 & .810 & .55 & 5.2 & 59.1 & .417 & .651 & .14 \\
+LSTM                  & 5.0 & 6.3 & .785 & .924 & .80 & 5.6 & 27.7 & .268 & .803 & .50 & 4.8 & 25.5 & .383 & .632 & .16 \\
+JointCBM $\gamma{=}0$ & 5.3 & 5.4 & .652 & .818 & .51 & 5.2 & 24.0 & .198 & .722 & .36 & 4.7 & 26.7 & .416 & .653 & .06 \\
+JointCBM $\gamma{=}0.1$ & 5.3 & 4.7 & .640 & .748 & .40 & 5.3 & 24.2 & .195 & .706 & .35 & 4.9 & 25.1 & .415 & .656 & .05 \\
+JointCBM $\gamma{=}0.5$ & 5.5 & 5.7 & .692 & .785 & .43 & 5.3 & 24.6 & .189 & .706 & .33 & 4.8 & 28.8 & .419 & .664 & .05 \\
+JointCBM $\gamma{=}1.0$ & 5.6 & 4.8 & .705 & .706 & .44 & 5.2 & 24.5 & .198 & .703 & .36 & 4.7 & 28.2 & .400 & .660 & .02 \\
+SequentialCBM         & 5.8 & 100.0 & .489 & .746 & .49 & 5.0 & 43.9 & .135 & .673 & .16 & 4.9 & 55.1 & .298 & .615 & .02 \\
+HybridCBM             & 5.7 & 4.6 & .646 & .664 & .35 & 5.2 & 25.6 & .131 & .676 & .16 & 4.8 & 28.5 & .418 & .626 & .02 \\
+Post-hoc CBM          & 5.6 & 100.0 & .464 & .750 & .35 & 5.3 & 43.5 & .151 & .663 & .21 & 4.6 & 41.7 & .336 & .625 & .03 \\
+NeSy-NIDS             & 5.5 & 4.6 & .797 & .962 & .84 & 5.0 & 25.4 & .148 & .641 & .21 & 5.0 & 25.0 & .452 & .509 & .08 \\
+NeSy ($\alpha$-reg)   & 5.4 & 4.6 & .805 & .962 & .83 & 5.1 & 24.2 & .145 & .667 & .20 & -- & -- & -- & -- & -- \\
+Rule-only             & 5.3 & 99.9 & .488 & .942 & .77 & 5.0 & 28.2 & .142 & .662 & .18 & 4.8 & 92.6 & .153 & .451 & .04 \\
+DT                    & 4.9 & 4.4 & .657 & .848 & .60 & 4.9 & 26.5 & .289 & .808 & .54 & 5.5 & 20.8 & .464 & .685 & .19 \\
+RF                    & 4.7 & 4.3 & .788 & .858 & .74 & 4.8 & 29.5 & .145 & .704 & .18 & 5.0 & 12.8 & .623 & .874 & .46 \\
 \bottomrule
-\end{tabular}}
-\tabnote{Tie-aware, mean over five seeds (DT one). Rej.: known test flows rejected (\%). OS-F1: open-set macro-F1. AUROC and recall are averaged over unknown families with equal weight. NeSy ($\alpha$-reg) was not run on TON\_IoT.}
-\end{table}
+\end{tabular}
+\tabnote{Tie-aware, mean over five seeds (DT one). Rej.: known test flows rejected (\%). Alarm: benign test flows rejected or classified as a known attack (\%). OS-F1: open-set macro-F1. AUROC and recall are averaged over unknown families with equal weight. NeSy ($\alpha$-reg) was not run on TON\_IoT.}
+\end{table*}
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1157,7 +1160,7 @@ $\lambda{=}1.0$ & 0.703 (.013) & 0.704 (.005) & 0.700 (.007) & 0.8184 & 0.975 \\
 row is the JointCBM rows of main Table~\ref{M-tab:main}.}
 \end{table}
 
-\textbf{Alignment test.} The test in main Section~\ref{M-sec:patterns} pools the $\gamma$ values and excludes two collapsed CTU runs, so its AUROC differs from Table~\ref{tab:lambdagamma}. The exclusion is retrospective, on known-test F1. With all runs, CTU AUROC rises to $0.845$, not $0.843$.
+\textbf{Alignment test.} The test in main Section~\ref{M-sec:patterns} uses the capped pool at $\tau$ and averages over $\gamma\in\{0,0.5,1.0\}$, so its AUROC differs from Table~\ref{tab:lambdagamma}. It leaves out two CTU runs at $\lambda{=}1.0$ whose known-test F1 fell more than $0.05$ below the best run. The exclusion is retrospective. With both runs, CTU pooled AUROC at $\lambda{=}1.0$ is $0.845$, not $0.843$. Differences pair runs by $\gamma$ and seed ($13$ CTU and $15$ CIC pairs). Their intervals come from $10{,}000$ bootstrap resamples of these pairs, with the families held fixed. The recall comparison needs at least $20$ matching and $20$ mismatching flows. Three CTU runs at $\lambda{=}0.1$ have too few matching flows and are left out.
 
 \section{Label Conflicts}
 \label{sec:prf}
@@ -1172,18 +1175,18 @@ $0.880$--$0.898/\allowbreak 0.884$--$0.900/\allowbreak 0.879$--$0.898$, Sequenti
 \label{sec:period_supp}
 
 \textbf{Construction.} Main Section~\ref{M-sec:datasets} defines the three recording periods.
-Each fold draws its class-balanced training and validation sample from all known flows outside the
-held-out period. Recordings outside all three periods supply $26\%$, $37\%$ and $40\%$ of it (Jul, Sep, Dec 2018). With Dec 2018 held out, only $12.6$k C\&C-HeartBeat flows
-remain for training and validation. Features are re-selected on each fold's training rows (34, 33 and 35 features). A control uses the main split's 31-feature list on the same samples.
+Each fold draws its training and validation sample from all known flows outside the
+held-out period, with the main class sizes where enough flows exist. Recordings outside all three periods supply $26\%$, $37\%$ and $40\%$ of it (Jul, Sep, Dec 2018). With Dec 2018 held out, only $12.6$k C\&C-HeartBeat flows
+remain for training and validation, against $19.6$k for each other class. Features are re-selected on each fold's training rows (34, 33 and 35 features). A control uses the main split's 31-feature list on the same samples.
 
 \textbf{Results.} Main Table~\ref{M-tab:period} gives the main models before and after adaptation, and Table~\ref{tab:period_full} all models tested (main Section~\ref{M-sec:period}).
 The main-list control gives the same picture, with weighted F1 $0.12$--$0.70$
 for the neural models and known rejection $3$--$100\%$. Its largest changes are DT F1 on Jul 2018 ($0.85\to0.54$) and JointCBM's Dec 2018 AUROC ($0.78\to0.58$). 
 \textbf{Resetting $\tau$.} Resetting $\tau$ on 2\% instead of 10\% of the held-out period's known
 flows changes equal-family recall by at most $0.12$ (MLP on Sep 2018, $0.23$ against $0.11$). Known rejection then stays at $4.5$--$6.5\%$. With $\tau$ reset on 10\%, recall of the
-$6{,}805$ in-period unknown flows (mostly C\&C) is $0.02$--$0.28$.
+$6{,}805$ in-period unknown flows (mostly C\&C) is $0.02$--$0.28$ across all evaluated configurations, including the trees.
 
-\textbf{Remedies.} Refitting the scorer with true labels changes mean equal-family recall by at most $0.05$. Final-layer retraining raises SequentialCBM's mean weighted F1 from $0.35$ to $0.47$. Retraining the RF on the same flows gives $0.89$.  Training on both other periods (class sizes fixed) and the main feature list gives MLP weighted F1 $0.57$, $0.33$ and $0.42$ on the Jul, Sep and Dec 2018 folds. Main Section~\ref{M-sec:period}'s $0.39$ uses pooled flows and re-selected features. One period gives $0.12$--$0.55$, $0.23$--$0.49$ and $0.12$--$0.40$.
+\textbf{Remedies.} For the refit and retraining remedies, half of the local sample is used for fitting and the other half sets $\tau$. Final-layer retraining fits the last layer on the fitting half plus an equal number of original training flows. For NeSy-NIDS, this is the output layer of the neural branch. The scorer is then refitted on the fitting half with true labels. The RF is refitted on its training flows plus the fitting half. Refitting the scorer with true instead of predicted labels changes mean equal-family recall by at most $0.05$. Final-layer retraining raises SequentialCBM's mean weighted F1 from $0.35$ to $0.47$. The refitted RF reaches $0.89$. Training on both other periods (class sizes fixed) and the main feature list gives MLP weighted F1 $0.57$, $0.33$ and $0.42$ on the Jul, Sep and Dec 2018 folds. Main Section~\ref{M-sec:period}'s $0.39$ uses pooled flows and re-selected features. One period gives $0.12$--$0.55$, $0.23$--$0.49$ and $0.12$--$0.40$.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -1219,7 +1222,7 @@ RF                      & .67 & 11 & .83 & .74 & .60 & 92 & .44 & .77 & .65 & 24
 
 The eight TON\_IoT concepts (main Table~\ref{M-tab:concepts}) read only Zeek connection fields:
 duration, packets in each direction, connection state and service. CTU-IoT-23 flows are Zeek
-connection records with the same fields, so the same definitions and thresholds apply. A missing duration counts as 0 on both, as in the TON\_IoT release. CIC-IoT-2023 computes same-named features over packet windows (the median inter-arrival time is $1.8$\,s for CTU C\&C-HeartBeat flows but about $1$\,ms across CIC-IoT-2023), so it is excluded. We retrained every CBM on CTU-IoT-23 with the shared vocabulary (five seeds, Table~\ref{tab:shared_vocab}). Three shared concepts barely vary on CTU,
+connection records with the same fields, so the same definitions and thresholds apply. A missing duration counts as 0 on both, as in the TON\_IoT release. The concept \textit{is\_incomplete\_handshake} includes state S1, which Zeek gives to connections established but not terminated. On TON\_IoT, S1 accounts for $18\%$ of the known test flows this concept flags and for $74\%$ of the flagged DDoS flows. Without S1, the vocabulary ceiling there would be $0.726$ instead of $0.723$. CIC-IoT-2023 computes same-named features over packet windows (the median inter-arrival time is $1.8$\,s for CTU C\&C-HeartBeat flows but about $1$\,ms across CIC-IoT-2023), so it is excluded. We retrained every CBM on CTU-IoT-23 with the shared vocabulary (five seeds, Table~\ref{tab:shared_vocab}). Three shared concepts barely vary on CTU,
 where $89\%$ of known test flows are unanswered SYNs (\textit{is\_incomplete\_handshake} ${\approx}1$,
 \textit{is\_responsive} and \textit{is\_web\_service} ${\approx}0$).
 
@@ -1237,7 +1240,7 @@ Vocabulary ceiling, accuracy & $0.664$ & $0.559$ & $0.723$ \\
 JointCBM / HybridCBM F1 & $0.933$ / $0.933$ & $0.933$ / $0.933$ & $0.887$ / $0.897$ \\
 SequentialCBM / Post-hoc CBM F1 & $0.567$ / $0.576$ & $0.476$ / $0.491$ & $0.704$ / $0.741$ \\
 JointCBM F1, declared concepts & $0.457$ & $0.365$ & $0.503$ \\
-Changed by declared concepts, Seq.\ / Hybrid & $0.1\%$ / $0\%$ & $0.1\%$ / $0\%$ & $14\%$ / $0.9\%$ \\
+SequentialCBM / HybridCBM, changed & $0.1\%$ / $0\%$ & $0.1\%$ / $0\%$ & $14\%$ / $0.9\%$ \\
 Eq.-fam AUROC & .948/.818/.664/.746 & .948/.923/.876/.847 & .595/.653/.626/.615 \\
 Eq.-fam recall at $\tau$ & .88/.51/.35/.49 & .88/.74/.66/.66 & .13/.06/.02/.02 \\
 JointCBM vs.\ bottleneck AUROC & $0.823$ vs.\ $0.561$ & $0.826$ vs.\ $0.561$ & $0.650$ vs.\ $0.544$ \\
@@ -1247,7 +1250,7 @@ F1 on the other corpus & -- & .32/.25/.25/.25 & .72/.57/.72/.33 \\
 Pattern lookup F1, own / other & -- & $0.95$ / $0.26$ & $0.92$ / $0.33$ \\
 \bottomrule
 \end{tabular}}
-\tabnote{Five seeds. Eq.-fam AUROC and recall at $\tau$ for MLP / JointCBM $\gamma{=}0$ / HybridCBM / SequentialCBM. Bottleneck: JointCBM against the same 8 units trained without concept labels (paper protocol). Lower rows (Section~\ref{sec:cross_corpus}, three seeds): F1 in the same model order, trained on the column's corpus and tested on the other.}
+\tabnote{Five seeds. Eq.-fam AUROC and recall at $\tau$ for MLP / JointCBM $\gamma{=}0$ / HybridCBM / SequentialCBM. Changed: share of predictions changed by declared concepts. Bottleneck: JointCBM against the same 8 units trained without concept labels (paper protocol). Lower rows (Section~\ref{sec:cross_corpus}, three seeds): F1 in the same model order, trained on the column's corpus and tested on the other.}
 \end{table}
 
 \textbf{Transfer between the two corpora.}\label{sec:cross_corpus} We trained each model on the benign and DDoS flows of one corpus and tested it on the other, using only the 28 connection fields both record (\texttt{round2/cross\_corpus.py}, three seeds).  NeSy-NIDS is excluded because its rules read features that TON\_IoT lacks.

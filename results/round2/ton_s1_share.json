@@ -1,0 +1,34 @@
+{
+  "n": 37500,
+  "concept_true": 0.3971733333333333,
+  "s1_share_of_positive": 0.18457096817510407,
+  "by_class": {
+    "normal": {
+      "concept_true": 0.4232,
+      "s1": 0.009866666666666666,
+      "s1_share_of_positive": 0.023314429741650915
+    },
+    "scanning": {
+      "concept_true": 0.9304,
+      "s1": 0.0014666666666666667,
+      "s1_share_of_positive": 0.0015763829177414732
+    },
+    "ddos": {
+      "concept_true": 0.44253333333333333,
+      "s1": 0.3288,
+      "s1_share_of_positive": 0.7429948779752937
+    },
+    "password": {
+      "concept_true": 0.14613333333333334,
+      "s1": 0.0010666666666666667,
+      "s1_share_of_positive": 0.0072992700729927005
+    },
+    "injection": {
+      "concept_true": 0.0436,
+      "s1": 0.025333333333333333,
+      "s1_share_of_positive": 0.581039755351682
+    }
+  },
+  "ceiling": 0.72304,
+  "ceiling_without_s1": 0.7260533333333333
+}

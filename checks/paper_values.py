@@ -162,15 +162,16 @@ def scorers():
 
 
 def openset():
+    alarms = LOAD(R2 / "benign_false_alarms.json")
     for ds in ("ctuk", "cicr", "ton"):
         models = dict(LOAD(R2 / f"openset_all_{ds}.json")["models"])
         models.update({m: LOAD(R2 / f"conventional_{ds}.json")["models"][m] for m in CONV})
         head(f"tab:openset_agg / tab:openset_all {ds} (tie-aware): known rej % (std) | macro-F1 (std) | eq-fam AUROC | "
-             "pooled recall | eq-fam recall")
+             "pooled recall | eq-fam recall | benign alarms %")
         for m, r in models.items():
             print(f"   {m:14s} {100 * r['known_rej'][0]:.1f} ({100 * r['known_rej'][1]:.1f}) | {r['macro_f1'][0]:.3f} "
                   f"({r['macro_f1'][1]:.3f}) | {r['eqfam_auroc'][0]:.3f} | {r['pooled_recall'][0]:.2f} | "
-                  f"{r['eqfam_recall'][0]:.2f}")
+                  f"{r['eqfam_recall'][0]:.2f} | {100 * alarms[ds][m]['total'][0]:.1f}")
         if ds == "ton":
             continue
         head(f"tab:openset_perfam {ds} (tie-aware): JointCBM AUROC rec | NeSy AUROC rec")
