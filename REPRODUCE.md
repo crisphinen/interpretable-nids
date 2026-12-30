@@ -159,14 +159,14 @@ for n in 1 2 3 4; do
   $PY 06_make_kfs_splits.py --sample-seed $n --tag _r$n                                      # data/ctuk_r1..r4
   $PY 04_make_splits_ciciot23.py --name cicr_r$n --order-by-rowid --sample-seed $n; done     # data/cicr_r1..r4
 PYTHON=$PY bash round2/run_resample_queue.sh cuda:0 ctuk_r1 ctuk_r2 ctuk_r3 ctuk_r4 cicr_r1 cicr_r2 cicr_r3 cicr_r4
-$PY -m round2.openset_all --datasets ctuk cicr ton --device cuda:0             # Table V, open-set rows
+$PY -m round2.openset_all --datasets ctuk cicr ton --device cuda:0             # Table VIII, open-set rows
 $PY -m round2.table1_tie --datasets ctuk cicr --device cpu                     # Table III TPR at exactly 5% FPR
 $PY -m round2.table1_tie --datasets ctuk_r1 ctuk_r2 ctuk_r3 ctuk_r4 cicr_r1 cicr_r2 cicr_r3 cicr_r4 --device cuda:0
 $PY -m round2.resample_summary                                                 # intervals over samples, seeds, families
 $PY -m round2.unknown_redraw --datasets ctuk cicr --device cpu                 # ten redraws of the unknown flows
-# conventional detectors (Table III and V rows 1D-CNN, LSTM)
+# conventional detectors (Table III and VIII rows 1D-CNN, LSTM)
 $PY -m round2.conventional_nids --datasets ctuk cicr ton --device cuda:0
-# held-out hosts and capture periods (Section IV-B and Table VIII; per-group values in the supplement)
+# held-out hosts and capture periods (Section IV-B and Table X; per-group values in the supplement)
 for h in 195 196 197; do $PY 06_make_kfs_splits.py --split device --holdout-host 192.168.1.$h --tag _h$h; done
 for p in jul18 sep18 dec18; do $PY 06_make_kfs_splits.py --split period --holdout-period $p; done   # data/ctup_*, data/ctup_o_*
 PYTHON=$PY bash round2/run_resample_queue.sh cuda:0 ctud_h195 ctud_h196 ctud_h197 ctup_jul18 ctup_sep18 ctup_dec18 ctup_o_jul18 ctup_o_sep18 ctup_o_dec18
@@ -175,8 +175,8 @@ $PY -m round2.openset_all --datasets ctud_h108 ctud_h111 ctud_h198 --device cpu 
 $PY -m round2.table1_tie --datasets ctud_h108 ctud_h111 ctud_h195 ctud_h196 ctud_h197 ctud_h198 ctup_jul18 ctup_sep18 ctup_dec18 --device cpu --lenient PostHocCBM
 $PY -m round2.period_holdout --device cpu
 $PY -m round2.period_pool_share                                               # share of the evaluated unknown pool from other captures
-$PY -m round2.period_recalibrate --device cpu                                  # Table VIII reset recall
-$PY -m round2.period_adapt --device cuda:0                                     # Table VIII refit recall, Own column
+$PY -m round2.period_recalibrate --device cpu                                  # Table X reset recall
+$PY -m round2.period_adapt --device cuda:0                                     # Table X refit recall, Own column
 breadth() {                                                                    # data/ctup_o_b_*: one or two training periods
   $PY 06_make_kfs_splits.py --split period --holdout-period $1 --train-periods $4 --class-n $2 --tag _b_$1_$3
   $PY -m cbm.run_multiseed --dataset ctup_o_b_$1_$3 --seeds 5 --device cuda:0 --variants MLPBaseline JointCBM_g0 SequentialCBM HybridCBM
@@ -196,7 +196,7 @@ $PY -m round2.period_adapt --strict --device cuda:0
 $PY -m round2.group_summary --strict
 # capture overlap of the main CTU split (Section IV-B)
 $PY round2/capture_overlap.py && $PY round2/capture_auroc_resample.py cpu
-# why unknown attacks are missed (Section IV-C, Table VII) and the alignment test
+# why unknown attacks are missed (Section IV-C, Table IX) and the alignment test
 $PY -m round2.concept_fidelity --datasets ctuk cicr ton --device cuda:0        # also the vocabulary ceiling
 $PY -m round2.alignment_mechanism --datasets ctuk cicr --device cuda:0
 # shared concept vocabulary and transfer between CTU-IoT-23 and TON_IoT (Section IV-D, supplement)
@@ -205,7 +205,7 @@ $PY -m cbm.run_multiseed --dataset ctuk_zv --seeds 5 --device cuda:0 \
 $PY -m round2.openset_all --datasets ctuk_zv --device cpu --save-scores
 $PY -m round2.concept_fidelity --datasets ctuk_zv --device cuda:0
 $PY -m round2.cross_corpus --device cuda:0                                     # train on one corpus, test on the other
-# fidelity and explanations (Section IV-E, Table IX)
+# fidelity and explanations (Section IV-E, Table XI)
 $PY -m round2.nesy_influence --datasets ctuk cicr --device cuda:0
 $PY -m round2.explain_flows --datasets ctuk cicr ton --device cpu
 $PY -m round2.label_conflicts --datasets ctuk cicr ton                        # label-conflict ceiling (Section IV-A)

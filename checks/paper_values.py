@@ -399,6 +399,9 @@ def period():
             ad = [refit[pre + p]["models"].get(m, {}).get("S_pred_0.1") for p in PERIODS]
             if all(ad):
                 line += " ; refit " + " ".join(f"{r['eqfam_recall']:.2f}" for r in ad) + f" | {ad[2]['period_recall']:.2f}"
+            hr = [refit[pre + p]["models"].get(m, {}).get("RF_refit_0.1" if m == "RF" else "H_0.1") for p in PERIODS]
+            if all(hr):                                  # final layer retrained (RF: forest refitted)
+                line += f" ; retrain mean F1 {np.mean([r['f1'] for r in hr]):.2f} | {hr[2]['period_recall']:.2f}"
             print(f"   {m:14s} {line}")
     pool = LOAD(R2 / "period_pool_share.json")
     print("   evaluated unknown pool from other captures: " + " ".join(f"{p} {100 * pool[p]['outside_share']:.0f}%" for p in PERIODS))
@@ -454,8 +457,55 @@ def shared_vocabulary():
             print(f"   {k:9s} {m:14s} {f('f1_in'):.2f} | {f('f1_cross'):.2f}{ad}")
 
 
+def untrained_controls():
+    head("tab:main, untrained rules and declared concepts (deterministic): F1  Acc  P | AUROC | TPR at exactly 5% FPR")
+    fc = LOAD(R2 / "fixed_controls.json")
+    for ds in ("ctuk", "cicr"):
+        for m, name in (("FixedRules", "Untrained rules"), ("DirectPredicates", "Declared concepts")):
+            v = fc[ds][m]
+            c = v["closed_set"]
+            print(f"   {ds:5s} {name:18s} {c['w_f1']:.3f} {c['accuracy']:.3f} {c['m_precision']:.3f} | "
+                  f"{v['auroc']:.3f} | {v['tpr5_tie']:.3f}")
+
+
+def grouped_splits():
+    head("tab:grouped: F1 main, G1, G2 | AUROC pooled, equal-family G1; G2 | known rej % G1, G2 | pooled recall G1, G2")
+    g = LOAD(R2 / "grouped_summary.json")                # round2/grouped_summary.py
+    tags, models = ("ctuk", "ctug", "ctug2"), ("MLPBaseline", "JointCBM_g0", "HybridCBM", "SequentialCBM", "NeSy",
+                                               "RuleOnly", "FixedRules")
+    f1 = lambda m: [g[t][m]["F1"][0] for t in tags]
+    au = lambda m: [g[t][m][k][0] for t in tags[1:] for k in ("AUROC", "eqfam_auroc")]
+    for m in models:
+        rej = [100 * g[t][m]["known_rej_5pct"][0] for t in tags[1:]]
+        rec = [g[t][m]["pooled_recall_5pct"][0] for t in tags[1:]]
+        print(f"   {m:14s}" + " ".join(f"{x:.3f}" for x in f1(m)) + " | " + " ".join(f"{x:.3f}" for x in au(m))
+              + " | " + " ".join(f"{x:.1f}" for x in rej) + " | " + " ".join(f"{x:.2f}" for x in rec))
+    for a, b in (("NeSy", "MLPBaseline"), ("FixedRules", "NeSy")):
+        print(f"   {a} - {b}: " + " ".join(f"{x - y:+.3f}" for x, y in zip(f1(a), f1(b))) + " | "
+              + " ".join(f"{x - y:+.3f}" for x, y in zip(au(a), au(b))))
+
+
+def table_ton():
+    head("tab:ton: F1 | pooled AUROC | equal-family AUROC | known rej % | equal-family recall")
+    os_ = LOAD(R2 / "openset_all_ton.json")["models"]
+    conv = LOAD(R2 / "conventional_ton.json")["models"]
+    fixed = LOAD(R2 / "fixed_controls.json")["ton"]["FixedRules"]
+    base = with_baselines("ton")
+    shared = LOAD(NESY / "shared_eval_ton.json")
+    pooled = {m: v[1] for m, v in base.items()}
+    for key, model in (("NeSy", "nesy"), ("RuleOnly", "rule_only")):
+        pooled[key] = np.mean([r["auroc_mahal"] for r in shared if r["model"] == model])
+    for m in ("MLPBaseline", "CNN1D", "LSTM", "JointCBM_g0", "SequentialCBM", "HybridCBM", "NeSy", "RuleOnly", "DT", "RF"):
+        rows = (conv if m in CONV else os_)[m]["rows"]
+        mean = lambda k: np.mean([r[k] for r in rows])
+        au = mean("auroc") if m in CONV else pooled[m]
+        print(f"   {m:14s} {mean('w_f1'):.3f} | {au:.3f} | {mean('eqfam_auroc'):.3f} | {100 * mean('known_rej'):.1f} | {mean('eqfam_recall'):.2f}")
+    o = fixed["openset"]
+    print(f"   {'UntrainedRules':14s} {fixed['closed_set']['w_f1']:.3f} | {fixed['auroc']:.3f} | {o['eqfam_auroc']:.3f} | {100 * o['known_rej']:.1f} | {o['eqfam_recall']:.2f}")
+
+
 if __name__ == "__main__":
-    for f in (protocol, table_main, splits, scorers, openset, fidelity, selectivity, geometry, transfer_and_selection,
-              revision_controls, device_followup, resamples, groups, period, patterns, concept_replacement, influence,
-              shared_vocabulary):
+    for f in (protocol, table_main, untrained_controls, grouped_splits, table_ton, splits, scorers, openset, fidelity,
+              selectivity, geometry, transfer_and_selection, revision_controls, device_followup, resamples,
+              groups, period, patterns, concept_replacement, influence, shared_vocabulary):
         f()
