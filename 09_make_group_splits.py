@@ -13,9 +13,9 @@
 # 4. within each partition, draw the main split's class sizes (16,100 / 3,450 / 3,450 per class) at random.
 # 5. categorical vocabularies and the random-forest feature selection (06_make_kfs_splits.py, 99% cumulative
 #    importance) use the grouped training rows only.
-# 6. the key uses every candidate column. On this pool the selected columns alone give exactly the same
-#    groups (the dropped columns never separate two flows), so no model input (MLP/CBM list, or the NeSy-NIDS
-#    list, which adds columns) crosses partitions. The audit checks this on the saved parquets.
+# 6. the key uses every candidate column. The selected columns alone would merge 4 of the 407,743 groups of
+#    the default pool, so the audit checks on the saved parquets that no model input (MLP/CBM list, or the
+#    NeSy-NIDS list, which adds columns) crosses partitions.
 # Writes data/ctug/ (same layout as data/ctuk/) and results/round2/grouped_split.json (partition sizes, class
 # support, distinct vectors and groups, multi-class groups, residual overlap, unknown/known-train overlap).
 #
@@ -151,8 +151,8 @@ def main():
         df[cands] = df[cands].apply(pd.to_numeric, errors="coerce").fillna(-1).astype(np.float32)
     print(f"pool: {len(known):,} known ({known.detailed_label.value_counts().to_dict()}), {len(unknown):,} unknown")
 
-    # one pass on every candidate column: a coarser key (the selected list) gives the same groups on this
-    # pool (checked: 118,370 groups for 57, 33, 32 and 31 columns), and the audit verifies zero residual overlap
+    # one pass on every candidate column (57 columns, 407,743 groups on the default pool); the selected columns
+    # alone give 407,739 groups, and the audit verifies zero residual overlap on the model inputs
     parts, keys, part = partition(known, list(cands), args.split_seed)
     sel, imp = select(parts["train"], cands, args.rf_seed, args.n_trees)
     n_groups = len(np.unique(keys))

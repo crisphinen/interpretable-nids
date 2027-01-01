@@ -6,7 +6,7 @@
 # is_beaconing        - periodic low-rate c&c heartbeat
 # is_high_rate        - volumetric flood (ddos)
 # is_syn_heavy        - syn-dominant flow (flood or scan)
-# is_short_connection - sub-millisecond or zero-duration connection
+# is_short_connection - duration from 0 to below 10 ms
 # is_persistent       - long-lived connection (> 2.5 s)
 # is_asymmetric       - originator sends, no response (one-sided)
 # is_single_packet_probe  - single packet, no sustained data exchange
@@ -15,12 +15,12 @@
 # cic concepts (8):
 # is_high_rate        - high packet rate
 # is_syn_flood        - large syn count
-# is_udp_dominant     - udp-heavy flood
-# is_short_connection - near-zero duration
+# is_udp_dominant     - low tcp share, mostly mirai gre floods (is_low_tcp in the paper)
+# is_short_connection - near-zero inter-arrival time
 # is_large_payload    - large avg packet size
 # is_port_scan        - rst-heavy (closed port responses)
-# is_high_variance    - bursty traffic (high iat std)
-# is_persistent       - long-lived connection
+# is_high_variance    - high value of the dataset's variance feature
+# is_persistent       - high fin count (not duration)
 
 import numpy as np
 import pandas as pd
@@ -129,7 +129,7 @@ def cic_concept_labels(df: pd.DataFrame) -> np.ndarray:
     rst   = _col("rst_count")
     fin   = _col("fin_count")
     iat   = _col("iat")             # inter-arrival time (z-scored)
-    iat_s = _col("variance")        # variance of IAT -> burstiness
+    iat_s = _col("variance")        # the dataset's variance feature (z-scored)
     avg   = _col("avg")             # avg packet size (z-scored)
     udp   = _col("udp")             # UDP packet count (z-scored)
     tcp   = _col("tcp")
@@ -140,7 +140,7 @@ def cic_concept_labels(df: pd.DataFrame) -> np.ndarray:
     # 1: is_syn_flood - syn_count z > 1.5 (ddos-syn: z=2.03 constant; others ~= -0.52)
     C[:, 1] = (syn > 1.5).astype(np.float32)
 
-    # 2: is_udp_dominant - tcp z < -1.0 (mirai: median tcp=-1.67, uses udp instead)
+    # 2: is_udp_dominant - tcp z < -1.0 (mirai-greeth_flood: median tcp=-1.67, gre traffic)
     C[:, 2] = (tcp < -1.0).astype(np.float32)
 
     # 3: is_short_connection - iat z < -0.00316: inter-arrival time pinned at the

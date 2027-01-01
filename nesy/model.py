@@ -8,8 +8,8 @@
 # training uses k-annealing: k starts at 1 (soft), grows to 10 (hard, near-binary gates).
 # high k makes gates approach step functions so rules become crisp logical statements.
 #
-# ood scoring: max rule activation per sample (rule confidence).
-# low confidence = sample fits no known rule = potentially ood.
+# ood scoring: the evaluation scripts fit a per-class mahalanobis distance on the binary rule vector
+# (every condition thresholded). get_ood_score (negative max rule activation) is not used in the paper.
 
 from dataclasses import dataclass, replace
 from typing import List, Literal
@@ -110,7 +110,7 @@ CIC_RULES = [
         name="udp_mirai_flood",
         feature_indices=[22, 3],         # tcp, rate
         condition_types=['lt', 'gt'],
-        init_thresholds=[-1.0, 0.0],     # tcp z<-1 (UDP-dominant), rate z>0
+        init_thresholds=[-1.0, 0.0],     # tcp z<-1 (low tcp share), rate z>0
     ),
     RuleTemplate(
         name="recon_port_scan",
@@ -306,8 +306,7 @@ class NeuralFallback(nn.Module):
 # neuro-symbolic nids model.
 # final_logits = alpha * rule_logits + (1-alpha) * neural_logits
 # where alpha = sigmoid(gate_weight) is learned globally.
-# ood scoring: max_j rule_score_j (rule confidence).
-# high = known pattern; low = unseen = likely ood.
+# ood scoring: mahalanobis distance on the binary rule vector, fitted in the evaluation scripts.
 class NeSyNIDS(nn.Module):
     def __init__(
         self,
@@ -349,9 +348,7 @@ class NeSyNIDS(nn.Module):
         logits = alpha * rule_logits + (1.0 - alpha) * neural_logits
         return logits, rule_scores
 
-    # ood score = max rule activation at hard k.
-    # higher = more confidence = less likely ood.
-    # negate for auroc (higher score -> more ood).
+    # negative max rule activation at hard k (higher = more ood). not the score used in the paper.
     def get_ood_score(self, x: torch.Tensor, k: float = 10.0) -> torch.Tensor:
         with torch.no_grad():
             scores = self.rule_bank.get_rule_activations(x, k)  # (N, M)
