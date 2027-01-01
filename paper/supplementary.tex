@@ -17,7 +17,9 @@
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
-\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, filecolor=black}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, filecolor=black, pdfcreator={}, pdfproducer={}}
+% Leave software names and file paths out of the PDF
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 % S-numbering for floats and sections
 \renewcommand{\thetable}{S\arabic{table}}

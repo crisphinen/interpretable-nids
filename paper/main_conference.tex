@@ -21,7 +21,11 @@
   citecolor=black,
   urlcolor=black,
   filecolor=black,
+  pdfcreator={},
+  pdfproducer={},
 }
+% Leave software names and file paths out of the PDF
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newcommand{\tabnote}[1]{\par\vspace{2pt}\parbox{\linewidth}{\footnotesize #1}}
 
